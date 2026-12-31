@@ -6,7 +6,7 @@
 <title>Pump It Up</title>
 <meta name="description" content="Trainingstracker: Wiederholungen und Haltezeiten pro Stunde eintragen, Verlauf ansehen">
 <meta name="theme-color" content="#003594" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#002A78" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#001A55" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pump It Up">
@@ -18,10 +18,12 @@
 <style>
 :root{color-scheme:light dark;--gelb:#FFD100;
   --grund:#fff;--tinte:#001B4D;--leise:#4A5F8C;--linie:#DDE6F7;--feld:#EDF3FE;--voll:#003594;--auf:#fff;--himmel:#003594;--himmel2:#0B56D6;
-  --navy:#001B4D;--f0:#0F4CC9;--f1:#E0A000;--f2:#E0409F;--f3:#7A8B00;--f4:#0A93B8;--f5:#E8453C;--f6:#8B4FE0;--f7:#0FA36B;--t1:var(--navy);--k1:var(--gelb);
+  --palme:#04133C;--palme2:#20235F;--stadt:#0B2468;--stadt2:#3A3F92;--fenster:#FFD98A;--sonne:#FFD36B;--meer:#1F4FA8;--glanz:#FFC27A;--berg:#24357F;--berg2:#564C9C;--sand:#E9B872;--strasse:#1B2350;
+  --h1:#003594;--h2:#1450B8;--h3:#7A58B4;--h4:#EE6F6B;--h5:#FFB04D;--navy:#001B4D;--f0:#0F4CC9;--f1:#E0A000;--f2:#E0409F;--f3:#7A8B00;--f4:#0A93B8;--f5:#E8453C;--f6:#8B4FE0;--f7:#0FA36B;--t1:var(--navy);--k1:var(--gelb);
   --font:-apple-system,system-ui,sans-serif;--sport:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
 /* Dunkel, sobald das Handy auf dunkel steht */
-@media (prefers-color-scheme:dark){:root{--grund:#07122B;--tinte:#F2F6FF;--leise:#A9B8DC;--linie:#23386E;--feld:#12234D;--voll:var(--gelb);--auf:var(--navy);--himmel:#002A78;--himmel2:#0A45B0;
+@media (prefers-color-scheme:dark){:root{--grund:#07122B;--tinte:#F2F6FF;--leise:#A9B8DC;--linie:#23386E;--feld:#12234D;--voll:var(--gelb);--auf:var(--navy);--himmel:#001A55;--himmel2:#0A45B0;--palme:#000A22;--palme2:#0A1636;--stadt:#02164A;--stadt2:#0D2D70;--fenster:#FFD773;--sonne:#F4F1DC;--meer:#05225C;--glanz:#8FB4F2;--berg:#04205A;--berg2:#0C2F78;--sand:#33406B;--strasse:#050F2E;
+  --h1:#001A55;--h2:#052C78;--h3:#0E3F96;--h4:#3558AE;--h5:#6A6CC0;
   --f0:#3D74F2;--f1:#C98F00;--f2:#E0509F;--f3:#8A9A10;--f4:#1497BC;--f5:#F2554B;--f6:#9B6BF2;--f7:#12A36C}}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--grund);-webkit-text-size-adjust:100%}
@@ -33,6 +35,16 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+/* Bilder: tagsüber Sonne, nachts Mond, Sterne und Lichter */
+.nachts{display:none}
+@media (prefers-color-scheme:dark){.nachts{display:inline}.tagsueber{display:none}}
+.streifen{height:8px;background:linear-gradient(#FFD100 0 25%,#FF9A3D 0 50%,#F2665E 0 75%,#B4539A 0)}
+.bild{position:relative;aspect-ratio:390/118;overflow:hidden}
+.bild>svg{position:absolute;inset:0;width:100%;height:100%}
+.bild .kopf{position:relative}
+.leiste{padding:12px 20px 0}
+.karte{display:block;width:100%;border-radius:18px;margin-top:18px}
+.fuss{display:block;width:100%;margin-top:34px;margin-bottom:-14px;--palme:var(--feld);--palme2:var(--feld);--stadt:var(--feld);--stadt2:var(--feld);--fenster:var(--grund)}
 /* Stadion: Kopfbereich mit Spielfeld */
 .halle{background:var(--himmel);color:#fff;padding-top:env(safe-area-inset-top)}
 .szene{position:relative;aspect-ratio:390/284;overflow:hidden}
@@ -55,7 +67,7 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 #szene.frei .glanz{opacity:0}
 #undo{flex:none;align-self:center;min-height:44px;margin:-10px 0;padding:0 16px;border-radius:12px;background:var(--feld);font-weight:700;font-size:15px}
 .oben button{background:#fff;color:#001B4D;border-radius:12px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px}
-.kopf{padding:14px 20px 16px;border-bottom:5px solid var(--gelb)}
+.kopf{padding:12px 20px}
 .kopf h1{font:italic 800 40px/1.05 var(--sport)}
 
 .hinweis{display:flex;gap:12px;align-items:flex-start;padding:14px 20px;background:var(--voll);color:var(--auf);font-size:15px}
@@ -95,7 +107,7 @@ input::-webkit-inner-spin-button{-webkit-appearance:none}
 .pump:active{transform:skewX(-8deg) scale(.95);filter:brightness(.82)}
 
 /* Verlauf */
-.wahl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--grund);color:var(--tinte);border-radius:12px;padding:3px;margin-top:14px}
+.wahl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--feld);color:var(--tinte);border-radius:12px;padding:3px}
 .wahl button{min-height:44px;border-radius:9px;font-weight:700;font-size:16px}
 .wahl [aria-pressed=true]{background:var(--voll);color:var(--auf)}
 .blaettern{display:flex;align-items:center;justify-content:space-between;margin:0 -10px}
@@ -135,7 +147,7 @@ td+td,th+th{text-align:right;padding-left:12px}
 
 /* Saison */
 .bilanz{font:italic 800 40px/1.05 var(--sport)}
-.tafel{background:#001B4D;color:#fff;border-radius:18px;padding:16px;box-shadow:0 0 0 2px var(--linie)}
+.tafel{background:linear-gradient(#001B4D 55%,#0C3480);color:#fff;border-radius:18px;padding:16px;box-shadow:0 0 0 2px var(--linie)}
 .tkopf{font-weight:600;color:#BFD0F5;margin-bottom:8px}
 .team{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font:italic 800 24px/1.1 var(--sport)}
 .team>:first-child{overflow-wrap:anywhere;min-width:0}
@@ -161,7 +173,8 @@ td+td,th+th{text-align:right;padding-left:12px}
 h3{font:italic 800 19px/1.2 var(--sport);margin:16px 0 4px}
 .team small{display:block;font:500 14px/1.3 var(--font);color:#BFD0F5}
 .tafel .wappen{width:58px;height:36px;font-size:18px}
-.wahl.hell{background:var(--feld);margin-top:4px}
+.wahl.hell{margin-top:4px}
+.leiste+div>.block:first-child{padding-top:18px}
 .plaetze{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .plaetze>*{background:var(--feld);border-radius:12px;padding:10px 6px;text-align:center;font-size:15px;color:var(--leise)}
 .plaetze b{display:block;font:italic 800 32px/1.1 var(--sport);color:var(--tinte)}
@@ -221,17 +234,23 @@ nav [aria-current] .voll{fill:var(--gelb)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="abend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h1)"/><stop offset=".4" style="stop-color:var(--h2)"/><stop offset=".66" style="stop-color:var(--h3)"/><stop offset=".85" style="stop-color:var(--h4)"/><stop offset="1" style="stop-color:var(--h5)"/></linearGradient>
+  <radialGradient id="glut"><stop offset="0" stop-color="#FFD98A" stop-opacity=".95"/><stop offset=".4" stop-color="#FF9E5A" stop-opacity=".5"/><stop offset="1" stop-color="#FF7A6B" stop-opacity="0"/></radialGradient>
+  <linearGradient id="schleier" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--h1)" stop-opacity=".9"/><stop offset=".62" style="stop-color:var(--h1)" stop-opacity=".72"/><stop offset="1" style="stop-color:var(--h1)" stop-opacity="0"/></linearGradient>
+  <linearGradient id="strahl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs></svg>
 <div class="app">
 
 <main id="v-heute">
   <div class="halle"><div class="szene">
     <svg id="szene" viewBox="0 0 390 284" aria-hidden="true">
-      <defs><linearGradient id="abend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--himmel)"/><stop offset="1" style="stop-color:var(--himmel2)"/></linearGradient>
-        <radialGradient id="schein"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <defs>
+        <radialGradient id="schein"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
         <pattern id="netz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="skewY(20)"><path d="M0 0H6M0 0V6" stroke="#fff" stroke-width="1.1" opacity=".75"/></pattern></defs>
-      <rect width="390" height="200" fill="url(#abend)"/>
+      <rect width="390" height="168" fill="url(#abend)"/>
       <g id="licht"></g><g id="raenge"></g><g id="feld"></g>
       <path id="soll" stroke="#FFD100" stroke-width="5"/><path id="lage" stroke="#001B4D" stroke-width="4"/>
+      <path d="M0 277H390" stroke="#FFD100" stroke-width="2"/><path d="M0 279H390" stroke="#FF9A3D" stroke-width="2"/><path d="M0 281H390" stroke="#F2665E" stroke-width="2"/><path d="M0 283H390" stroke="#B4539A" stroke-width="2"/>
       <g id="tor"></g><ellipse id="schatten" cy="245" rx="17" ry="5" fill="#06260F" opacity=".4"/><g id="ball"></g>
     </svg>
     <button id="bande" data-a="nav" data-v="saison"></button>
@@ -244,17 +263,19 @@ nav [aria-current] .voll{fill:var(--gelb)}
 </main>
 
 <main id="v-saison" hidden>
-  <div class="halle"><div class="kopf"><div class="zeile1"><h1 id="s-titel">Saison</h1><span id="s-bilanz" class="bilanz"></span></div><div class="wahl" id="s-wahl"></div></div></div>
+  <div class="halle"><div class="bild"><svg id="b-saison" viewBox="0 0 390 118" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="kopf zeile1"><h1 id="s-titel">Saison</h1><span id="s-bilanz" class="bilanz"></span></div></div><div class="streifen"></div></div>
+  <div class="leiste"><div class="wahl" id="s-wahl"></div></div>
   <div id="saison"></div>
 </main>
 
 <main id="v-verlauf" hidden>
-  <div class="halle"><div class="kopf"><h1>Verlauf</h1><div class="wahl" id="wahl"></div></div></div>
+  <div class="halle"><div class="bild"><svg id="b-verlauf" viewBox="0 0 390 118" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="kopf"><h1>Verlauf</h1></div></div><div class="streifen"></div></div>
+  <div class="leiste"><div class="wahl" id="wahl"></div></div>
   <section class="block" id="verlauf" style="padding-top:8px"></section>
 </main>
 
 <main id="v-einst" hidden>
-  <div class="halle"><div class="kopf"><h1>Einstellungen</h1></div></div>
+  <div class="halle"><div class="bild"><svg id="b-einst" viewBox="0 0 390 118" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="kopf"><h1>Einstellungen</h1></div></div><div class="streifen"></div></div>
   <div id="einst"></div>
 </main>
 </div>
@@ -270,7 +291,7 @@ nav [aria-current] .voll{fill:var(--gelb)}
 
 <script>
 'use strict';
-const VERSION=10,SPEICHER='piu.daten';
+const VERSION=11,SPEICHER='piu.daten';
 const FARBEN=['#0F4CC9','#FFD100','#fff','#2E6BE0','#FFD100','#7FA6F5','#fff','#E0A000']; // Konfetti
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -408,13 +429,79 @@ function ziffern(t){let x=0,g='';for(const c of t){if(c==='.'||c===':'){g+=`<pat
 function trikot(t){const {g,b}=ziffern(t),lage=(c,w)=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="square">${g}</g>`;
   return `<span class="sr">${t}</span><svg viewBox="-16 -16 ${b+32} 108" aria-hidden="true"><g transform="translate(6) skewX(-8)">${lage('#001B4D',30)}${lage('#FFD100',17)}</g></svg>`}
 
+/* ---------- Bilder: Los Angeles, alles gezeichnet, keine Fotos ---------- */
+const rnd=s=>()=>((s=Math.imul(s^(s>>>15),2246822519)+0x9e3779b9|0),((s^(s>>>13))>>>0)/4294967296);
+const z1=n=>n.toFixed(1);
+/* Fächerpalme, wie sie in LA die Straßen säumt: hoher schlanker Stamm, Krone aus gezackten Fächerblättern, darunter ein Kranz trockener Blätter */
+const stammPfad=(x,y,cx,cy,b)=>{const l=[],u=[];for(let i=0;i<=10;i++){const t=i/10,m=x+(cx-x)*(t*t*.75+t*.25),h=y+(cy-y)*t,w=b*(t<.12?1.7-t*5:1.1-t*.45);l.push(z1(m-w)+' '+z1(h));u.unshift(z1(m+w)+' '+z1(h))}return `<path d="M${[...l,...u].join('L')}Z" fill="var(--palme)"/>`};
+function faecherpalme(x,y,h,R,neig,seed){const r=rnd(seed),cx=x+neig,cy=y-h;let d='',alt='';
+  for(let i=0;i<13;i++){const a=Math.PI*(.5+(i-6)*.05),l=R*(.5+r()*.42);alt+=`M${z1(cx-R*.07)} ${z1(cy)}L${z1(cx+Math.cos(a)*l)} ${z1(cy+Math.sin(a)*l)}L${z1(cx+R*.07)} ${z1(cy)}Z`}
+  const blatt=(w,s0,F0,sp)=>{const a=Math.PI*(w+(r()-.5)*.06),seit=Math.abs(Math.cos(a)),s=R*(s0+r()*.1),px=cx+Math.cos(a)*s,py=cy+Math.sin(a)*s+R*.05*seit,F=R*(F0+r()*.08),n=8;
+    d+=`M${z1(cx-R*.025)} ${z1(cy)}L${z1(px)} ${z1(py)}L${z1(cx+R*.025)} ${z1(cy+R*.03)}Z`;let q=`M${z1(px-Math.cos(a)*F*.18)} ${z1(py-Math.sin(a)*F*.18)}`;
+    for(let j=0;j<=n*2;j++){const u=j/(n*2)*2-1,v=a+u*sp,l=(j%2?1:.5)*F*(1-.22*u*u)*(j%2?.88+r()*.24:1);q+=`L${z1(px+Math.cos(v)*l)} ${z1(py+Math.sin(v)*l+(j%2?F*.16*seit:0))}`}d+=q+'Z'};
+  for(const w of [-1.17,-1.01,-.85,-.68,-.5,-.32,-.15,.01,.17])blatt(w,.5,.42,.86);
+  for(const w of [-1.1,-.9,-.7,-.5,-.3,-.1,.1])blatt(w,.16,.4,.95);
+  return stammPfad(x,y,cx,cy,R*.045+h*.007)+`<path d="${alt}" fill="var(--palme2)"/><path d="${d}" fill="var(--palme)"/>`}
+/* Fiederpalme: lange gebogene Wedel mit einzelnen, spitz zulaufenden Fiederblättern */
+function fiederpalme(x,y,h,R,neig,seed){const r=rnd(seed),cx=x+neig,cy=y-h;let d='';
+  for(const w of [-1.13,-1,-.87,-.73,-.58,-.43,-.29,-.16,-.03,.1]){const a=Math.PI*(w+(r()-.5)*.05),seit=Math.abs(Math.cos(a)),L=R*(.92+r()*.2),fall=(.3+.62*seit)*(.9+r()*.25),P=t=>[cx+Math.cos(a)*L*t*(1-.1*t),cy+Math.sin(a)*L*t+fall*L*t*t];
+    const l=[],u=[];for(let t=0;t<=1.001;t+=.1){const [px,py]=P(t),[qx,qy]=P(t+.02),n=Math.hypot(qx-px,qy-py)||1,b=R*.026*(1-t*.85);l.push([px-(qy-py)/n*b,py+(qx-px)/n*b]);u.unshift([px+(qy-py)/n*b,py-(qx-px)/n*b])}
+    d+='M'+[...l,...u].map(p=>p.map(z1).join(' ')).join('L')+'Z';
+    for(let t=.13;t<=1.001;t+=.062){const [px,py]=P(t),[qx,qy]=P(t+.03),v=Math.atan2(qy-py,qx-px),len=R*.3*Math.pow(Math.sin(Math.PI*Math.min(.96,.14+t*.8)),.7)*(.88+r()*.24);
+      for(const s of [-1,1]){const g=v+s*(.95-.5*t),ex=px+Math.cos(g)*len,ey=py+Math.sin(g)*len+len*.3;d+=`M${z1(px)} ${z1(py)}L${z1(ex)} ${z1(ey)}L${z1(qx)} ${z1(qy)}Z`}}}
+  return stammPfad(x,y,cx,cy,R*.045+h*.007)+`<path d="${d}" fill="var(--palme)"/><path d="M${z1(cx-R*.09)} ${z1(cy+R*.02)}a${z1(R*.055)} ${z1(R*.055)} 0 1 0 .1 0zM${z1(cx+R*.05)} ${z1(cy+R*.04)}a${z1(R*.055)} ${z1(R*.055)} 0 1 0 .1 0z" fill="var(--palme2)"/>`}
+/* Downtown: x Mitte, y Boden, s Maßstab. Hinten blasse, vorn dunkle Türme mit einzelnen hellen Fenstern */
+function downtown(x,y,s,seed,dunkel=0){const r=rnd(seed),T=(dx,w,h)=>`M${z1(x+dx*s)} ${y}V${z1(y-h*s)}h${z1(w*s)}V${y}Z`;let h='',v='',f='';
+  for(const [d,w,t] of [[-112,15,20],[-95,12,28],[-81,17,24],[-62,13,38],[-47,11,46],[-10,15,52],[31,12,48],[45,16,36],[63,14,42],[80,13,26],[95,18,20],[115,14,14]])h+=T(d,w,t);
+  const tuerme=[[-104,18,14],[-84,13,19],[-70,14,30],[-54,15,33],[-37,13,56],[-22,12,44],[-8,14,60],[8,15,49],[25,13,66],[40,14,40],[56,16,31],[74,14,22],[90,20,12]];for(const [d,w,t] of tuerme)v+=T(d,w,t);
+  const p=(dx,t)=>`${z1(x+dx*s)} ${z1(y-t*s)}`;
+  v+=`M${p(-7,60)}L${p(-6,66)}L${p(-4,66)}L${p(-3.500,71)}L${p(1.500,71)}L${p(2,66)}L${p(4,66)}L${p(5,60)}Z`; // gestufte runde Krone
+  v+=`M${p(25,66)}Q${p(31,76)} ${p(38,71)}L${p(38,66)}ZM${p(33.500,72)}L${p(34,90)}L${p(34.500,72)}Z`; // Segel mit Nadel
+  v+=`M${p(-54,33)}L${p(-50,38)}V${z1(y-41*s)}L${p(-46.500,49)}L${p(-43,41)}V${z1(y-38*s)}L${p(-39,33)}Z`; // Rathaus-Pyramide
+  v+=`M${p(-37,56)}L${p(-24,61)}V${z1(y-56*s)}ZM${p(8,49)}V${z1(y-54*s)}L${p(23,49)}Z`; // schräge Dächer
+  for(const [d,w,t] of tuerme)for(let a=2;a<w-1.500;a+=2.800)for(let b=4;b<t-2;b+=3.600)if(r()<.3&&b>=dunkel)f+=`M${z1(x+(d+a)*s)} ${z1(y-b*s)}h${(1.200*s).toFixed(2)}v${(1.500*s).toFixed(2)}h${(-1.200*s).toFixed(2)}z`;
+  return `<path d="${h}" fill="var(--stadt2)"/><path d="${v}" fill="var(--stadt)"/><path d="${f}" fill="var(--fenster)"/>`}
+const huegel=(y,l,c)=>`<path d="M-5 ${y}V${l[0]}${l.slice(1).map((h,i)=>{const w=400/(l.length-1);return `Q${z1(-5+w*(i+.5))} ${z1(Math.min(l[i],h)-4+((i*7)%5))} ${z1(-5+w*(i+1))} ${h}`}).join('')}V${y}Z" fill="var(${c})"/>`;
+const sonne=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*4.500}" fill="url(#glut)" class="tagsueber"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--sonne)"/>`;
+const sterne=(n,h,seed)=>{const r=rnd(seed);let d='';for(let i=0;i<n;i++)d+=`<circle cx="${z1(r()*390)}" cy="${z1(r()*h)}" r="${(.4+r()*.7).toFixed(2)}"/>`;return `<g class="nachts" fill="#fff" opacity=".8">${d}</g>`};
+const meer=(y,h,seed)=>{const r=rnd(seed);let d='';for(let i=0;i<26;i++){const a=r()*380,b=y+3+r()*(h-4),w=5+r()*22;d+=`M${z1(a)} ${z1(b)}h${z1(w)}`}return `<rect y="${y}" width="390" height="${h}" fill="var(--meer)"/><path d="${d}" stroke="var(--glanz)" stroke-width="1.100" stroke-linecap="round" opacity=".65"/>`};
+/* Pier mit Riesenrad */
+function pier(x,y){let d='',s='';for(let i=0;i<9;i++)d+=`M${x-62+i*18} ${y-7}v14`;const cx=x+8,cy=y-33,R=22;for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`M${cx} ${cy}L${z1(cx+Math.cos(a)*R)} ${z1(cy+Math.sin(a)*R)}`}
+  return `<g stroke="var(--palme)" fill="none"><path d="${d}" stroke-width="2"/><path d="M${x-74} ${y-8}h172" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${R}" stroke-width="1.800"/><circle cx="${cx}" cy="${cy}" r="${R*.62}" stroke-width=".9"/><path d="${s}" stroke-width=".9"/><path d="M${cx} ${cy}L${cx-12} ${y-9}M${cx} ${cy}L${cx+12} ${y-9}" stroke-width="2.200"/></g>${[...Array(12)].map((_,i)=>`<circle cx="${z1(cx+Math.cos(i*Math.PI/6)*R)}" cy="${z1(cy+Math.sin(i*Math.PI/6)*R)}" r="2.100" fill="${['#FFD100','#FF8A3D','#fff'][i%3]}"/>`).join('')}
+  <path d="M${x-58} ${y-10}v-9l9-7 9 7v9zM${x-36} ${y-10}v-7h16v7zM${x+42} ${y-10}v-10h20v10zM${x+38} ${y-19}l14-8 14 8z" fill="var(--palme)"/><path d="M${x-52} ${y-15}h3v3h-3zM${x-46} ${y-15}h3v3h-3zM${x+46} ${y-16}h3v3h-3zM${x+54} ${y-16}h3v3h-3z" fill="var(--fenster)"/>`}
+/* Sternwarte auf dem Hügel */
+const sternwarte=(x,y)=>`<g fill="var(--palme)"><path d="M${x-40} ${y}v-8h12v-3h8v3h12v-6h16v6h12v-3h8v3h12v8z"/><path d="M${x-11} ${y-13}v-3a11 11 0 0 1 22 0v3zM${x-33} ${y-10}v-2a5.500 5.500 0 0 1 11 0v2zM${x+22} ${y-10}v-2a5.500 5.500 0 0 1 11 0v2z"/><path d="M${x-.7} ${y-27}h1.400v-5h-1.400z"/></g><path d="M${x-24} ${y-6}h3v4h-3zM${x-15} ${y-6}h3v4h-3zM${x-4} ${y-9}h3v6h-3zM${x+1} ${y-9}h3v6h-3zM${x+12} ${y-6}h3v4h-3zM${x+21} ${y-6}h3v4h-3z" fill="var(--fenster)"/>`;
+/* Bulli mit Surfbrettern auf der Küstenstraße */
+const bulli=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M2-26Q26-34 50-26" stroke="#FF8A3D" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M6-29Q28-36 48-29" stroke="#fff" stroke-width="2.600" stroke-linecap="round" fill="none"/><path d="M0-6V-17Q0-24 7-24H45Q50-24 52-18L55-10V-4Q55-2 53-2H2Q0-2 0-6Z" fill="#fff"/><path d="M0-12H54.500L55-10V-4Q55-2 53-2H2Q0-2 0-4Z" fill="#FFD100"/><path d="M4-21h9v7H4zM16-21h9v7h-9zM28-21h9v7h-9zM40-21h5q2.500 0 3.500 2.500L50.500-14H40z" fill="#0B3A8C"/><circle cx="12" cy="-2" r="5" fill="#001238"/><circle cx="43" cy="-2" r="5" fill="#001238"/><circle cx="12" cy="-2" r="2" fill="#fff"/><circle cx="43" cy="-2" r="2" fill="#fff"/></g>`;
+/* Rettungsturm am Strand */
+const strandturm=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-13 0L-9-16M13 0L9-16M-13 0L9-16M13 0L-9-16" stroke="#fff" stroke-width="2" fill="none"/><path d="M9-16L30 0" stroke="#fff" stroke-width="2.400"/><path d="M-17-18H17V-15H-17Z" fill="#fff"/><path d="M-12-34H12V-18H-12Z" fill="#5CB8E6"/><path d="M-12-34H12V-31H-12Z" fill="#3C97C8"/><path d="M-8-29H0V-22H-8ZM3-29H9V-18H3Z" fill="#0B3A8C"/><path d="M-17-34L-13-40H13L17-34Z" fill="#FF6B4A"/><path d="M0-40V-54" stroke="#fff" stroke-width="1.400"/><path d="M0-54L11-50.500L0-47Z" fill="#FFD100"/></g>`;
+const surfbrett=(x,y,h,n,c,d)=>`<g transform="translate(${x} ${y}) rotate(${n})"><path d="M0 0C${-h*.17} ${-h*.2} ${-h*.15} ${-h*.75} 0 ${-h}C${h*.15} ${-h*.75} ${h*.17} ${-h*.2} 0 0Z" fill="${c}"/><path d="M0 ${-h*.03}V${-h*.97}" stroke="${d}" stroke-width="1.300"/><path d="M${-h*.12} ${-h*.52}H${h*.12}M${-h*.123} ${-h*.44}H${h*.123}" stroke="${d}" stroke-width="2.400"/></g>`;
+const himmel=h=>`<rect width="390" height="${h}" fill="url(#abend)"/>`,sand=(y,h)=>`<path d="M-5 ${y+h}V${y+4}Q90 ${y-4} 190 ${y+3}T395 ${y}V${y+h}Z" fill="var(--sand)"/>`;
+const strahler=(x,y,a)=>`<path d="M${x} ${y}L${z1(x+Math.sin(a-.09)*130)} ${z1(y-Math.cos(a-.09)*130)}L${z1(x+Math.sin(a+.09)*130)} ${z1(y-Math.cos(a+.09)*130)}Z" fill="url(#strahl)"/>`;
+const MOTIV={
+  // Downtown im Abendlicht
+  spiel:()=>himmel(118)+sterne(30,60,3)+sonne(132,90,13)+huegel(118,[98,90,95,86,92,84,90,88],'--berg2')+downtown(258,118,.82,9)+huegel(118,[114,110,113,109,112,110,112],'--berg')+faecherpalme(204,120,82,21,4,1)+faecherpalme(184,120,54,16,-3,8)+faecherpalme(366,120,42,14,3,6)+faecherpalme(20,120,44,15,-2,4),
+  // Küstenstraße mit Bulli
+  plan:()=>himmel(118)+sterne(30,56,5)+sonne(92,82,13)+meer(84,18,4)+`<path d="M-5 118V100Q120 92 395 97V118Z" fill="var(--strasse)"/><path d="M0 111Q130 104 390 108" stroke="#FFD100" stroke-width="1.800" stroke-dasharray="12 9" fill="none"/>`+faecherpalme(372,97,13,4.5,0,9)+faecherpalme(358,97,18,6,0,2)+faecherpalme(340,98,25,8,1,3)+faecherpalme(316,98,34,10.5,-1,4)+faecherpalme(286,99,46,14,1,5)+faecherpalme(250,100,62,17,-2,6)+faecherpalme(206,102,82,21.5,3,1)+bulli(104,112,.95),
+  // Sternwarte über der Stadt
+  tabelle:()=>himmel(118)+sterne(44,64,8)+sonne(120,90,11)+downtown(70,118,.5,4)+huegel(118,[112,108,102,90,74,68,72,84,96],'--berg2')+sternwarte(262,71)+huegel(118,[116,113,108,104,108,102,106,100],'--berg')+faecherpalme(356,120,46,15,3,8)+faecherpalme(334,120,32,11.5,-2,6)+faecherpalme(186,120,40,13.5,2,3),
+  // Premierenabend mit Scheinwerfern
+  playoffs:()=>himmel(118)+sterne(40,60,6)+strahler(130,118,-.42)+strahler(170,118,.3)+strahler(268,118,-.3)+strahler(306,118,.36)+huegel(118,[100,94,98,90,94,88,92,90],'--berg2')+downtown(216,118,.92,5)+faecherpalme(340,120,32,12,2,6)+faecherpalme(364,120,46,15,-2,1)+faecherpalme(24,120,42,15,3,9),
+  // Pier von Santa Monica
+  verlauf:()=>himmel(118)+sterne(30,56,2)+sonne(66,88,14)+meer(92,26,4)+pier(238,107)+fiederpalme(366,122,78,33,-8,7),
+  // Strand mit Rettungsturm
+  einst:()=>himmel(118)+sterne(24,40,7)+sonne(196,92,11)+meer(88,16,9)+sand(100,18)+strandturm(300,112,.86)+surfbrett(248,113,34,7,'#FFD100','#003594')+surfbrett(260,113,31,-7,'#fff','#F2665E')+fiederpalme(362,120,70,30,-4,3)+faecherpalme(28,120,48,16,3,2)};
+const karte=(m,h=170)=>`<svg class="karte" viewBox="0 0 350 ${h}" aria-hidden="true">${m}</svg>`;
+const strandkarte=()=>karte(`<rect width="390" height="124" fill="url(#abend)"/>`+sterne(40,80,4)+sonne(120,108,19)+meer(112,30,5)+pier(262,128)+`<g transform="translate(0 34)">${sand(100,38)}</g>`+strandturm(172,158,1.1)+surfbrett(92,160,46,8,'#FFD100','#003594')+surfbrett(108,161,42,-6,'#fff','#F2665E')+fiederpalme(40,172,128,52,-12,7)+fiederpalme(326,172,96,42,8,4));
+const FUSS=()=>`<svg class="fuss" viewBox="0 0 390 84" aria-hidden="true">${downtown(196,84,.8,9)}${faecherpalme(40,86,60,18,3,1)}${faecherpalme(72,86,42,14,-2,2)}${faecherpalme(318,86,48,15,2,6)}${faecherpalme(352,86,70,20,-3,8)}</svg>`;
+
 /* Spielfeld von der Seitenlinie: u=0 eigene Torlinie, u=1 Ziel; v=0 vorn, v=1 hinten */
 const FX=(u,v)=>195+(u*292-167)*(1.12-.24*v),FY=v=>274-78*v,pt=(u,v)=>FX(u,v).toFixed(1)+' '+FY(v).toFixed(1);
 const querlinie=u=>`M${pt(u,0)}L${pt(u,1)}`,flaeche=(a,b,c,d)=>`M${pt(a,c)}L${pt(b,c)}L${pt(b,d)}L${pt(a,d)}Z`;
 function baueStadion(){if(feldArt===S.sport)return;feldArt=S.sport;const fb=feldArt==='football';let g='';
-  for(const [x,y] of [[298,80],[342,68]])g+=`<path d="M${x} ${y}V170" stroke="#001B4D" stroke-width="5"/><circle class="glanz" cx="${x}" cy="${y}" r="46" fill="url(#schein)"/><rect x="${x-21}" y="${y-12}" width="42" height="24" rx="4" fill="#001B4D"/>`+[-13,-4.5,4.5,13].map(a=>[-5,5].map(b=>`<circle cx="${x+a}" cy="${y+b}" r="3.3" fill="#fff"/>`).join('')).join('');
-  const palme=(x,h,n)=>{const y=160-h,k=x+n*h*.16;return `<path d="M${x} 162Q${x+n*2} ${160-h*.55} ${k} ${y}" stroke-width="${2.2+h*.022}"/>`+[[-17,3],[-14,-7],[-5,-12],[7,-12],[15,-6],[17,4]].map(([a,b])=>`<path d="M${k} ${y}Q${k+a*.62} ${y+b-5} ${k+a} ${y+b+5}" stroke-width="2.8"/>`).join('')};
-  $('#licht').innerHTML=`<g fill="none" stroke="#001B4D" stroke-linecap="round" opacity=".62">${[[190,42,1],[212,66,-1],[236,50,1],[258,30,-1],[381,58,-1]].map(p=>palme(...p)).join('')}</g>`+g;
+  for(const [x,y] of [[352,74]])g+=`<path d="M${x} ${y}V170" stroke="#001238" stroke-width="4"/><circle class="glanz" cx="${x}" cy="${y}" r="46" fill="url(#schein)"/><rect x="${x-21}" y="${y-12}" width="42" height="24" rx="4" fill="#001B4D"/>`+[-13,-4.5,4.5,13].map(a=>[-5,5].map(b=>`<circle cx="${x+a}" cy="${y+b}" r="3.3" fill="#fff"/>`).join('')).join('');
+  $('#licht').innerHTML=sterne(38,96,3)+sonne(206,104,15)+huegel(168,[134,126,131,122,128,120,126,122],'--berg2')+downtown(258,162,.98,9,32)+huegel(168,[152,150,154,156,157,156,152,148],'--berg')+'<rect width="226" height="168" fill="url(#schleier)"/>'
+    +faecherpalme(190,166,76,20,4,2)+faecherpalme(330,166,60,18,-3,1)+faecherpalme(386,166,76,21,-4,8)+g;
   const reihen=['','',''],bunt=['#FFD100','#fff','#2E6BE0','#FFD100','#7FA6F5','#fff','#FFD100','#2E6BE0','#fff','#FFD100','#4F86F0'];let z=7;
   for(let y=0;y<3;y++)for(let x=0;x<50;x++){z=(z*73+41)%997;reihen[z%3]+=`<circle cx="${x*8+(y%2)*4}" cy="${161.5+y*6.7}" r="2.900" fill="${bunt[z%11]}"/>`}
   $('#raenge').innerHTML=`<rect y="157" width="390" height="45" fill="#001B4D"/>${reihen.map((t,i)=>`<g class="j${i}">${t}</g>`).join('')}<rect y="177.500" width="390" height="21" fill="#00102E"/><path d="M0 178H390" stroke="#FFD100" stroke-width="1.600"/>`;
@@ -563,7 +650,8 @@ function schlagzeilen(c,liga){const n=c.spiele.length;if(!n)return'';const z=lig
 function zeigeSaison(){const d=saisonStand(),{c,aktuell:a}=d,liga=c.liga??ligaStand(c.nr,c.plan,c.spiele),z=liga.z,kal=kalender(c,a),rekord=t=>`${z[t].s}-${z[t].n}`,platz={division:liga.div[0].indexOf(0)+1,conference:liga.setz[0].indexOf(0)+1,liga:liga.alle.indexOf(0)+1};
   $('#s-titel').textContent='Saison '+c.nr;$('#s-bilanz').textContent=d.vor||c.pause?'':bilanz(c.spiele);
   $('#s-wahl').innerHTML=[['spiel','Spiel'],['plan','Spielplan'],['tabelle','Tabelle'],['playoffs','Playoffs']].map(([k,t])=>`<button data-a="stab" data-k="${k}" aria-pressed="${k===saisonTab}">${t}</button>`).join('');
-  const teil=teamSeite!==null?seiteTeam(teamSeite):({spiel:seiteSpiel,plan:seitePlan,tabelle:seiteTabelle,playoffs:seitePlayoffs})[saisonTab]();$('#saison').innerHTML=teil;
+  if($('#b-saison').dataset.m!==saisonTab){$('#b-saison').dataset.m=saisonTab;$('#b-saison').innerHTML=MOTIV[saisonTab]()}
+  const teil=teamSeite!==null?seiteTeam(teamSeite):({spiel:seiteSpiel,plan:seitePlan,tabelle:seiteTabelle,playoffs:seitePlayoffs})[saisonTab]();$('#saison').innerHTML=teil+FUSS();
   function seiteSpiel(){let h='';const kickoff=lang(naechsterKickoff(),{weekday:'long',day:'numeric',month:'long'});
     if(d.vor||c.pause){const n=wochenziel(c.nr),g=gegnerIn(c.plan[0]),t=Math.round((datum(naechsterKickoff())-datum(heute()))/864e5);
       h+=`<section class="block"><h2>${c.pause?`Offseason: Saison ${c.nr} startet am ${kickoff}`:'Kickoff: '+kickoff}</h2><p style="margin-top:6px">${c.pause?'Nur in dieser Woche kannst du Wochenziel und Tagesziele frei ändern, auch nach unten. Tagesziele zählen weiter für Serie und Verlauf.':`Noch ${mz(t,'Tag','Tage')}. Dann starten Tagesziele, Auswertung und deine erste Saison. Alles davor ist Test und zählt nicht.`}</p>
@@ -571,7 +659,7 @@ function zeigeSaison(){const d=saisonStand(),{c,aktuell:a}=d,liga=c.liga??ligaSt
         <h2 style="margin-top:26px">Dein Wochenziel: ${mz(n,'Tagesziel','Tagesziele')}</h2><p style="margin-top:6px">So viele brauchst du von Montag bis Sonntag für einen Sieg. Ab dem Kickoff ist das Ziel für die ganze Saison gesperrt, und Tagesziele kannst du nur noch erhöhen.</p><button class="knopf" data-a="nav" data-v="einst" data-ziel="saison">Wochenziel und Teamname ändern</button></section>`}
     else if(a&&a.gegner!==undefined){const w=a.w,fehlt=w.n-w.g,po=a.typ==='playoff',satz=w.sieg?`Sieg gesichert! ${po?(a.runde===3?'Du holst den Titel.':'Du bist eine Runde weiter.'):'Alles Weitere ist Kür.'}`:w.rest<fehlt?`Der Sieg ist diese Woche nicht mehr möglich. ${po?'Damit endet deine Saison am Sonntag.':'Am Montag geht es weiter.'}`:`Noch ${mz(fehlt,'Tagesziel','Tagesziele')} bis zum Sieg, ${w.rest} ${w.rest===1?'Tag ist':'Tage sind'} übrig.`;
       h+=`<section class="block"><div class="tafel"><p class="tkopf">${spielName(a)}${po?'':` von ${kal.length}${a.gegner<4?', Divisionsspiel':''}`}</p>${[[0,a.ich],[a.gegner,a.er]].map(([t,p])=>`<div class="team"><span>${esc(teamName(t))}<small>${rekord(t)}, ${divName(t)}</small></span>${tafelZahl(p)}</div>`).join('')}${tageLeiste(w)}</div><p style="margin-top:12px;font-weight:700">${satz}</p>${w.n<wochenziel(c.nr)?`<p class="klein">Wegen deiner Bürotage reichen diese Woche ${w.n} statt ${wochenziel(c.nr)}.</p>`:''}</section>`}
-    else if(a)h+=`<section class="block"><h2>${a.typ==='freilos'?'Nummer 1: spielfrei':a.typ==='bye'?'Bye Week':'Diese Woche ist spielfrei'}</h2><p style="margin-top:6px">${a.typ==='freilos'?'Als bestes Team der National Conference überspringst du die Wild-Card-Runde.':a.urlaub?'Alle Tage sind Bürotage. Nächste Woche geht es weiter.':'Deine freie Woche der Saison. Tagesziele zählen weiter für Serie und Verlauf, aber nicht für die Bilanz.'}</p><div class="tafel" style="margin-top:12px">${tageLeiste(a.w)}</div></section>`;
+    else if(a)h+=`<section class="block"><h2>${a.typ==='freilos'?'Nummer 1: spielfrei':a.typ==='bye'?'Bye Week':'Diese Woche ist spielfrei'}</h2><p style="margin-top:6px">${a.typ==='freilos'?'Als bestes Team der National Conference überspringst du die Wild-Card-Runde.':a.urlaub?'Alle Tage sind Bürotage. Nächste Woche geht es weiter.':'Deine freie Woche der Saison. Tagesziele zählen weiter für Serie und Verlauf, aber nicht für die Bilanz.'}</p>${strandkarte()}<div class="tafel" style="margin-top:12px">${tageLeiste(a.w)}</div></section>`;
     if(c.spiele.length)h+=`<section class="block"><h2>Dein Stand</h2><div class="plaetze">${[['division','Division'],['conference','Conference'],['liga','Liga']].map(([k,t])=>`<button data-a="platz" data-k="${k}"><b>${platz[k]}.</b>${t}</button>`).join('')}</div></section>`;
     if(!d.vor&&!c.pause)h+=`<section class="block"><div class="zeile1"><h2>Deine Wochen</h2><span class="menge">${c.spiele.length} von ${SPIELE} gespielt</span></div><div class="spiele">${kal.map((x,i)=>{const bye=x.typ!=='spiel';return `<span class="${x.jetzt?'jetzt':x.war&&!bye?(x.sieg?'sieg':'nied'):''}" role="img" aria-label="Woche ${i+1}: ${bye?'spielfrei':x.war?(x.sieg?'Sieg':'Niederlage')+` ${x.ich}:${x.er} gegen ${esc(teamName(x.gegner))}`:x.jetzt?'läuft':'offen, '+esc(teamName(x.gegner))}">${bye&&!x.jetzt?'Bye':x.war?(x.sieg?'S':'N'):i+1}</span>`}).join('')}</div></section>`;
     h+=schlagzeilen(c,liga);
@@ -664,7 +752,7 @@ function trendDiagramm(t,von,bis,u,titel){ // t:[{k,v}] lückenlos, Achse von..b
   g+=`<path d="${trendPfad(pk)}V${Y(0)}H${pk[0][0]}Z" style="fill:var(--tinte);opacity:.09"/><path class="linie" d="${trendPfad(pk)}" style="stroke:var(--tinte);stroke-width:2.4"/><path d="M${mx} 19V${Y(0)}" style="stroke:var(--leise)"/><circle cx="${mx}" cy="${my}" r="5" style="fill:var(--tinte);stroke:var(--grund);stroke-width:2"/><text class="wert" x="${lx}" y="14" text-anchor="middle">${text}</text>`;
   return `<svg class="chart" id="trend" viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="${esc(titel)}">${g}<rect data-a="trend" x="${L}" y="0" width="${W-L}" height="${H}" fill="transparent" role="slider" tabindex="0" aria-label="Tag wählen" aria-valuemin="0" aria-valuemax="${t.length-1}" aria-valuenow="${i}" aria-valuetext="${lang(t[i].k)}: ${text}" data-von="${von}" data-tage="${n}" data-l="4" data-b="${W-L-10}"/></svg><p class="klein" style="margin-top:4px">${lang(t[i].k,{weekday:'short',day:'numeric',month:'long',year:'numeric'})}: ${text} pro Tag. Tippe auf die Linie, um einen anderen Tag zu sehen.</p>`}
 function zeigeVerlauf(){const vor=!zaehlt(heute());$('#wahl').hidden=vor;
-  if(vor){$('#verlauf').innerHTML=`<h2>Los geht es am ${lang(S.saison.start,{weekday:'long',day:'numeric',month:'long'})}</h2><p style="margin-top:6px">Ab dem Kickoff siehst du hier deine Diagramme, den 7-Tage-Schnitt und deine Bestwerte. Was du vorher einträgst, ist Test und zählt nicht.</p>`;return}
+  if(vor){$('#verlauf').innerHTML=`<h2>Los geht es am ${lang(S.saison.start,{weekday:'long',day:'numeric',month:'long'})}</h2><p style="margin-top:6px">Ab dem Kickoff siehst du hier deine Diagramme, den 7-Tage-Schnitt und deine Bestwerte. Was du vorher einträgst, ist Test und zählt nicht.</p>${strandkarte()}`;return}
   $('#wahl').innerHTML=[['w','Woche'],['m','Monat'],['j','Jahr'],['a','Gesamt']].map(([z,t])=>`<button data-a="zeit" data-z="${z}" aria-pressed="${z===zeitraum}">${t}</button>`).join('');
   const r=bereich(),h=heute(),mitDaten=new Set(zaehlTage().map(k=>S.tage[k]).flatMap(t=>Object.values(t.h).flatMap(Object.keys)));
   const uebungen=S.ex.filter(e=>!e.aus||mitDaten.has(e.id)),gemischt=new Set(uebungen.map(e=>e.u)).size>1;
@@ -702,7 +790,7 @@ function zeigeVerlauf(){const vor=!zaehlt(heute());$('#wahl').hidden=vor;
       const stark=st.reduce((p,s,i)=>s.teile[0].n>st[p].teile[0].n?i:p,0);
       html+=`<h2 style="margin-top:30px">Deine stärkste Stunde: ${a+stark} Uhr</h2><p class="klein" style="margin-top:2px">${einheit} nach Uhrzeit, ${r.titel.replace('Alle','alle')}</p>${saeulen(st,{an:stark,h:160,u,titel:einheit+' nach Uhrzeit'})}
       <details><summary>Werte als Tabelle</summary><table><tr><th>Zeitraum</th><th>${einheit}</th>${mitLinie?'<th>7-Tage-Schnitt</th>':''}</tr>${b.map((s,i)=>ges[i]?`<tr><td>${s.name}<br><span class="klein">${s.teile.filter(t=>t.n).map(t=>menge(t.n,u)+' '+esc(t.n0)).join(', ')}</span></td><td>${menge(ges[i],u)}</td>${mitLinie?`<td>${linie[i]===undefined?'':menge(linie[i],u)}</td>`:''}</tr>`:'').join('')}</table></details>`}}
-  const sc=$('.filter')?.scrollLeft||0;$('#verlauf').innerHTML=html;$('.filter').scrollLeft=sc}
+  const sc=$('.filter')?.scrollLeft||0;$('#verlauf').innerHTML=html+FUSS();$('.filter').scrollLeft=sc}
 
 /* ---------- Einstellungen ---------- */
 const SCHLOSS='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="14" height="9" rx="2.500" fill="currentColor"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>';
@@ -723,7 +811,7 @@ function zeigeEinst(){const uhr=(a,b,w)=>{let o='';for(let h=a;h<=b;h++)o+=`<opt
   <section class="block"><h2>Spielfeld</h2><div class="wahl" style="background:var(--feld);margin-top:10px">${[['football','Football'],['fussball','Fußball']].map(([k,t])=>`<button data-a="sport" data-k="${k}" aria-pressed="${S.sport===k}">${t}</button>`).join('')}</div></section>
   <section class="block"><h2>Sicherung</h2><p class="klein">${n?`${f(n)} ${n===1?'Trainingstag ist':'Trainingstage sind'} nur auf diesem Gerät gespeichert.`:'Deine Daten liegen nur auf diesem Gerät.'} Löschst du die App, sind sie weg. ${S.sicherung?'Letzte Sicherung: '+lang(S.sicherung,{day:'numeric',month:'long',year:'numeric'})+'.':'Noch keine Sicherung angelegt.'}</p>
   <button class="knopf" data-a="export">Sicherung speichern</button><button class="knopf zwei" data-a="import">Sicherung laden</button><input type="file" id="datei" accept=".json,application/json" hidden></section>
-  <p class="block klein">Pump It Up, Version ${VERSION}</p>`}
+  <p class="block klein">Pump It Up, Version ${VERSION}</p>${FUSS()}`}
 function geaendert(){if(S.tage[heute()])S.tage[heute()].z=zieleNach(heute());sichern();baueUebungen()}
 /* Während der Saison darf kein Tagesziel sinken. Vergleichswert ist der Stand vom Beginn des Tages, damit sich ein Vertipper am selben Tag zurücknehmen lässt.
    Vor dem Kickoff und in der Offseason-Woche ist alles frei. */
@@ -811,6 +899,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){weg=Date.n
 addEventListener('resize',()=>{if(ansicht==='verlauf')zeigeVerlauf()});
 addEventListener('storage',e=>{if(e.key===SPEICHER){S=laden();S.saison??=neueSaison();baueUebungen();zeige()}});
 
+$('#b-verlauf').innerHTML=MOTIV.verlauf();$('#b-einst').innerHTML=MOTIV.einst();
 const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
 $('#hinweis').hidden=!ios||navigator.standalone===true;
 navigator.storage?.persist?.().catch(()=>{});
