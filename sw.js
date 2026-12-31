@@ -1,5 +1,5 @@
 // Offline-Motor: neueste App-Dateien aus dem Netz, ohne oder mit langsamem Netz aus dem Cache.
-const CACHE='pumpitup-v8',DATEIEN=['./','index.html','manifest.json','icon.png'];
+const CACHE='pumpitup-v9',DATEIEN=['./','index.html','manifest.json','icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(DATEIEN.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 // Nur eigene alte Caches löschen: andere Apps unter derselben Adresse behalten ihre.
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(n=>Promise.all(n.filter(x=>x.startsWith('pumpitup-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
