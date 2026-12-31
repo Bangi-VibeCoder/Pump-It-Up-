@@ -50,7 +50,7 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 .serie{font-weight:700}
 .oben .schalter{padding:0 13px;background:rgba(0,18,56,.35);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
 .oben .schalter[aria-pressed=true]{background:var(--gelb);color:var(--navy);box-shadow:none}
-@media (max-width:350px){.oben{gap:5px}.oben button{padding:0 9px;font-size:13px}}
+@media (max-width:350px){.partien button{font-size:11px;gap:4px}.partien .wappen{width:36px;font-size:11px}.liga td:nth-child(5),.liga th:nth-child(5){display:none}.oben{gap:5px}.oben button{padding:0 9px;font-size:13px}}
 #szene .glanz{transition:opacity .4s}
 #szene.frei .glanz{opacity:0}
 #undo{flex:none;align-self:center;min-height:44px;margin:-10px 0;padding:0 16px;border-radius:12px;background:var(--feld);font-weight:700;font-size:15px}
@@ -149,17 +149,41 @@ td+td,th+th{text-align:right;padding-left:12px}
 .spiele span{display:grid;place-items:center;aspect-ratio:1;border-radius:9px;font-weight:700;font-size:14px;color:var(--leise);box-shadow:inset 0 0 0 2px var(--linie)}
 .spiele .sieg{background:#0B7F52;color:#fff;box-shadow:none}.spiele .nied{background:#C9302A;color:#fff;box-shadow:none}
 .spiele .jetzt{color:var(--tinte);box-shadow:inset 0 0 0 3px var(--tinte)}
-.liga{margin-top:8px}.liga td,.liga th{padding:7px 6px;text-align:right}
-.liga td:nth-child(2),.liga th:nth-child(2){text-align:left;width:100%}
-.liga td:first-child,.liga th:first-child{padding-left:8px}
-.liga .ich td{background:var(--gelb);color:#001B4D;font-weight:800}
+.wappen{flex:none;display:inline-grid;place-items:center;width:42px;height:26px;border-radius:7px;transform:skewX(-8deg);color:#fff;font:800 13px/1 var(--font);letter-spacing:.02em}
+.wappen span{transform:skewX(8deg)}
+.liga{margin-top:6px}.liga td,.liga th{padding:3px 4px;text-align:right;vertical-align:middle;white-space:nowrap}
+.liga td:nth-child(2),.liga th:nth-child(2){text-align:left;width:100%;white-space:normal}
+.liga td:first-child{font-weight:700}.liga td:nth-child(3){font-weight:800}
+.liga .ich td{background:var(--gelb);color:#001B4D;font-weight:800}.liga .ich small{color:inherit}
 .liga .sieger td{border-bottom:2px dashed var(--leise)}.liga .grenze td{border-bottom:3px solid var(--tinte)}
-.liga .klein{margin:0;font-size:13px}.liga .ich .klein{color:inherit}
+.teamk{display:flex;align-items:center;gap:10px;min-height:46px;text-align:left;font-weight:700;line-height:1.15;min-width:0}
+.teamk small{display:block;font-size:13px;font-weight:500;color:var(--leise)}
 h3{font:italic 800 19px/1.2 var(--sport);margin:16px 0 4px}
 .team small{display:block;font:500 14px/1.3 var(--font);color:#BFD0F5}
-.baum{list-style:none;padding:0}
-.baum li{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--linie);font-size:15px}
-.baum .raus{text-decoration:line-through;color:var(--leise)}.baum .du{font-weight:800}
+.tafel .wappen{width:58px;height:36px;font-size:18px}
+.wahl.hell{background:var(--feld);margin-top:4px}
+.plaetze{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.plaetze>*{background:var(--feld);border-radius:12px;padding:10px 6px;text-align:center;font-size:15px;color:var(--leise)}
+.plaetze b{display:block;font:italic 800 32px/1.1 var(--sport);color:var(--tinte)}
+.news{list-style:none;padding:0}.news li{padding:10px 0;border-bottom:1px solid var(--linie)}
+.partien,.plan-liste,.baum{list-style:none;padding:0;margin-top:6px}
+.partien li{display:grid;grid-template-columns:1fr 52px 1fr;align-items:center;gap:4px;border-bottom:1px solid var(--linie)}
+.partien li>b{text-align:center;font-variant-numeric:tabular-nums}
+.partien button{display:flex;align-items:center;gap:6px;min-height:46px;min-width:0;font-size:14px;letter-spacing:-.01em;font-weight:700;line-height:1.1}
+.partien button span{min-width:0}.partien .re{flex-direction:row-reverse;text-align:right}.partien .li{text-align:left}
+.partien .raus>span{color:var(--leise);font-weight:500}
+.partien .ich,.plan-liste .jetzt{background:var(--feld);border-radius:10px}
+.plan-liste li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:6px;min-height:50px;border-bottom:1px solid var(--linie);padding-right:8px}
+.plan-liste .wo{text-align:center;font-weight:700;color:var(--leise);font-variant-numeric:tabular-nums}.plan-liste .frei{color:var(--leise)}
+.plan-liste .aus{font-variant-numeric:tabular-nums;color:var(--leise)}
+.aus b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff;font-size:14px;margin-right:4px}.aus .s{background:#0B7F52}.aus .n{background:#C9302A}
+.baum li{padding:8px 0;border-bottom:2px solid var(--linie)}
+.baum li>span{display:flex;align-items:center;gap:10px;min-height:34px;font-weight:700}.baum li>span>span{flex:1}
+.baum .raus{color:var(--leise);font-weight:500}.baum .raus .wappen{opacity:.5}.baum .du>span{text-decoration:underline;text-decoration-color:var(--gelb);text-decoration-thickness:3px;text-underline-offset:4px}
+.baum .wappen span{text-decoration:none}
+.zur{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:700;margin-left:-4px}
+#bande{position:absolute;left:0;right:12.500%;top:62.900%;height:6%;padding:0 0 0 20px;text-align:left;color:var(--gelb);font:700 min(12.500px,3.200vw)/1 var(--font);white-space:nowrap}
+#bande::after{content:'';position:absolute;inset:-14px 0}
 .regeln p{margin-bottom:10px}
 .erg{display:flex;align-items:center;gap:8px}
 .symbol{position:relative;display:block;height:28px}
@@ -210,6 +234,7 @@ nav [aria-current] .voll{fill:var(--gelb)}
       <path id="soll" stroke="#FFD100" stroke-width="5"/><path id="lage" stroke="#001B4D" stroke-width="4"/>
       <g id="tor"></g><ellipse id="schatten" cy="245" rx="17" ry="5" fill="#06260F" opacity=".4"/><g id="ball"></g>
     </svg>
+    <button id="bande" data-a="nav" data-v="saison"></button>
     <div class="stand"><div class="kopfzeile"><h1 class="datum" id="datum"></h1><p class="serie" id="serie"></p></div><div class="zahl" id="zahl"></div><p class="plan" id="plan"></p></div>
     <div class="oben"><button id="zurueck" data-a="heute" hidden>Zu heute</button><button id="buero" class="schalter" data-a="buero" aria-pressed="false" aria-label="Bürotag">Büro</button><button id="gym" class="schalter" data-a="gym" aria-pressed="false" aria-label="Gym-Tag">Gym</button></div>
   </div></div>
@@ -219,7 +244,7 @@ nav [aria-current] .voll{fill:var(--gelb)}
 </main>
 
 <main id="v-saison" hidden>
-  <div class="halle"><div class="kopf zeile1"><h1 id="s-titel">Saison</h1><span id="s-bilanz" class="bilanz"></span></div></div>
+  <div class="halle"><div class="kopf"><div class="zeile1"><h1 id="s-titel">Saison</h1><span id="s-bilanz" class="bilanz"></span></div><div class="wahl" id="s-wahl"></div></div></div>
   <div id="saison"></div>
 </main>
 
@@ -245,7 +270,7 @@ nav [aria-current] .voll{fill:var(--gelb)}
 
 <script>
 'use strict';
-const VERSION=9,SPEICHER='piu.daten';
+const VERSION=10,SPEICHER='piu.daten';
 const FARBEN=['#0F4CC9','#FFD100','#fff','#2E6BE0','#FFD100','#7FA6F5','#fff','#E0A000']; // Konfetti
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -260,13 +285,14 @@ const plus=(d,n)=>{d=new Date(d);d.setDate(d.getDate()+n);return d};
 const heute=()=>key(new Date());
 // Übung: u Einheit ('w' Wiederholungen, 's' Sekunden), s Menge pro Satz, o Sätze am Tag (0 jede Stunde, -1 ohne Ziel), f Farbe
 // S.tage['2026-12-31']={z:{Übung:Tagesziel},h:{Stunde:{Übung:Anzahl}}}
-const START={v:1,ex:[{id:'a',n:'Liegestütze',u:'w',s:10,o:0,f:0,aus:false},{id:'b',n:'Sit-ups',u:'w',s:10,o:0,f:1,aus:false}],plaene:[{ab:'2000-01-01',tage:Array.from({length:7},()=>({von:9,bis:18}))}],buero:[],gym:[],sport:'football',saison:null,tage:{},sicherung:null};
+const START={v:1,ex:[{id:'a',n:'Liegestütze',u:'w',s:10,o:0,f:0,aus:false},{id:'b',n:'Sit-ups',u:'w',s:10,o:0,f:1,aus:false}],plaene:[{ab:'2000-01-01',tage:Array.from({length:7},()=>({von:9,bis:18}))}],buero:[],gym:[],sport:'football',basis:null,saison:null,tage:{},sicherung:null};
 const ganz=(x,a,b,d)=>{x=Math.round(Number(x));return Number.isFinite(x)?Math.min(b,Math.max(a,x)):d};
 // Wochenplan mit Verlauf: jeder Eintrag gilt ab seinem Datum, tage[0]=Montag. Ältere Stände hatten eine Zeit für alle Tage.
 function pruefePlaene(o){const tag=t=>{const von=ganz(t?.von,0,23,9);return{von,bis:ganz(t?.bis,von+1,24,Math.min(24,von+9))}};
   const l=(Array.isArray(o.plaene)?o.plaene:[]).filter(p=>/^\d{4}-\d\d-\d\d$/.test(p?.ab)&&Array.isArray(p.tage)&&p.tage.length===7).map(p=>({ab:p.ab,tage:p.tage.map(tag)})).sort((a,b)=>a.ab<b.ab?-1:1);
   return l.length?l:[{ab:'2000-01-01',tage:Array.from({length:7},()=>tag(o))}]}
 // Bürotage: Liste einzelner Tage. Version 5 hatte sie im Wochenplan, die werden bis heute übernommen.
+const pruefeBasis=b=>b&&/^\d{4}-\d\d-\d\d$/.test(b.tag)&&Array.isArray(b.z)&&b.z.length===7?{tag:b.tag,z:b.z.map(t=>Object.fromEntries(Object.entries(t||{}).map(([id,n])=>[id,ganz(n,0,99999,0)])))}:null;
 const tagListe=l=>[...new Set((Array.isArray(l)?l:[]).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)))].sort();
 function pruefeBuero(o){if(Array.isArray(o.buero))return tagListe(o.buero);
   const aus=[],l=(Array.isArray(o.plaene)?o.plaene:[]).filter(p=>Array.isArray(p?.tage)),h=heute();
@@ -274,15 +300,15 @@ function pruefeBuero(o){if(Array.isArray(o.buero))return tagListe(o.buero);
   return aus}
 // Saison: start ist ein Montag, seed macht Gegner und Tabelle zufällig, aber wiederholbar. Ergebnisse werden immer aus den Tagen berechnet.
 const montagVon=k=>{const d=datum(k);return key(plus(d,-((d.getDay()+6)%7)))};
-function neueSaison(){const h=heute(),m=montagVon(h);return{start:h===m?m:key(plus(datum(m),7)),team:'Dein Team',seed:Math.floor(Math.random()*1e9),ziele:[{nr:1,n:4}],gesehen:''}}
+function neueSaison(){const h=heute(),m=montagVon(h);return{start:h===m?m:key(plus(datum(m),7)),team:'Los Angeles Pumpers',seed:Math.floor(Math.random()*1e9),ziele:[{nr:1,n:4}],gesehen:''}}
 function pruefeSaison(o){const tag=/^\d{4}-\d\d-\d\d$/;if(!o||!tag.test(o.start)||montagVon(o.start)!==o.start)return null;
   // Wochenziel je Saisonnummer. Bis Version 8 hing es am Datum: dann gilt der Wert vom Kickoff für Saison 1.
   const l=Array.isArray(o.ziele)?o.ziele:[],alt=l.filter(x=>tag.test(x?.ab)&&x.ab<=o.start).sort((a,b)=>a.ab<b.ab?-1:1).at(-1);
   let z=l.filter(x=>Number.isInteger(x?.nr)&&x.nr>0).map(x=>({nr:x.nr,n:ganz(x.n,1,7,4)})).sort((a,b)=>a.nr-b.nr);if(!z.length)z=[{nr:1,n:ganz(alt?.n??4,1,7,4)}];
-  return{start:o.start,team:String(o.team||'Dein Team').slice(0,20),seed:ganz(o.seed,0,1e9,1),ziele:z,gesehen:tag.test(o.gesehen)?o.gesehen:''}}
+  return{start:o.start,team:!o.team||o.team==='Dein Team'?'Los Angeles Pumpers':String(o.team).slice(0,20),seed:ganz(o.seed,0,1e9,1),ziele:z,gesehen:tag.test(o.gesehen)?o.gesehen:''}}
 function pruefe(o){ // baut aus fremden Daten (Speicher, Sicherung) einen sauberen Stand oder wirft
   if(!o||o.v!==1||!Array.isArray(o.ex)||typeof o.tage!=='object'||!o.tage)throw Error('Format');
-  const s={v:1,ex:[],plaene:pruefePlaene(o),buero:pruefeBuero(o),gym:tagListe(o.gym),saison:pruefeSaison(o.saison),sport:o.sport==='fussball'?'fussball':'football',tage:{},sicherung:typeof o.sicherung==='string'?o.sicherung.slice(0,10):null},ids=new Set;
+  const s={v:1,ex:[],plaene:pruefePlaene(o),buero:pruefeBuero(o),gym:tagListe(o.gym),basis:pruefeBasis(o.basis),saison:pruefeSaison(o.saison),sport:o.sport==='fussball'?'fussball':'football',tage:{},sicherung:typeof o.sicherung==='string'?o.sicherung.slice(0,10):null},ids=new Set;
 
   for(const e of o.ex){const id=String(e.id).replace(/\W/g,'').slice(0,20);if(!id||ids.has(id))continue;ids.add(id);
     s.ex.push({id,n:String(e.n||'Übung').slice(0,30),u:e.u==='s'?'s':'w',s:ganz(e.s,1,999,10),o:ganz(e.o??0,-1,24,0),f:ganz(e.f,0,7,0),aus:!!e.aus})}
@@ -390,8 +416,8 @@ function baueStadion(){if(feldArt===S.sport)return;feldArt=S.sport;const fb=feld
   const palme=(x,h,n)=>{const y=160-h,k=x+n*h*.16;return `<path d="M${x} 162Q${x+n*2} ${160-h*.55} ${k} ${y}" stroke-width="${2.2+h*.022}"/>`+[[-17,3],[-14,-7],[-5,-12],[7,-12],[15,-6],[17,4]].map(([a,b])=>`<path d="M${k} ${y}Q${k+a*.62} ${y+b-5} ${k+a} ${y+b+5}" stroke-width="2.8"/>`).join('')};
   $('#licht').innerHTML=`<g fill="none" stroke="#001B4D" stroke-linecap="round" opacity=".62">${[[190,42,1],[212,66,-1],[236,50,1],[258,30,-1],[381,58,-1]].map(p=>palme(...p)).join('')}</g>`+g;
   const reihen=['','',''],bunt=['#FFD100','#fff','#2E6BE0','#FFD100','#7FA6F5','#fff','#FFD100','#2E6BE0','#fff','#FFD100','#4F86F0'];let z=7;
-  for(let y=0;y<4;y++)for(let x=0;x<50;x++){z=(z*73+41)%997;reihen[z%3]+=`<circle cx="${x*8+(y%2)*4}" cy="${164+y*8}" r="3" fill="${bunt[z%11]}"/>`}
-  $('#raenge').innerHTML=`<rect y="157" width="390" height="45" fill="#001B4D"/>${reihen.map((t,i)=>`<g class="j${i}">${t}</g>`).join('')}<rect y="191" width="390" height="8" fill="#fff"/>`;
+  for(let y=0;y<3;y++)for(let x=0;x<50;x++){z=(z*73+41)%997;reihen[z%3]+=`<circle cx="${x*8+(y%2)*4}" cy="${161.5+y*6.7}" r="2.900" fill="${bunt[z%11]}"/>`}
+  $('#raenge').innerHTML=`<rect y="157" width="390" height="45" fill="#001B4D"/>${reihen.map((t,i)=>`<g class="j${i}">${t}</g>`).join('')}<rect y="177.500" width="390" height="21" fill="#00102E"/><path d="M0 178H390" stroke="#FFD100" stroke-width="1.600"/>`;
   g='<rect y="196" width="390" height="88" fill="#0D6335"/>';
   for(let i=-1;i<12;i++)g+=`<path d="${flaeche(i/10,(i+1)/10,0,1)}" fill="${i%2?'#1C9A50':'#168345'}"/>`;
   if(fb){g+=`<path d="${flaeche(-.12,0,0,1)}" fill="#FFD100"/><path d="${flaeche(1,1.2,0,1)}" fill="#003594"/><g stroke="#fff" stroke-width="1.8">`;
@@ -440,10 +466,14 @@ function konfetti(){if(ruhig())return;const c=$('#konfetti'),x=c.getContext('2d'
 
 /* ---------- Saison ---------- */
 // Erfundene Liga nach NFL-Muster: 2 Conferences mit je 4 Divisions zu 4 Teams. Nummer = Conference*16 + Division*4 + Platz, 0 bist du.
-const CONF=['Pacific','Atlantic'],DIV=['West','North','South','East'];
-const TEAMS=['','Sacramento Miners','Honolulu Breakers','Fresno Harvesters','Anchorage Icebreakers','Portland Lumberjacks','Boise Pioneers','Spokane Sasquatches','San Antonio Marshals','Austin Scorpions','El Paso Outlaws','Tucson Firebirds','Omaha Thunder','Salt Lake Comets','Reno Jackpots','Santa Fe Sundogs',
-  'Louisville Stallions','Birmingham Ironmen','Lincoln Locomotives','Little Rock Bandits','Fargo Blizzards','Duluth Voyageurs','Milwaukee Brewmasters','Toledo Torches','Savannah Privateers','Charleston Corsairs','Orlando Herons','Mobile Gulls','Hartford Lanterns','Providence Anchors','Albany Sentinels','Richmond Monarchs'];
-const teamName=t=>t?TEAMS[t]:S.saison.team,divName=t=>CONF[t>>4]+' '+DIV[(t>>2)&3];
+const CONF=['National','American'],DIV=['West','North','South','East'];
+// Städte und Divisions wie in der echten Liga, Spitznamen erfunden
+const TEAMS=[['',''],['Seattle','Evergreens'],['San Francisco','Foghorns'],['Phoenix','Sandstorm'],['Chicago','Ironworks'],['Detroit','Engines'],['Green Bay','Lumberjacks'],['Minneapolis','Icebreakers'],['Atlanta','Firebirds'],['Charlotte','Copperheads'],['New Orleans','Trumpets'],['Tampa','Manatees'],['Dallas','Stampede'],['New York','Skyscrapers'],['Philadelphia','Founders'],['Washington','Monuments'],
+  ['Denver','Climbers'],['Kansas City','Pitmasters'],['Las Vegas','Jackpots'],['Los Angeles','Surfers'],['Baltimore','Lighthouses'],['Cincinnati','Steamboats'],['Cleveland','Blacksmiths'],['Pittsburgh','Rivermen'],['Houston','Boosters'],['Indianapolis','Speedsters'],['Jacksonville','Herons'],['Nashville','Strings'],['Buffalo','Snowplows'],['Miami','Palms'],['Boston','Lanterns'],['New York','Taxis']];
+const CODE=['LA','SEA','SF','PHX','CHI','DET','GB','MIN','ATL','CHA','NO','TAM','DAL','NYS','PHI','WAS','DEN','KC','LV','LAS','BAL','CIN','CLE','PIT','HOU','IND','JAX','NAS','BUF','MIA','BOS','NYT'];
+const EIGEN='Los Angeles Pumpers',teamTeile=t=>t?TEAMS[t]:S.saison.team===EIGEN?['Los Angeles','Pumpers']:['',S.saison.team];
+const teamName=t=>teamTeile(t).filter(Boolean).join(' '),code=t=>t||S.saison.team===EIGEN?CODE[t]:S.saison.team.replace(/[^\p{L}\d]/gu,'').slice(0,3).toUpperCase()||'ICH',divName=t=>CONF[t>>4]+' '+DIV[(t>>2)&3];
+const WAPPEN=['#0B5C8A','#7A1F3D','#1F6B3A','#5B3A9E','#8A4B08','#0F6E6E','#9C2F2F','#3F4A5A'],wappen=t=>`<i class="wappen" aria-hidden="true" style="${t?`background:${WAPPEN[(t*3+(t>>2))%8]}`:'background:#003594;color:#FFD100'}"><span>${esc(code(t))}</span></i>`;
 const SPIELE=17,PLAYOFF=7,RUNDEN=['Wild Card','Divisional Round','Conference Championship','Pump Bowl'];
 function zufall(...a){let h=S.saison.seed^0x9e3779b9;for(const x of a){h=Math.imul(h^(x+0x7f4a7c15),0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);h^=h>>>16}return(h>>>0)/4294967296}
 const mische=(l,...a)=>l.map(x=>[zufall(...a,x),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
@@ -460,22 +490,27 @@ function spielplan(nr,folge){const v=[0,1,2,3],R=[];
   const dd=mische([3,4,5],nr,5),rest=mische([6,7,8,9,10,11,12,13,14,15,16],nr,2);
   return[...mische([0,1,2,...rest.slice(0,5)],nr,3),...mische([dd[0],dd[1],...rest.slice(5)],nr,4),dd[2]].map(i=>R[i])}
 const kraft=(nr,t)=>2*zufall(nr,t,3)-1,gewinnt=(nr,j,a,b,bonus=0)=>zufall(nr,j,a,b)<1/(1+Math.exp(-1.25*(kraft(nr,a)-kraft(nr,b))-bonus))?a:b;
+/* Spielstand eines Ligaspiels ohne dich, wiederholbar ausgelost */
+function tore(nr,j,w,l){let v=[0,3,6,7,9,10,13,14,16,17,17,20,20,21,23,24,27,30][Math.floor(zufall(nr,j,w,l,21)*18)],m=[1,2,3,3,3,4,6,7,7,7,8,10,13,14,17,21][Math.floor(zufall(nr,j,w,l,22)*16)];while([1,2,4,5,8,11].includes(v+m))m++;return[v+m,v]}
+function partie(c,j,a,b){const x=c.spiele[j];if(!a||!b)return a?{w:x.sieg?b:a,p:[x.er,x.ich]}:{w:x.sieg?a:b,p:[x.ich,x.er]};const w=gewinnt(c.nr,j,a,b),t=tore(c.nr,j,w,w===a?b:a);return{w,p:w===a?t:[t[1],t[0]]}}
 const gegnerIn=l=>{const g=l.find(x=>x.includes(0));return g[0]||g[1]};
 /* Tabellen nach den bisher gespielten Wochen. Reihenfolge: Siege, direkter Vergleich, Divisions-, Conference-Bilanz, dann Los (du gewinnst es). */
-function ligaStand(nr,plan,spiele){const z=Array.from({length:32},(_,t)=>({t,s:0,n:0,d:0,c:0,duell:{}}));
-  spiele.forEach((x,j)=>{for(const [a,b] of plan[j]){const w=!a||!b?(x.sieg?0:a||b):gewinnt(nr,j,a,b),l=w===a?b:a;z[w].s++;z[l].n++;if(a>>2===b>>2)z[w].d++;if(a>>4===b>>4)z[w].c++;(z[w].duell[l]??=[0,0])[0]++;(z[l].duell[w]??=[0,0])[1]++}});
+function ligaStand(nr,plan,spiele){const z=Array.from({length:32},(_,t)=>({t,s:0,n:0,d:0,c:0,diff:0,folge:'',duell:{}})),c={nr,spiele};
+  spiele.forEach((x,j)=>{for(const [a,b] of plan[j]){const q=partie(c,j,a,b),w=q.w,l=w===a?b:a,dif=Math.abs(q.p[0]-q.p[1]);z[w].s++;z[l].n++;z[w].diff+=dif;z[l].diff-=dif;z[w].folge+='S';z[l].folge+='N';if(a>>2===b>>2)z[w].d++;if(a>>4===b>>4)z[w].c++;(z[w].duell[l]??=[0,0])[0]++;(z[l].duell[w]??=[0,0])[1]++}});
   const ordne=l=>{const direkt=t=>{let g=0,n=0;for(const u of l)if(u!==t&&z[u].s===z[t].s){const e=z[t].duell[u];if(e){g+=e[0];n+=e[0]+e[1]}}return n?g/n:.5},los=t=>t?zufall(nr,t,6):2;
     return[...l].sort((a,b)=>z[b].s-z[a].s||direkt(b)-direkt(a)||z[b].d-z[a].d||z[b].c-z[a].c||los(b)-los(a))};
   const div=Array.from({length:8},(_,d)=>ordne([0,1,2,3].map(i=>d*4+i)));
   const setz=[0,1].map(c=>{const sieger=ordne(div.slice(c*4,c*4+4).map(l=>l[0]));return[...sieger,...ordne(div.slice(c*4,c*4+4).flatMap(l=>l.slice(1)))]});
-  return{z,div,setz}}
+  return{z,div,setz,alle:ordne(z.map(x=>x.t))}}
 /* Playoffs wie in der NFL: je Conference 7 Teams, Nummer 1 hat spielfrei, danach spielt immer der Beste gegen den Schlechtesten der Setzliste */
 const paarungen=(f,r)=>r===3?[[f[0][0],f[1][0]]]:f.flatMap(l=>r===0?[[l[1],l[6]],[l[2],l[5]],[l[3],l[4]]]:r===1?[[l[0],l[3]],[l[1],l[2]]]:[[l[0],l[1]]]);
-function spieleRunde(c,sieg){const r=c.runde,spiele=paarungen(c.felder,r).map(([a,b])=>({a,b,w:!a[0]||!b[0]?(sieg?(a[0]?b:a):(a[0]?a:b)):gewinnt(c.nr,40+r,a[0],b[0],r===3?0:.3)===a[0]?a:b}));
+function spieleRunde(c,sieg,y){const r=c.runde,spiele=paarungen(c.felder,r).map(([a,b])=>{if(!a[0]||!b[0]){const w=sieg?(a[0]?b:a):(a[0]?a:b);return{a,b,w,p:y?(a[0]?[y.er,y.ich]:[y.ich,y.er]):null}}
+    const w=gewinnt(c.nr,40+r,a[0],b[0],r===3?0:.3)===a[0]?a:b,t=tore(c.nr,40+r,w[0],w===a?b[0]:a[0]);return{a,b,w,p:w===a?t:[t[1],t[0]]}});
   c.runden.push(spiele);c.felder=r===3?[[spiele[0].w]]:c.felder.map((l,i)=>[...(r===0?[l[0]]:[]),...spiele.filter(x=>x.a[0]>>4===i).map(x=>x.w)].sort((x,y)=>x[1]-y[1]));c.runde++}
 const wochenziel=nr=>(S.saison.ziele.findLast(z=>z.nr<=nr)??S.saison.ziele[0]).n;
 // Die laufende Saison ist gesperrt, einstellbar ist immer nur die nächste
-const freieSaison=()=>{const d=saisonStand();return d.vor?1:d.c.nr+1};
+const naechsterKickoff=()=>heute()<S.saison.start?S.saison.start:key(plus(datum(montagVon(heute())),7));
+const freieSaison=()=>{const d=saisonStand();return d.vor?1:d.c.pause?d.c.nr:d.c.nr+1};
 /* Eine Woche: Tagesziel = Touchdown (7 Punkte), mindestens halbes Tagesziel = Field Goal (3 Punkte).
    Bürotage senken das Wochenziel nur, wenn sonst nicht genug Tage übrig wären. Ohne einen möglichen Tag ist spielfrei. */
 function woche(m,nr){const h=heute(),tage=Array.from({length:7},(_,i)=>{const k=key(plus(datum(m),i)),b=buero(k),td=k<=h&&erreicht(k),st=!td&&!b&&k<=h&&S.tage[k]?stand(k):null;
@@ -486,12 +521,13 @@ function punkte(w,nr,spiel){const lohn=zufall(nr,spiel,5)<.5?3:6,ende=7*(w.n-1)+
   const ich=7*w.g+3*w.fg,h=heute();let er=w.sieg?ende:Math.max(ende,ich+lohn); // ohne Wochenziel dreht der Gegner das Spiel
   if(w.laeuft){er=0;for(let i=0;i<w.n;i++)if(w.tage[Math.floor(zufall(nr,spiel,6,i)*7)].k<h)er+=i===w.n-1?lohn:7}
   return{ich,er}}
-/* Spielt alle Wochen seit dem Start durch: 17 Spiele und eine Bye Week, dann K.-o.-Runden. Danach folgt direkt die nächste Saison. */
+/* Spielt alle Wochen seit dem Start durch: 17 Spiele und eine Bye Week, dann K.-o.-Runden. Danach folgt eine Offseason-Woche, dann die nächste Saison. */
 function saisonStand(){const h=heute(),jetzt=montagVon(h),alte=[];let folge=Array.from({length:8},(_,d)=>mische([0,1,2,3],0,d,9).map(i=>d*4+i));
   const neu=nr=>({nr,plan:spielplan(nr,folge),spiele:[],runden:[],felder:null,runde:-1,bye:false,byeNach:4+Math.floor(zufall(nr,10)*9),verlauf:[]});
   let c=neu(1),aktuell=null;if(h<S.saison.start)return{vor:true,alte,c};
-  const ende=erg=>{while(c.runde<4)spieleRunde(c,false);c.meister=c.felder[0][0][0];c.ergebnis=erg;folge=c.liga.div;alte.push(c);c=neu(c.nr+1)};
-  for(let m=S.saison.start;m<=jetzt;m=key(plus(datum(m),7))){const w=woche(m,c.nr),x={m,w,woche:c.verlauf.length+1},fertig=y=>{if(w.laeuft){aktuell=y;return false}c.verlauf.push(y);return true};
+  const ende=erg=>{while(c.runde<4)spieleRunde(c,false);c.meister=c.felder[0][0][0];c.ergebnis=erg;folge=c.liga.div;alte.push(c);c=neu(c.nr+1);c.pause=true}; // danach eine Offseason-Woche, in der alles frei einstellbar ist
+  for(let m=S.saison.start;m<=jetzt;m=key(plus(datum(m),7))){const w=woche(m,c.nr),x={m,w,woche:c.verlauf.length+1,haupt:c.runde<0},fertig=y=>{if(w.laeuft){aktuell=y;return false}c.verlauf.push(y);return true};
+    if(c.pause){if(w.laeuft)aktuell={...x,typ:'offseason'};else c.pause=false;continue}
     if(w.frei||(c.runde<0&&!c.bye&&c.spiele.length===c.byeNach)){const bye=c.runde<0&&!c.bye;if(fertig({...x,typ:bye?'bye':'frei',urlaub:w.frei})&&bye)c.bye=true;continue}
     if(c.runde<0){const j=c.spiele.length,y={...x,typ:'spiel',gegner:gegnerIn(c.plan[j]),...punkte(w,c.nr,j),sieg:w.sieg};if(!fertig(y))continue;
       c.spiele.push(y);if(c.spiele.length===SPIELE){c.liga=ligaStand(c.nr,c.plan,c.spiele);c.platz=c.liga.setz[0].indexOf(0)+1;c.felder=c.liga.setz.map(l=>l.slice(0,PLAYOFF).map((t,i)=>[t,i+1]));c.runde=0;if(c.platz>PLAYOFF)ende('Playoffs verpasst')}
@@ -499,7 +535,7 @@ function saisonStand(){const h=heute(),jetzt=montagVon(h),alte=[];let folge=Arra
     const r=c.runde,g=paarungen(c.felder,r).find(([a,b])=>!a[0]||!b[0]);
     if(!g){if(fertig({...x,typ:'freilos',runde:r}))spieleRunde(c,true);continue}
     const y={...x,typ:'playoff',runde:r,gegner:g[0][0]||g[1][0],...punkte(w,c.nr,20+r),sieg:w.sieg};if(!fertig(y))continue;
-    spieleRunde(c,w.sieg);if(!w.sieg)ende(r===3?'Pump Bowl verloren':'Aus: '+RUNDEN[r]);else if(r===3)ende('Meister')}
+    spieleRunde(c,w.sieg,y);if(!w.sieg)ende(r===3?'Pump Bowl verloren':'Aus: '+RUNDEN[r]);else if(r===3)ende('Meister')}
   return{c,alte,aktuell}}
 const bilanz=l=>l.filter(x=>x.sieg).length+'-'+l.filter(x=>!x.sieg).length;
 const spielName=x=>x.typ==='playoff'||x.typ==='freilos'?RUNDEN[x.runde]:'Woche '+x.woche;
@@ -508,36 +544,73 @@ const BALL='<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><
 const POKAL='<svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h10v7a5 5 0 0 1-10 0z" fill="#FFD100"/><path d="M9 6H4.500v1.500A4.500 4.500 0 0 0 9 12M19 6h4.500v1.500A4.500 4.500 0 0 1 19 12M14 16v6M9.500 24h9"/></svg>';
 function tageLeiste(w){const text={td:'Tagesziel geschafft',gym:'Gym-Tag, Tagesziel geschafft',fg:'mindestens die Hälfte',buero:'Bürotag',nichts:'kein Tagesziel',heute:'heute, noch offen',offen:'noch offen'};
   return `<div class="tagel">${w.tage.map((t,i)=>`<div role="img" aria-label="${TAGE[i]}: ${text[t.gym?'gym':t.art]}"><span class="${t.art}${t.gym?' gym':''}">${t.art==='td'?BALL:t.art==='fg'?'+3':t.art==='buero'?'Büro':t.art==='nichts'?'0':''}</span>${TAGE[i].slice(0,2)}</div>`).join('')}</div>`}
-const ligaZeilen=(l,z,platz)=>`<table class="liga"><tr><th>${platz?'Platz':''}</th><th>Team</th><th>Siege</th><th>Nied.</th></tr>${l.map((t,i)=>`<tr class="${t?'':'ich'}${platz&&i===PLAYOFF-1?' grenze':platz&&i===3?' sieger':''}"><td>${i+1}</td><td>${esc(teamName(t))}${platz?` <span class="klein">${DIV[(t>>2)&3]}</span>`:''}</td><td>${z[t].s}</td><td>${z[t].n}</td></tr>`).join('')}</table>`;
-function zeigeSaison(){const d=saisonStand(),{c,aktuell:a}=d,titel=d.alte.filter(x=>x.ergebnis==='Meister').length,start=lang(S.saison.start,{weekday:'long',day:'numeric',month:'long'});let html='';
-  $('#s-titel').textContent='Saison '+c.nr;$('#s-bilanz').textContent=d.vor?'':bilanz(c.spiele);
-  const regeln=`<details><summary>So funktioniert die Saison</summary><div class="regeln"><p>Jede Woche von Montag bis Sonntag ist ein Spiel. Jedes erreichte Tagesziel ist ein Touchdown mit 7 Punkten, ab der Hälfte gibt es 3 Punkte. Ein Gym-Tag zählt als Touchdown.</p><p>Über den Sieg entscheidet allein dein Wochenziel: erreicht heißt gewonnen, sonst dreht der Gegner das Spiel am Sonntag noch. Während der Saison ist es gesperrt, ändern kannst du es erst für die nächste.</p><p>Der Spielplan folgt der NFL-Formel: 17 Spiele in 18 Wochen und eine freie Bye Week. Gegen die drei Teams deiner Division spielst du je zweimal.</p><p>In jeder Conference kommen sieben Teams in die Playoffs: die vier Divisionssieger auf Platz 1 bis 4 und drei Wild Cards. Nummer 1 hat in der ersten Runde spielfrei. Danach beginnt die nächste Saison.</p><p>Bei gleich vielen Siegen zählen der direkte Vergleich, dann die Siege in der Division und in der Conference.</p><p>Bürotage senken dein Wochenziel, wenn sonst nicht genug Tage übrig wären. Sind alle sieben Tage Bürotage, wird die Woche zur Bye Week oder ist spielfrei.</p><p>Trägst du etwas nach, wird das Ergebnis neu berechnet.</p></div></details>`;
-  // Spielplan mit gespielten, laufenden und kommenden Wochen
-  const haupt=c.verlauf.filter(x=>x.typ==='spiel'||x.typ==='bye'||(x.typ==='frei'&&c.spiele.length<SPIELE)),reihe=haupt.map(x=>({...x,war:true}));if(a&&c.runde<0)reihe.push({...a,jetzt:true});
-  if(c.runde<0){let bye=c.bye||a?.typ==='bye',j=c.spiele.length+(a?.typ==='spiel'?1:0);while(j<SPIELE||!bye){if(!bye&&(j===c.byeNach||j===SPIELE)){reihe.push({typ:'bye'});bye=true}else reihe.push({typ:'spiel',gegner:gegnerIn(c.plan[j++])})}}
-  const planListe=`<details style="margin-top:8px"><summary>Alle Gegner und Ergebnisse</summary><table><tr><th>Woche</th><th>Ergebnis</th></tr>${reihe.map((x,i)=>`<tr><td>${i+1}. ${x.typ==='spiel'?`${teamName(x.gegner)}<br><span class="klein">${divName(x.gegner)}${x.gegner<4?', Divisionsspiel':''}</span>`:x.typ==='bye'?'Bye Week':'spielfrei'}</td><td>${x.typ!=='spiel'?'':x.war?`<b>${x.sieg?'Sieg':'Niederlage'}</b> ${x.ich}:${x.er}<br><span class="klein">Ziele: ${x.w.g} von ${x.w.n}</span>`:x.jetzt?'läuft':'offen'}</td></tr>`).join('')}</table></details>`;
-  if(d.vor){const n=wochenziel(1),g=gegnerIn(c.plan[0]),t=tageBisKickoff();
-    html=`<section class="block"><h2>Kickoff: ${start}</h2><p style="margin-top:6px">Noch ${t} ${t===1?'Tag':'Tage'}. Dann starten Tagesziele, Auswertung und deine erste Saison. Alles davor ist Test und zählt nicht.</p><p style="margin-top:10px">Du spielst in der Division <b>Pacific West</b>. Dein erster Gegner: <b>${teamName(g)}</b> (${divName(g)}).</p>
-      <h2 style="margin-top:26px">Dein Wochenziel: ${n} ${n===1?'Tagesziel':'Tagesziele'}</h2><p style="margin-top:6px">So viele brauchst du von Montag bis Sonntag für einen Sieg. Ab dem Kickoff ist das Ziel für die ganze Saison gesperrt.</p><button class="knopf" data-a="nav" data-v="einst" data-ziel="saison">Wochenziel und Teamname ändern</button>${planListe}${regeln}</section>`}
-  else{const liga=c.liga??ligaStand(c.nr,c.plan,c.spiele),z=liga.z,rekord=t=>`${z[t].s}-${z[t].n}`,platz=liga.setz[0].indexOf(0)+1;
-    if(a&&a.gegner!==undefined){const w=a.w,fehlt=w.n-w.g,po=a.typ==='playoff',satz=w.sieg?`Sieg gesichert! ${po?(a.runde===3?'Du holst den Titel.':'Du bist eine Runde weiter.'):'Alles Weitere ist Kür.'}`:w.rest<fehlt?`Der Sieg ist diese Woche nicht mehr möglich. ${po?'Damit endet deine Saison am Sonntag.':'Am Montag geht es weiter.'}`:`Noch ${fehlt} ${fehlt===1?'Tagesziel':'Tagesziele'} bis zum Sieg, ${w.rest} ${w.rest===1?'Tag ist':'Tage sind'} übrig.`;
-      html+=`<section class="block"><div class="tafel"><p class="tkopf">${spielName(a)}${po?'':` von ${reihe.length}${a.gegner<4?', Divisionsspiel':''}`}</p>${[[0,a.ich],[a.gegner,a.er]].map(([t,p])=>`<div class="team"><span>${esc(teamName(t))}<small>${rekord(t)}, ${divName(t)}</small></span>${tafelZahl(p)}</div>`).join('')}${tageLeiste(w)}</div><p style="margin-top:12px;font-weight:700">${satz}</p>${w.n<wochenziel(c.nr)?`<p class="klein">Wegen deiner Bürotage reichen diese Woche ${w.n} statt ${wochenziel(c.nr)}.</p>`:''}</section>`}
-    else if(a)html+=`<section class="block"><h2>${a.typ==='freilos'?'Nummer 1: spielfrei':a.typ==='bye'?'Bye Week':'Diese Woche ist spielfrei'}</h2><p style="margin-top:6px">${a.typ==='freilos'?'Als bestes Team der Pacific Conference überspringst du die Wild-Card-Runde.':a.urlaub?'Alle Tage sind Bürotage. Nächste Woche geht es weiter.':'Deine freie Woche der Saison. Tagesziele zählen weiter für Serie und Verlauf, aber nicht für die Bilanz.'}</p><div class="tafel" style="margin-top:12px">${tageLeiste(a.w)}</div></section>`;
-    if(c.runde>=0)html+=`<section class="block"><h2>Playoffs</h2>${RUNDEN.map((n,i)=>{const l=c.runden[i]??(i===c.runde?paarungen(c.felder,i).map(([x,y])=>({a:x,b:y})):null),tm=(x,g)=>`<span class="${x[0]?'':'du'}${g.w&&g.w[0]!==x[0]?' raus':''}">${x[1]} ${esc(teamName(x[0]))}</span>`;return `<h3>${n}</h3>${l?`<ul class="baum">${l.map(g=>`<li>${tm(g.a,g)}${tm(g.b,g)}</li>`).join('')}</ul>`:'<p class="klein" style="margin:0">offen</p>'}`}).join('')}<p class="klein">Die Zahl vor dem Team ist der Platz auf der Setzliste. Wer durchgestrichen ist, ist raus.</p></section>`;
-    html+=`<section class="block"><div class="zeile1"><h2>${c.runde>=0?'Hauptrunde':'Spielplan'}</h2><span class="menge">${c.spiele.length} von ${SPIELE} gespielt</span></div><div class="spiele">${reihe.map((x,i)=>{const bye=x.typ!=='spiel';return `<span class="${x.jetzt?'jetzt':x.war&&!bye?(x.sieg?'sieg':'nied'):''}" role="img" aria-label="Woche ${i+1}: ${bye?'spielfrei':x.war?(x.sieg?'Sieg':'Niederlage')+` ${x.ich}:${x.er} gegen ${teamName(x.gegner)}`:x.jetzt?'läuft':'offen, '+teamName(x.gegner)}">${bye&&!x.jetzt?'Bye':x.war?(x.sieg?'S':'N'):i+1}</span>`}).join('')}</div>${planListe}</section>`;
-    html+=`<section class="block"><h2>Pacific West</h2>${ligaZeilen(liga.div[0],z)}</section>
-      <section class="block"><h2>Playoff-Bild Pacific</h2><p class="klein" style="margin-top:2px">${c.spiele.length?`Du bist auf Platz ${platz}. ${platz===1?'Das wäre das Freilos in der ersten Runde.':platz<=4?'Als Divisionssieger wärst du in den Playoffs.':platz<=PLAYOFF?'Mit einer Wild Card wärst du in den Playoffs.':`Für die Playoffs brauchst du Platz ${PLAYOFF} oder den Divisionssieg.`}`:'Nach der ersten Woche siehst du hier deinen Platz.'}</p>
-      ${ligaZeilen(liga.setz[0],z,true)}<p class="klein">Platz 1 bis 4: Divisionssieger. Platz 5 bis 7: Wild Cards.</p>
-      <details><summary>Alle Divisions</summary>${liga.div.map((l,i)=>`<h3>${CONF[i>>2]} ${DIV[i&3]}</h3>${ligaZeilen(l,z)}`).join('')}</details></section>`;
-    if(d.alte.length)html+=`<section class="block"><div class="zeile1"><h2>Deine Saisons</h2><span class="menge">${titel} Titel</span></div><dl class="liste werte" style="margin-top:4px">${[...d.alte].reverse().map(x=>`<div><dt>Saison ${x.nr}: ${bilanz(x.spiele)}<br><span class="klein">${x.platz<=4?'Divisionssieger, ':''}${x.ergebnis==='Meister'?'Pump Bowl gewonnen':'Meister: '+teamName(x.meister)}</span></dt><dd class="erg">${x.ergebnis==='Meister'?POKAL:''}${x.ergebnis}</dd></div>`).join('')}</dl></section>`;
-    html+=`<section class="block">${regeln}</section>`}
-  $('#saison').innerHTML=html}
+let saisonTab='spiel',tabWahl='division',planWahl='team',planWoche=null,teamSeite=null;
+const mz=(n,a,b)=>`${n} ${n===1?a:b}`,serieKurz=f=>{if(!f)return'';const e=f.at(-1);let n=0;while(f.at(-1-n)===e)n++;return e+n};
+const teamKnopf=t=>{const [stadt,nick]=teamTeile(t);return `<button class="teamk" data-a="team" data-t="${t}">${wappen(t)}<span>${stadt?`<small>${stadt}</small>`:''}${esc(nick)}</span></button>`};
+const tabellenHtml=(l,z,linien)=>`<table class="liga"><tr><th><span class="sr">Platz</span></th><th>Team</th><th>S</th><th>N</th><th>Diff</th><th>Serie</th></tr>${l.map((t,i)=>`<tr class="${t?'':'ich'}${linien&&i===PLAYOFF-1?' grenze':linien&&i===3?' sieger':''}"><td>${i+1}</td><td>${teamKnopf(t)}</td><td>${z[t].s}</td><td>${z[t].n}</td><td>${z[t].diff>0?'+':''}${z[t].diff}</td><td>${serieKurz(z[t].folge)}</td></tr>`).join('')}</table>`;
+/* Alle Wochen der Saison in Reihenfolge: gespielt, laufend, kommend. j = Spielrunde der Liga */
+function kalender(c,a){let j=0;const l=c.verlauf.filter(x=>x.haupt).map(x=>({...x,war:true,j:x.typ==='spiel'?j++:null}));
+  if(a&&c.runde<0&&!c.pause)l.push({...a,jetzt:true,j:a.typ==='spiel'?j++:null});
+  if(c.runde<0){let bye=c.bye||a?.typ==='bye';while(j<SPIELE||!bye){if(!bye&&(j===c.byeNach||j===SPIELE)){l.push({typ:'bye'});bye=true}else l.push({typ:'spiel',gegner:gegnerIn(c.plan[j]),j:j++})}}
+  return l}
+function schlagzeilen(c,liga){const n=c.spiele.length;if(!n)return'';const z=liga.z,rek=t=>`${z[t].s}-${z[t].n}`,l=[],erster=liga.alle[0],div=liga.div[0];
+  l.push(erster?`<b>${esc(teamName(erster))}</b> ist mit ${rek(erster)} das beste Team der Liga.`:`<b>Du führst die ganze Liga an</b>, mit ${rek(0)}.`);
+  const hoch=c.plan[n-1].map(([a,b])=>({a,b,...partie(c,n-1,a,b)})).filter(x=>x.a&&x.b).sort((x,y)=>Math.abs(y.p[0]-y.p[1])-Math.abs(x.p[0]-x.p[1]))[0],v=hoch.w===hoch.a?hoch.b:hoch.a;
+  l.push(`Höchster Sieg der letzten Woche: <b>${esc(teamName(hoch.w))}</b> schlägt ${esc(teamName(v))} ${Math.max(...hoch.p)}:${Math.min(...hoch.p)}.`);
+  if(div[0]===0){const d=z[0].s-z[div[1]].s;l.push(`In deiner Division liegt <b>${esc(teamName(div[1]))}</b> ${d?mz(d,'Sieg','Siege')+' hinter dir':'gleichauf mit dir'}.`)}
+  else{const d=z[div[0]].s-z[0].s;l.push(`Auf den Divisionssieg fehlen dir ${d?mz(d,'Sieg','Siege'):'nur die besseren Vergleiche'}. Vorn ist <b>${esc(teamName(div[0]))}</b>.`)}
+  return `<section class="block"><h2>Rund um die Liga</h2><ul class="news">${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`}
+function zeigeSaison(){const d=saisonStand(),{c,aktuell:a}=d,liga=c.liga??ligaStand(c.nr,c.plan,c.spiele),z=liga.z,kal=kalender(c,a),rekord=t=>`${z[t].s}-${z[t].n}`,platz={division:liga.div[0].indexOf(0)+1,conference:liga.setz[0].indexOf(0)+1,liga:liga.alle.indexOf(0)+1};
+  $('#s-titel').textContent='Saison '+c.nr;$('#s-bilanz').textContent=d.vor||c.pause?'':bilanz(c.spiele);
+  $('#s-wahl').innerHTML=[['spiel','Spiel'],['plan','Spielplan'],['tabelle','Tabelle'],['playoffs','Playoffs']].map(([k,t])=>`<button data-a="stab" data-k="${k}" aria-pressed="${k===saisonTab}">${t}</button>`).join('');
+  const teil=teamSeite!==null?seiteTeam(teamSeite):({spiel:seiteSpiel,plan:seitePlan,tabelle:seiteTabelle,playoffs:seitePlayoffs})[saisonTab]();$('#saison').innerHTML=teil;
+  function seiteSpiel(){let h='';const kickoff=lang(naechsterKickoff(),{weekday:'long',day:'numeric',month:'long'});
+    if(d.vor||c.pause){const n=wochenziel(c.nr),g=gegnerIn(c.plan[0]),t=Math.round((datum(naechsterKickoff())-datum(heute()))/864e5);
+      h+=`<section class="block"><h2>${c.pause?`Offseason: Saison ${c.nr} startet am ${kickoff}`:'Kickoff: '+kickoff}</h2><p style="margin-top:6px">${c.pause?'Nur in dieser Woche kannst du Wochenziel und Tagesziele frei ändern, auch nach unten. Tagesziele zählen weiter für Serie und Verlauf.':`Noch ${mz(t,'Tag','Tage')}. Dann starten Tagesziele, Auswertung und deine erste Saison. Alles davor ist Test und zählt nicht.`}</p>
+        <div class="tafel" style="margin-top:14px"><p class="tkopf">Woche 1${g<4?', Divisionsspiel':''}</p>${[0,g].map(t=>`<div class="team"><span>${esc(teamName(t))}<small>${divName(t)}</small></span>${wappen(t)}</div>`).join('')}</div>
+        <h2 style="margin-top:26px">Dein Wochenziel: ${mz(n,'Tagesziel','Tagesziele')}</h2><p style="margin-top:6px">So viele brauchst du von Montag bis Sonntag für einen Sieg. Ab dem Kickoff ist das Ziel für die ganze Saison gesperrt, und Tagesziele kannst du nur noch erhöhen.</p><button class="knopf" data-a="nav" data-v="einst" data-ziel="saison">Wochenziel und Teamname ändern</button></section>`}
+    else if(a&&a.gegner!==undefined){const w=a.w,fehlt=w.n-w.g,po=a.typ==='playoff',satz=w.sieg?`Sieg gesichert! ${po?(a.runde===3?'Du holst den Titel.':'Du bist eine Runde weiter.'):'Alles Weitere ist Kür.'}`:w.rest<fehlt?`Der Sieg ist diese Woche nicht mehr möglich. ${po?'Damit endet deine Saison am Sonntag.':'Am Montag geht es weiter.'}`:`Noch ${mz(fehlt,'Tagesziel','Tagesziele')} bis zum Sieg, ${w.rest} ${w.rest===1?'Tag ist':'Tage sind'} übrig.`;
+      h+=`<section class="block"><div class="tafel"><p class="tkopf">${spielName(a)}${po?'':` von ${kal.length}${a.gegner<4?', Divisionsspiel':''}`}</p>${[[0,a.ich],[a.gegner,a.er]].map(([t,p])=>`<div class="team"><span>${esc(teamName(t))}<small>${rekord(t)}, ${divName(t)}</small></span>${tafelZahl(p)}</div>`).join('')}${tageLeiste(w)}</div><p style="margin-top:12px;font-weight:700">${satz}</p>${w.n<wochenziel(c.nr)?`<p class="klein">Wegen deiner Bürotage reichen diese Woche ${w.n} statt ${wochenziel(c.nr)}.</p>`:''}</section>`}
+    else if(a)h+=`<section class="block"><h2>${a.typ==='freilos'?'Nummer 1: spielfrei':a.typ==='bye'?'Bye Week':'Diese Woche ist spielfrei'}</h2><p style="margin-top:6px">${a.typ==='freilos'?'Als bestes Team der National Conference überspringst du die Wild-Card-Runde.':a.urlaub?'Alle Tage sind Bürotage. Nächste Woche geht es weiter.':'Deine freie Woche der Saison. Tagesziele zählen weiter für Serie und Verlauf, aber nicht für die Bilanz.'}</p><div class="tafel" style="margin-top:12px">${tageLeiste(a.w)}</div></section>`;
+    if(c.spiele.length)h+=`<section class="block"><h2>Dein Stand</h2><div class="plaetze">${[['division','Division'],['conference','Conference'],['liga','Liga']].map(([k,t])=>`<button data-a="platz" data-k="${k}"><b>${platz[k]}.</b>${t}</button>`).join('')}</div></section>`;
+    if(!d.vor&&!c.pause)h+=`<section class="block"><div class="zeile1"><h2>Deine Wochen</h2><span class="menge">${c.spiele.length} von ${SPIELE} gespielt</span></div><div class="spiele">${kal.map((x,i)=>{const bye=x.typ!=='spiel';return `<span class="${x.jetzt?'jetzt':x.war&&!bye?(x.sieg?'sieg':'nied'):''}" role="img" aria-label="Woche ${i+1}: ${bye?'spielfrei':x.war?(x.sieg?'Sieg':'Niederlage')+` ${x.ich}:${x.er} gegen ${esc(teamName(x.gegner))}`:x.jetzt?'läuft':'offen, '+esc(teamName(x.gegner))}">${bye&&!x.jetzt?'Bye':x.war?(x.sieg?'S':'N'):i+1}</span>`}).join('')}</div></section>`;
+    h+=schlagzeilen(c,liga);
+    if(d.alte.length){const titel=d.alte.filter(x=>x.ergebnis==='Meister').length;h+=`<section class="block"><div class="zeile1"><h2>Deine Saisons</h2><span class="menge">${titel} Titel</span></div><dl class="liste werte" style="margin-top:4px">${[...d.alte].reverse().map(x=>`<div><dt>Saison ${x.nr}: ${bilanz(x.spiele)}<br><span class="klein">${x.platz<=4?'Divisionssieger, ':''}${x.ergebnis==='Meister'?'Pump Bowl gewonnen':'Meister: '+esc(teamName(x.meister))}</span></dt><dd class="erg">${x.ergebnis==='Meister'?POKAL:''}${x.ergebnis}</dd></div>`).join('')}</dl></section>`}
+    return h+`<section class="block"><details><summary>So funktioniert die Saison</summary><div class="regeln"><p>Jede Woche von Montag bis Sonntag ist ein Spiel. Jedes erreichte Tagesziel ist ein Touchdown mit 7 Punkten, ab der Hälfte gibt es 3 Punkte. Ein Gym-Tag zählt als Touchdown.</p><p>Über den Sieg entscheidet allein dein Wochenziel: erreicht heißt gewonnen, sonst dreht der Gegner das Spiel am Sonntag noch.</p><p>Während der Saison ist das Wochenziel gesperrt, und dein Tagesziel kannst du nur erhöhen. Zwischen zwei Saisons liegt eine Offseason-Woche, in der alles frei ist.</p><p>Der Spielplan folgt der NFL-Formel: 17 Spiele in 18 Wochen und eine freie Bye Week. Gegen die drei Teams deiner Division spielst du je zweimal.</p><p>In jeder Conference kommen sieben Teams in die Playoffs: die vier Divisionssieger auf Platz 1 bis 4 und drei Wild Cards. Nummer 1 hat in der ersten Runde spielfrei.</p><p>Bei gleich vielen Siegen zählen der direkte Vergleich, dann die Siege in der Division und in der Conference.</p><p>Bürotage senken dein Wochenziel, wenn sonst nicht genug Tage übrig wären. Sind alle sieben Tage Bürotage, wird die Woche zur Bye Week oder ist spielfrei.</p><p>Trägst du etwas nach, wird das Ergebnis neu berechnet.</p></div></details></section>`}
+  function seitePlan(){let h=`<section class="block"><div class="wahl hell">${[['team','Dein Team'],['liga','Ganze Liga']].map(([k,t])=>`<button data-a="pwahl" data-k="${k}" aria-pressed="${k===planWahl}">${t}</button>`).join('')}</div>`;
+    if(planWahl==='team')return h+teamPlan(0)+'</section>';
+    const jetzt=kal.findIndex(x=>x.jetzt),i=Math.min(kal.length-1,planWoche??(jetzt>=0?jetzt:c.runde>=0?kal.length-1:0)),x=kal[i],pfeil=(r,t,p)=>`<button data-a="pwoche" data-i="${i+r}" aria-label="${t}" ${kal[i+r]?'':'disabled'}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></button>`;
+    h+=`<div class="blaettern" style="margin-top:8px">${pfeil(-1,'Vorige Woche','M15 5l-7 7 7 7')}<h2>Woche ${i+1}${x.jetzt?' (läuft)':''}</h2>${pfeil(1,'Nächste Woche','M9 5l7 7-7 7')}</div>`;
+    if(x.typ!=='spiel')return h+`<p style="margin-top:10px">${x.typ==='bye'?'Bye Week: Die ganze Liga hat spielfrei.':'Spielfrei wegen deiner Bürotage.'}</p></section>`;
+    const spiele=[...c.plan[x.j]].sort((p,q)=>(q.includes(0)?1:0)-(p.includes(0)?1:0));
+    return h+`<ul class="partien">${spiele.map(([p,q])=>{const e=x.war?partie(c,x.j,p,q):null,seite=(t,cl)=>`<button class="${cl}${e&&e.w!==t?' raus':''}" data-a="team" data-t="${t}" aria-label="${esc(teamName(t))}">${wappen(t)}<span>${esc(teamTeile(t)[1])}</span></button>`;return `<li class="${p&&q?'':'ich'}">${seite(p,'li')}<b>${e?e.p.join(':'):x.jetzt&&(!p||!q)?(p?`${a.er}:${a.ich}`:`${a.ich}:${a.er}`):x.jetzt?'läuft':'gegen'}</b>${seite(q,'re')}</li>`}).join('')}</ul></section>`}
+  function teamPlan(t){return `<ul class="plan-liste">${kal.map((x,i)=>{if(x.typ!=='spiel')return `<li><span class="wo">${i+1}</span><span class="frei">${x.typ==='bye'?'Bye Week':'spielfrei'}</span></li>`;
+      const g=c.plan[x.j].find(q=>q.includes(t)),o=g[0]===t?g[1]:g[0],e=x.war?partie(c,x.j,...g):null,p=e?(g[0]===t?e.p:[e.p[1],e.p[0]]):null;
+      return `<li class="${x.jetzt?'jetzt':''}"><span class="wo">${i+1}</span>${teamKnopf(o)}<span class="aus">${e?`<b class="${e.w===t?'s':'n'}">${e.w===t?'S':'N'}</b> ${p.join(':')}`:x.jetzt?(t?'läuft':`${a.ich}:${a.er}`):o>>2===t>>2?'Division':'offen'}</span></li>`}).join('')}</ul>`}
+  function seiteTabelle(){const leer=!c.spiele.length?'<p class="klein" style="margin-top:10px">Noch wurde nicht gespielt. Die Reihenfolge ist ausgelost.</p>':'';
+    let h=`<section class="block"><div class="wahl hell">${[['division','Division'],['conference','Conference'],['liga','Liga']].map(([k,t])=>`<button data-a="twahl" data-k="${k}" aria-pressed="${k===tabWahl}">${t}</button>`).join('')}</div>${leer}`;
+    if(tabWahl==='division'){const da=[0,...[1,2,3,4,5,6,7]];h+=da.map(i=>`<h2 style="margin-top:20px">${CONF[i>>2]} ${DIV[i&3]}</h2>${tabellenHtml(liga.div[i],z)}`).join('')}
+    if(tabWahl==='conference')h+=[0,1].map(i=>`<h2 style="margin-top:20px">${CONF[i]} Conference</h2>${tabellenHtml(liga.setz[i],z,true)}`).join('')+'<p class="klein">Platz 1 bis 4 sind die Divisionssieger, Platz 5 bis 7 die Wild Cards. Unter der dicken Linie reicht es nicht für die Playoffs.</p>';
+    if(tabWahl==='liga')h+=`<h2 style="margin-top:20px">Alle 32 Teams</h2>${tabellenHtml(liga.alle,z)}`;
+    return h+'<p class="klein">S = Siege, N = Niederlagen, Diff = Punktedifferenz. Tippe auf ein Team für seinen Spielplan.</p></section>'}
+  function seitePlayoffs(){const tm=(x,g,i)=>`<span class="${x[0]?'':'du'}${g.w&&g.w[0]!==x[0]?' raus':''}">${wappen(x[0])}<span>${x[1]}. ${esc(teamTeile(x[0])[1])}</span>${g.p?`<b>${g.p[i]}</b>`:''}</span>`,liste=l=>`<ul class="baum">${l.map(g=>`<li>${tm(g.a,g,0)}${tm(g.b,g,1)}</li>`).join('')}</ul>`;
+    if(c.runde>=0)return `<section class="block">${RUNDEN.map((n,i)=>{const l=c.runden[i]??(i===c.runde?paarungen(c.felder,i).map(([x,y])=>({a:x,b:y})):null);return `<h2 style="margin-top:${i?24:6}px">${n}</h2>${l?liste(l):'<p class="klein">Die Paarungen stehen nach der vorigen Runde fest.</p>'}`}).join('')}</section>`;
+    const f=liga.setz.map(l=>l.slice(0,PLAYOFF).map((t,i)=>[t,i+1])),alle=paarungen(f,0),p=platz.conference;
+    return `<section class="block"><h2>Wenn heute Playoffs wären</h2><p style="margin-top:6px">${c.spiele.length?(p===1?'Du wärst Nummer 1 der National Conference und hättest in der ersten Runde spielfrei.':p<=4?`Du wärst als Divisionssieger auf Platz ${p} dabei.`:p<=PLAYOFF?`Du wärst mit einer Wild Card auf Platz ${p} dabei.`:`Du wärst auf Platz ${p} und damit nicht dabei. Es reicht bis Platz ${PLAYOFF} oder mit dem Divisionssieg.`):'Noch wurde nicht gespielt. Ab der ersten Woche siehst du hier, wer dabei wäre.'}</p>
+      ${[0,1].map(i=>`<h2 style="margin-top:22px">${CONF[i]} Conference</h2><p class="klein" style="margin:4px 0 0">Spielfrei: 1. ${esc(teamName(f[i][0][0]))}</p>${liste(alle.slice(i*3,i*3+3).map(([x,y])=>({a:x,b:y})))}`).join('')}</section>`}
+  function seiteTeam(t){const pd=liga.div[t>>2].indexOf(t)+1,pc=liga.setz[t>>4].indexOf(t)+1,pl=liga.alle.indexOf(t)+1,[stadt,nick]=teamTeile(t);
+    return `<section class="block"><button class="zur" data-a="team" data-t=""><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button><div class="tafel"><div class="team"><span>${stadt?`<small>${stadt}</small>`:''}${esc(nick)}<small>${divName(t)}</small></span>${wappen(t)}</div><div class="team"><span>Bilanz</span><span>${rekord(t)}</span></div></div>
+      <div class="plaetze">${[['Division',pd],['Conference',pc],['Liga',pl]].map(([k,n])=>`<div><b>${n}.</b>${k}</div>`).join('')}</div></section><section class="block"><h2>Spielplan</h2>${teamPlan(t)}</section>`}
+}
 /* Kleine Anzeige am Reiter: Tagesziele dieser Woche */
-function zeigeMarke(){const el=$('#marke'),a=saisonStand().aktuell,w=a?.w;el.hidden=a?.gegner===undefined;if(el.hidden)return;el.textContent=w.g+'/'+w.n;el.classList.toggle('sieg',w.sieg)}
+function zeigeMarke(){const d=saisonStand(),a=d.aktuell,w=a?.w,el=$('#marke'),spiel=a?.gegner!==undefined;el.hidden=!spiel;if(spiel){el.textContent=w.g+'/'+w.n;el.classList.toggle('sieg',w.sieg)}
+  const tagText=()=>lang(naechsterKickoff(),{day:'numeric',month:'long'});
+  $('#bande').textContent=d.vor?`Kickoff am ${tagText()}: ${code(0)} gegen ${code(gegnerIn(d.c.plan[0]))}`:d.c.pause?`Offseason bis zum ${tagText()}`:!spiel?(a.typ==='bye'?'Bye Week: spielfrei':a.typ==='freilos'?'Nummer 1: spielfrei':'Spielfrei')
+    :`${a.typ==='playoff'?RUNDEN[a.runde]:'Woche '+a.woche}: ${code(0)} ${a.ich}, ${code(a.gegner)} ${a.er}${w.sieg?'. Sieg gesichert!':w.rest<w.n-w.g?'':`. Noch ${w.n-w.g} bis zum Sieg`}`}
 /* Nach Wochenende einmal das Ergebnis melden */
 function meldeErgebnis(){const jetzt=montagVon(heute());if(jetzt<S.saison.start||S.saison.gesehen>=jetzt)return;S.saison.gesehen=jetzt;sichern();
-  if(jetzt===S.saison.start){toast(`Kickoff! Ab jetzt zählt alles. Dein Wochenziel für Saison 1: ${wochenziel(1)} ${wochenziel(1)===1?'Tagesziel':'Tagesziele'}, gesperrt bis Saisonende.`,9000);return konfetti()}
-  const d=saisonStand(),vorige=key(plus(datum(jetzt),-7)),alt=d.alte.at(-1),x=[...(alt?.verlauf??[]),...d.c.verlauf].find(y=>y.m===vorige);if(!x||x.gegner===undefined)return;
+  const d=saisonStand(),nr=d.c.nr;if(!d.c.pause&&!d.c.verlauf.length&&d.aktuell){toast(`Kickoff zu Saison ${nr}! ${nr===1?'Ab jetzt zählt alles. ':''}Dein Wochenziel: ${wochenziel(nr)} ${wochenziel(nr)===1?'Tagesziel':'Tagesziele'}, gesperrt bis Saisonende.`,9000);return konfetti()}
+  const vorige=key(plus(datum(jetzt),-7)),alt=d.alte.at(-1),x=[...(alt?.verlauf??[]),...d.c.verlauf].find(y=>y.m===vorige);if(!x||x.gegner===undefined)return;
   const fertig=alt&&alt.verlauf.at(-1)===x;toast(`${spielName(x)}: ${x.sieg?'Sieg':'Niederlage'}, ${x.ich}:${x.er} gegen ${teamName(x.gegner)}. ${fertig?(alt.ergebnis==='Meister'?`Du bist Meister der Saison ${alt.nr}!`:`Saison ${alt.nr} beendet: ${alt.ergebnis}.`):`Bilanz ${bilanz(d.c.spiele)}.`}`,9000);if(x.sieg)konfetti()}
 
 /* ---------- Verlauf ---------- */
@@ -632,10 +705,11 @@ function zeigeVerlauf(){const vor=!zaehlt(heute());$('#wahl').hidden=vor;
   const sc=$('.filter')?.scrollLeft||0;$('#verlauf').innerHTML=html;$('.filter').scrollLeft=sc}
 
 /* ---------- Einstellungen ---------- */
+const SCHLOSS='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="14" height="9" rx="2.500" fill="currentColor"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>';
 const zielText=()=>{const vor=!zaehlt(heute()),k=vor?S.saison.start:heute(),n=stdZahl(k),l=aktiv().filter(e=>saetze(e,k));return gym(k)?'Heute ist Gym-Tag, dein Tagesziel gilt als erreicht.':buero(k)?'Heute ist Bürotag, also kein Ziel.':`${vor?'Zum Kickoff am '+lang(k,{day:'numeric',month:'long'})+':':'Heute'} ${n} ${n===1?'Stunde':'Stunden'}.`+(l.length?' Tagesziel: '+l.map(e=>menge(e.s*saetze(e,k),e.u)+' '+esc(e.n)).join(', ')+'.':'')};
 const belegt=id=>zaehlTage().some(k=>summe(k,id));
-function zeigeEinst(){const uhr=(a,b,w)=>{let o='';for(let h=a;h<=b;h++)o+=`<option value="${h}" ${h===w?'selected':''}>${h} Uhr</option>`;return o},frei=freieSaison(),ex=aktiv(),aus=S.ex.filter(e=>e.aus),n=zaehlTage().length;
-  $('#einst').innerHTML=`<section class="block"><h2>Übungen</h2>  ${ex.map(e=>`<div class="satz" data-id="${e.id}"><span class="punkt" style="--c:var(--f${e.f})"></span><input class="eingabe" data-f="n" value="${esc(e.n)}" maxlength="30" aria-label="Name der Übung" enterkeyhint="done"><button class="weg" data-a="weg" aria-label="${esc(e.n)} entfernen"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
+function zeigeEinst(){const uhr=(a,b,w)=>{let o='';for(let h=a;h<=b;h++)o+=`<option value="${h}" ${h===w?'selected':''}>${h} Uhr</option>`;return o},frei=freieSaison(),zu=gesperrt(),ex=aktiv(),aus=S.ex.filter(e=>e.aus),n=zaehlTage().length;
+  $('#einst').innerHTML=`<section class="block"><h2>Übungen</h2>${zu?'<p class="schloss">'+SCHLOSS+'<span>Während der Saison kannst du dein Tagesziel nur erhöhen. Vertippt? Am selben Tag kannst du es zurücknehmen.</span></p>':''}  ${ex.map(e=>`<div class="satz" data-id="${e.id}"><span class="punkt" style="--c:var(--f${e.f})"></span><input class="eingabe" data-f="n" value="${esc(e.n)}" maxlength="30" aria-label="Name der Übung" enterkeyhint="done"><button class="weg" data-a="weg" aria-label="${esc(e.n)} entfernen"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
     <div class="dazu"><input class="eingabe" data-f="s" type="number" inputmode="numeric" min="1" max="999" value="${e.s}" aria-label="${esc(e.n)}: Menge pro Satz"><select class="eingabe" data-f="u" aria-label="${esc(e.n)}: Einheit" ${belegt(e.id)?'disabled':''}><option value="w">Wdh.</option><option value="s" ${e.u==='s'?'selected':''}>Sek.</option></select><select class="eingabe" data-f="o" aria-label="${esc(e.n)}: wie oft">${[[0,'jede Stunde'],...[1,2,3,4,5,6,8,10].map(x=>[x,x+'-mal am Tag']),[-1,'ohne Ziel']].map(([x,t])=>`<option value="${x}" ${x===e.o?'selected':''}>${t}</option>`).join('')}</select></div></div>`).join('')}
   ${ex.some(e=>belegt(e.id))?'<p class="klein">Wdh. oder Sek. lässt sich nur ändern, solange für die Übung noch nichts eingetragen ist.</p>':''}
   ${ex.length<8?'<div class="paar"><button class="knopf zwei" data-a="neu" data-u="w">+ Wiederholungen</button><button class="knopf zwei" data-a="neu" data-u="s">+ Zeitübung</button></div>':'<p class="klein">Acht Übungen sind das Maximum.</p>'}
@@ -644,13 +718,20 @@ function zeigeEinst(){const uhr=(a,b,w)=>{let o='';for(let h=a;h<=b;h++)o+=`<opt
   <button class="knopf zwei" data-a="alle">Zeiten von Montag für alle übernehmen</button>
   <p class="klein" id="tagesziel" style="color:var(--tinte)">${zielText()}</p>
   <p class="klein">Der Plan wiederholt sich jede Woche. Änderungen gelten ab heute, frühere Tage bleiben unverändert. Büro- und Gym-Tage schaltest du auf der Seite „Heute“ oben rechts ein.</p></section>
-  <section class="block" id="e-saison"><h2>Saison</h2>${frei>1?`<p class="schloss"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="14" height="9" rx="2.500" fill="currentColor"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg><span>Saison ${frei-1}: <b>${wochenziel(frei-1)} ${wochenziel(frei-1)===1?'Tagesziel':'Tagesziele'}</b> pro Woche, gesperrt bis Saisonende</span></p>`:''}
-  <div class="zeiten"><label><span>${frei>1?`Wochenziel ab Saison ${frei}`:'Wochenziel'}</span><select class="eingabe" data-f="ziel">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${n===wochenziel(frei)?'selected':''}>${n} ${n===1?'Tagesziel':'Tagesziele'}</option>`).join('')}</select></label><label><span>Teamname</span><input class="eingabe" data-f="team" value="${esc(S.saison.team)}" maxlength="20" enterkeyhint="done"></label></div><p class="klein">So viele Tagesziele brauchst du von Montag bis Sonntag für einen Sieg. ${frei>1?'Das Ziel der laufenden Saison lässt sich nicht mehr ändern.':`Frei wählbar bis zum Kickoff am ${lang(S.saison.start,{day:'numeric',month:'long'})}, danach für die ganze Saison gesperrt.`}</p></section>
+  <section class="block" id="e-saison"><h2>Saison</h2>${zu?`<p class="schloss">${SCHLOSS}<span>Saison ${frei-1}: <b>${wochenziel(frei-1)} ${wochenziel(frei-1)===1?'Tagesziel':'Tagesziele'}</b> pro Woche, gesperrt bis Saisonende</span></p>`:''}
+  <div class="zeiten"><label><span>${frei>1?`Wochenziel ab Saison ${frei}`:'Wochenziel'}</span><select class="eingabe" data-f="ziel">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${n===wochenziel(frei)?'selected':''}>${n} ${n===1?'Tagesziel':'Tagesziele'}</option>`).join('')}</select></label><label><span>Teamname</span><input class="eingabe" data-f="team" value="${esc(S.saison.team)}" maxlength="20" enterkeyhint="done"></label></div><p class="klein">So viele Tagesziele brauchst du von Montag bis Sonntag für einen Sieg. ${zu?'Das Ziel der laufenden Saison lässt sich nicht mehr ändern.':`Frei wählbar bis zum Kickoff am ${lang(naechsterKickoff(),{day:'numeric',month:'long'})}, danach für die ganze Saison gesperrt.`}</p></section>
   <section class="block"><h2>Spielfeld</h2><div class="wahl" style="background:var(--feld);margin-top:10px">${[['football','Football'],['fussball','Fußball']].map(([k,t])=>`<button data-a="sport" data-k="${k}" aria-pressed="${S.sport===k}">${t}</button>`).join('')}</div></section>
   <section class="block"><h2>Sicherung</h2><p class="klein">${n?`${f(n)} ${n===1?'Trainingstag ist':'Trainingstage sind'} nur auf diesem Gerät gespeichert.`:'Deine Daten liegen nur auf diesem Gerät.'} Löschst du die App, sind sie weg. ${S.sicherung?'Letzte Sicherung: '+lang(S.sicherung,{day:'numeric',month:'long',year:'numeric'})+'.':'Noch keine Sicherung angelegt.'}</p>
   <button class="knopf" data-a="export">Sicherung speichern</button><button class="knopf zwei" data-a="import">Sicherung laden</button><input type="file" id="datei" accept=".json,application/json" hidden></section>
   <p class="block klein">Pump It Up, Version ${VERSION}</p>`}
 function geaendert(){if(S.tage[heute()])S.tage[heute()].z=zieleNach(heute());sichern();baueUebungen()}
+/* Während der Saison darf kein Tagesziel sinken. Vergleichswert ist der Stand vom Beginn des Tages, damit sich ein Vertipper am selben Tag zurücknehmen lässt.
+   Vor dem Kickoff und in der Offseason-Woche ist alles frei. */
+const gesperrt=()=>{const d=saisonStand();return!d.vor&&!d.c.pause};
+const wochenZiele=()=>S.plaene.at(-1).tage.map(t=>Object.fromEntries(aktiv().filter(e=>e.o>=0).map(e=>[e.id,e.s*(e.o||t.bis-t.von)])));
+function aendere(fn){const vorher=JSON.stringify([S.ex,S.plaene]),zu=gesperrt();if(zu&&S.basis?.tag!==heute())S.basis={tag:heute(),z:wochenZiele()};fn();
+  if(zu){const neu=wochenZiele();if(!S.basis.z.every((t,i)=>Object.entries(t).every(([id,n])=>(neu[i][id]||0)>=n))){[S.ex,S.plaene]=JSON.parse(vorher);sichern();zeigeEinst();toast('Während der Saison kannst du das Tagesziel nur erhöhen. Senken geht wieder in der Offseason.',6500);return false}}
+  geaendert();return true}
 async function exportiere(){const vorher=S.sicherung;S.sicherung=heute();const file=new File([JSON.stringify(S)],`Pump-It-Up-Sicherung-${heute()}.json`,{type:'application/json'});
   try{if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
@@ -660,7 +741,7 @@ async function exportiere(){const vorher=S.sicherung;S.sicherung=heute();const f
 async function importiere(file){let neu;try{neu=pruefe(JSON.parse(await file.text()))}catch{return toast('Das ist keine Pump-It-Up-Sicherung. Wähle eine Datei, die mit „Pump-It-Up-Sicherung“ beginnt.')}
   const n=Object.keys(neu.tage).length,alt=Object.keys(S.tage).length;
   if(!confirm(`Sicherung mit ${n} Trainingstagen laden? Deine jetzigen ${alt} Trainingstage werden dadurch ersetzt.`))return;
-  if(neu.saison?.seed===S.saison.seed){neu.saison.ziele=S.saison.ziele;neu.saison.start=S.saison.start} // Sperre bleibt, auch mit alter Sicherung
+  if(neu.saison?.seed===S.saison.seed){neu.saison.ziele=S.saison.ziele;neu.saison.start=S.saison.start;if(gesperrt()){neu.ex=S.ex;neu.plaene=S.plaene;neu.basis=S.basis}} // Sperre bleibt, auch mit alter Sicherung
   S=neu;S.saison??=neueSaison();if(sichern())toast('Sicherung geladen.');markiert=null;nur=null;baueUebungen();zeige()}
 
 /* ---------- Steuerung ---------- */
@@ -669,7 +750,7 @@ function zeige(){for(const v of ['heute','saison','verlauf','einst'])$('#v-'+v).
   $$('nav button').forEach(b=>b.dataset.v===ansicht?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   zeigeMarke();({heute:zeigeHeute,saison:zeigeSaison,verlauf:zeigeVerlauf,einst:zeigeEinst})[ansicht]()}
 const AKTION={
-  nav(b){ansicht=b.dataset.v;tagWahl=stdWahl=null;if(ansicht==='verlauf'){anker=heute();markiert=trendTag=null}zeige();scrollTo(0,0);if(b.dataset.ziel==='saison')$('#e-saison').scrollIntoView()},
+  nav(b){ansicht=b.dataset.v;teamSeite=planWoche=null;if(b.id==='bande')saisonTab='spiel';tagWahl=stdWahl=null;if(ansicht==='verlauf'){anker=heute();markiert=trendTag=null}zeige();scrollTo(0,0);if(b.dataset.ziel==='saison')$('#e-saison').scrollIntoView()},
   heute(){tagWahl=stdWahl=null;zeige()},
   std(b){const h=+b.dataset.h;stdWahl=!tagWahl&&h===new Date().getHours()?null:h;zeigeHeute()},
   pump(b){const id=b.closest('.ueb').dataset.id;trage(id,S.ex.find(e=>e.id===id).s)},
@@ -677,7 +758,13 @@ const AKTION={
   undo(){if(letzte)setze(letzte.k,letzte.h,letzte.id,letzte.alt);undoWeg();zeige()},
   buero(){schalte('buero')},
   gym(){schalte('gym')},
-  alle(){const l=planAb(heute()),m=l[0];for(const x of l){x.von=m.von;x.bis=m.bis}geaendert();zeigeEinst();toast(`Alle Tage: ${m.von} bis ${m.bis} Uhr.`)},
+  alle(){let m;if(!aendere(()=>{const l=planAb(heute());m=l[0];for(const x of l){x.von=m.von;x.bis=m.bis}}))return;zeigeEinst();toast(`Alle Tage: ${m.von} bis ${m.bis} Uhr.`)},
+  stab(b){saisonTab=b.dataset.k;teamSeite=null;zeigeSaison();scrollTo(0,0)},
+  platz(b){saisonTab='tabelle';tabWahl=b.dataset.k;zeigeSaison();scrollTo(0,0)},
+  twahl(b){tabWahl=b.dataset.k;zeigeSaison()},
+  pwahl(b){planWahl=b.dataset.k;planWoche=null;zeigeSaison()},
+  pwoche(b){planWoche=+b.dataset.i;zeigeSaison()},
+  team(b){teamSeite=b.dataset.t===''?null:+b.dataset.t;zeigeSaison();scrollTo(0,0)},
   sport(b){S.sport=b.dataset.k;sichern();zeigeEinst()},
   hinweisweg(){$('#hinweis').hidden=true},
   zeit(b){zeitraum=b.dataset.z;markiert=trendTag=null;zeigeVerlauf()},
@@ -688,12 +775,12 @@ const AKTION={
   oeffnen(b){const k=b.dataset.k;zeitraum=k.length===7?'m':'j';anker=k.length===7?k+'-01':k+'-01-01';markiert=trendTag=null;zeigeVerlauf()},
   bearbeiten(b){const k=b.dataset.k;ansicht='heute';tagWahl=k===heute()?null:k;stdWahl=null;zeige();scrollTo(0,0)},
   neu(b){const zeit=b.dataset.u==='s',frei=['Plank','Hocke halten'].find(n=>!S.ex.some(e=>e.n===n)),belegt=new Set(aktiv().map(e=>e.f)),alle=new Set(S.ex.map(e=>e.f)),farbe=[...Array(8).keys()].findIndex(i=>!alle.has(i));
-    S.ex.push({id:'x'+Date.now().toString(36),n:zeit?frei??'Neue Zeitübung':'Neue Übung',u:zeit?'s':'w',s:zeit?60:10,o:zeit?1:0,f:farbe>=0?farbe:Math.max(0,[...Array(8).keys()].findIndex(i=>!belegt.has(i))),aus:false});geaendert();zeigeEinst();
+    S.ex.push({id:'x'+Date.now().toString(36),n:zeit?frei??'Neue Zeitübung':'Neue Übung',u:zeit?'s':'w',s:zeit?60:10,o:zeit?1:0,f:farbe>=0?farbe:Math.max(0,[...Array(8).keys()].findIndex(i=>!belegt.has(i))),aus:false});aendere(()=>{});zeigeEinst();
     const i=$$('.satz [data-f=n]').at(-1);i.focus();i.select()},
   weg(b){const id=b.closest('.satz').dataset.id,e=S.ex.find(x=>x.id===id),hat=belegt(id);
     if(!confirm(hat?`„${e.n}“ ausblenden? Die bisherigen Werte bleiben im Verlauf.`:`„${e.n}“ entfernen?`))return;
-    if(hat)e.aus=true;else S.ex=S.ex.filter(x=>x!==e);geaendert();zeigeEinst()},
-  ein(b){if(aktiv().length>=8)return toast('Acht Übungen sind das Maximum. Blende zuerst eine andere aus.');S.ex.find(e=>e.id===b.dataset.id).aus=false;geaendert();zeigeEinst()},
+    if(aendere(()=>{if(hat)e.aus=true;else S.ex=S.ex.filter(x=>x!==e)}))zeigeEinst()},
+  ein(b){if(aktiv().length>=8)return toast('Acht Übungen sind das Maximum. Blende zuerst eine andere aus.');aendere(()=>{S.ex.find(e=>e.id===b.dataset.id).aus=false});zeigeEinst()},
   export:exportiere,import(){$('#datei').click()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)AKTION[b.dataset.a](b,e)});
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-a=trend]')&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();const im=trendDaten(nur);waehleTrend(key(plus(datum(trendTag??im.at(-1).k),e.key==='ArrowLeft'?-1:1)));$('[data-a=trend]').focus();return}
@@ -706,12 +793,13 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.closest('.ueb')){const id=t.closest('.ueb').dataset.id;return trage(id,0,t.value===''?0:t.value)}
   const feld=t.dataset.f;if(!feld)return;
   if(feld==='ziel'){const nr=freieSaison();S.saison.ziele=[...S.saison.ziele.filter(x=>x.nr<nr),{nr,n:+t.value}];sichern();zeigeEinst();return}
-  if(feld==='team'){S.saison.team=t.value.trim().slice(0,20)||'Dein Team';t.value=S.saison.team;sichern();return}
+  if(feld==='team'){S.saison.team=t.value.trim().slice(0,20)||EIGEN;t.value=S.saison.team;sichern();return}
+  if(!aendere(()=>{
   if(feld==='von'||feld==='bis'){const x=planAb(heute())[+t.closest('.wtag').dataset.i];if(feld==='von'){const d=x.bis-x.von;x.von=+t.value;x.bis=Math.min(24,x.von+d)}else x.bis=+t.value}
 
   if(feld==='u'||feld==='o'){const x=S.ex.find(y=>y.id===t.closest('.satz').dataset.id);if(feld==='o')x.o=+t.value;else{x.u=t.value;x.s=x.u==='s'?60:10}}
   if(feld==='n'||feld==='s'){const x=S.ex.find(y=>y.id===t.closest('.satz').dataset.id);if(feld==='n')x.n=t.value.trim().slice(0,30)||x.n;else x.s=ganz(t.value,1,999,x.s);t.value=x[feld]}
-  geaendert();if(feld!=='n'&&feld!=='s')zeigeEinst();else $('#tagesziel').innerHTML=zielText()});
+  }))return;if(feld!=='n'&&feld!=='s')zeigeEinst();else $('#tagesziel').innerHTML=zielText()});
 
 /* Tageswechsel: der neue Tag startet leer, der alte bleibt im Verlauf */
 function uhr(){const j=heute()+new Date().getHours();if(j===gesehen)return;gesehen=j;if(!tagWahl)stdWahl=null;
