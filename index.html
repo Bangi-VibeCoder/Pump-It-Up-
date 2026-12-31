@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pump It Up</title>
 <meta name="description" content="Trainingstracker: Wiederholungen pro Stunde zählen, Verlauf ansehen">
-<meta name="theme-color" content="#FFC928">
+<meta name="theme-color" content="#1B2FD0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pump It Up">
@@ -15,8 +15,8 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{--tinte:#2A1145;--leise:#6A5A80;--halle:#FFC928;--linie:#E7E1EF;--feld:#F4F0FA;--weiss:#fff;color-scheme:light;
-  --font:ui-rounded,"SF Pro Rounded",Poppins,system-ui,sans-serif}
+:root{--tinte:#0B1440;--leise:#525C86;--himmel:#1B2FD0;--gelb:#FFD21F;--linie:#E1E6F5;--feld:#F0F3FC;--weiss:#fff;color-scheme:light;
+  --font:-apple-system,system-ui,sans-serif;--sport:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--weiss);-webkit-text-size-adjust:100%}
 body{font:500 17px/1.4 var(--font);color:var(--tinte);overscroll-behavior-y:none}
@@ -27,21 +27,23 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* Halle: Kopfbereich mit Ball */
-.halle{background:var(--halle);padding-top:env(safe-area-inset-top)}
-.szene{position:relative;aspect-ratio:390/268;overflow:hidden}
-.szene svg{position:absolute;inset:0;width:100%;height:100%}
-.stand{position:absolute;left:20px;top:10px;pointer-events:none;font-size:min(17px,4.36vw)}
+/* Stadion: Kopfbereich mit Spielfeld */
+.halle{background:var(--himmel);color:#fff;padding-top:env(safe-area-inset-top)}
+.szene{position:relative;aspect-ratio:390/284;overflow:hidden}
+.szene>svg{position:absolute;inset:0;width:100%;height:100%}
+.stand{position:absolute;left:20px;top:10px;pointer-events:none;font-size:min(17px,4.36vw);font-weight:600}
 .datum{font-size:1em;font-weight:600}
-.zahl{font-size:min(23vw,108px);line-height:.95;font-weight:900;letter-spacing:-.04em;margin:4px 0 4px -3px}
-.zahl.lang{font-size:min(18vw,84px)}
-.serie{font-size:.92em;font-weight:700;margin-top:2px}
-.kolben{transition:transform .13s ease-in}
-.kolben.runter{transform:translateY(20px)}
+.zahl{margin:3px 0 1px -5px}
+.zahl svg{display:block;height:min(18.6vw,89px);overflow:visible}
+.plan{font-weight:700}
+.welle .j0,.welle .j1,.welle .j2{animation:huepf .42s ease-in-out 6 alternate}
+.welle .j1{animation-delay:.14s}.welle .j2{animation-delay:.28s}
+@keyframes huepf{to{transform:translateY(-7px)}}
 .oben{position:absolute;right:14px;top:8px;display:flex;gap:8px}
-.oben button{background:var(--tinte);color:#fff;border-radius:22px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px}
+.serie{font-size:min(17px,4.36vw);font-weight:700;margin:2px 6px 0 0}
+.oben button{background:#fff;color:var(--tinte);border-radius:12px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px}
 .kopf{padding:14px 20px 16px}
-.kopf h1{font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.kopf h1{font:italic 800 40px/1.05 var(--sport)}
 
 .hinweis{display:flex;gap:12px;align-items:flex-start;padding:14px 20px;background:var(--tinte);color:#fff;font-size:15px}
 .hinweis button{flex:none;min-width:44px;min-height:44px;margin:-8px -12px -8px 0;font-weight:700}
@@ -49,7 +51,7 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 /* Stundenleiste */
 .block{padding:14px 20px 0}
 .zeile1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-h2{font-size:21px;line-height:1.2;font-weight:800}
+h2{font:italic 800 25px/1.15 var(--sport)}
 .menge{color:var(--leise);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stunden{display:grid;gap:8px 5px;margin-top:12px}
 .std{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--leise);font-variant-numeric:tabular-nums}
@@ -63,25 +65,28 @@ h2{font-size:21px;line-height:1.2;font-weight:800}
 /* Übungen */
 .ueb{padding:14px 0 15px;border-bottom:2px solid var(--linie)}
 .ueb:last-child{border-bottom:0}
-.ueb b{font-size:19px;font-weight:800;overflow-wrap:anywhere}
+.ueb b{font:italic 800 23px/1.2 var(--sport);overflow-wrap:anywhere}
 .luft{height:8px;border-radius:4px;background:color-mix(in srgb,var(--c) 18%,#fff);margin:7px 0 12px;overflow:hidden}
 .luft i{display:block;height:100%;border-radius:4px;background:var(--c);transition:width .35s}
 .tasten{display:flex;gap:14px;align-items:stretch}
-.regler{display:flex;flex:1;background:var(--feld);border-radius:16px;min-width:0}
+.regler,.pump{transform:skewX(-8deg)}
+.regler>*,.pump span{transform:skewX(8deg)}
+.regler{display:flex;flex:1;background:var(--feld);border-radius:12px;min-width:0}
 .regler button{flex:1;min-width:44px;font-size:28px;font-weight:700;line-height:1}
 .regler input{flex:1.2;width:20px;min-width:52px;border:0;background:none;text-align:center;font-size:24px;font-weight:800;border-radius:10px;-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button{-webkit-appearance:none}
-.pump{flex:1;min-height:56px;border-radius:16px;background:var(--c);color:#fff;font-size:28px;font-weight:900;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 68%,#000);margin-bottom:6px;transition:transform .06s,box-shadow .06s}
-.pump:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.pump{flex:1;min-height:60px;border-radius:12px;background:var(--c);color:#fff;font:italic 800 34px/1 var(--sport);transition:transform .08s,filter .08s}
+.pump span{display:block}
+.pump:active{transform:skewX(-8deg) scale(.95);filter:brightness(.82)}
 
 /* Verlauf */
-.wahl{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:14px;padding:3px;margin-top:14px}
-.wahl button{min-height:44px;border-radius:11px;font-weight:700;font-size:16px}
+.wahl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;color:var(--tinte);border-radius:12px;padding:3px;margin-top:14px}
+.wahl button{min-height:44px;border-radius:9px;font-weight:700;font-size:16px}
 .wahl [aria-pressed=true]{background:var(--tinte);color:#fff}
 .blaettern{display:flex;align-items:center;justify-content:space-between;margin:0 -10px}
 .blaettern button{width:48px;height:48px}
 .blaettern button:disabled{opacity:.25;cursor:default}
-.blaettern h2{text-align:center}
+.blaettern h2{text-align:center;font-size:22px}
 .filter{display:flex;gap:8px;overflow-x:auto;margin:10px -20px 0;padding:3px 20px;scrollbar-width:none}
 .filter::-webkit-scrollbar{display:none}
 .filter button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--feld);font-weight:600;font-size:16px}
@@ -126,7 +131,7 @@ nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(
 nav button{min-height:62px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--leise)}
 nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--tinte);font-weight:800}
-nav [aria-current] .voll{fill:var(--halle)}
+nav [aria-current] .voll{fill:var(--gelb)}
 .toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(448px,calc(100% - 32px));background:var(--tinte);color:#fff;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:600;z-index:3}
 #konfetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -137,21 +142,17 @@ nav [aria-current] .voll{fill:var(--halle)}
 
 <main id="v-heute">
   <div class="halle"><div class="szene">
-    <svg viewBox="0 0 390 268" aria-hidden="true">
-      <g fill="none" stroke-width="8">
-        <path d="M-10 192H400" stroke="#fff"/>
-        <circle cx="300" cy="192" r="126" stroke="#fff"/>
-        <path d="M-10 246L112 278" stroke="#F0443A"/>
-        <path d="M352-10L400 62" stroke="#0FA36B"/>
-      </g>
-      <g id="ball"></g>
-      <path id="schlauch" fill="none" stroke="#2A1145" stroke-width="6" stroke-linecap="round"/>
-      <g id="kolben" class="kolben"><path d="M174 164v36" stroke="#2A1145" stroke-width="6"/><rect x="152" y="156" width="44" height="13" rx="6.5" fill="#2A1145"/></g>
-      <rect x="162" y="188" width="24" height="53" rx="5" fill="#fff" stroke="#2A1145" stroke-width="5"/>
-      <rect x="146" y="238" width="56" height="10" rx="5" fill="#2A1145"/>
+    <svg id="szene" viewBox="0 0 390 284" aria-hidden="true">
+      <defs><linearGradient id="abend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2FD0"/><stop offset="1" stop-color="#3550F2"/></linearGradient>
+        <radialGradient id="schein"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <pattern id="netz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="skewY(20)"><path d="M0 0H6M0 0V6" stroke="#fff" stroke-width="1.1" opacity=".75"/></pattern></defs>
+      <rect width="390" height="200" fill="url(#abend)"/>
+      <g id="licht"></g><g id="raenge"></g><g id="feld"></g>
+      <path id="soll" stroke="#FFD21F" stroke-width="5"/><path id="lage" stroke="#0B1440" stroke-width="4"/>
+      <g id="tor"></g><ellipse id="schatten" cy="245" rx="17" ry="5" fill="#06260F" opacity=".4"/><g id="ball"></g>
     </svg>
-    <div class="stand"><h1 class="datum" id="datum"></h1><p class="zahl" id="zahl">0</p><p id="ziel"></p><p class="serie" id="serie"></p></div>
-    <div class="oben"><button id="undo" data-a="undo" hidden>Rückgängig</button><button id="zurueck" data-a="heute" hidden>Zu heute</button></div>
+    <div class="stand"><h1 class="datum" id="datum"></h1><p class="zahl" id="zahl"></p><p id="ziel"></p><p class="plan" id="plan"></p></div>
+    <div class="oben"><p class="serie" id="serie"></p><button id="undo" data-a="undo" hidden>Rückgängig</button><button id="zurueck" data-a="heute" hidden>Zu heute</button></div>
   </div></div>
   <div class="hinweis" id="hinweis" hidden><p>Leg die App zuerst auf den Home-Bildschirm: in Safari auf Teilen tippen, dann „Zum Home-Bildschirm“. Einträge aus Safari wandern nicht mit.</p><button data-a="hinweisweg">OK</button></div>
   <section class="block"><div class="zeile1"><h2 id="stdtitel"></h2><span class="menge" id="stdmenge"></span></div><div class="stunden" id="stunden"></div></section>
@@ -172,14 +173,14 @@ nav [aria-current] .voll{fill:var(--halle)}
 <div class="toast" id="toast" role="status" hidden></div>
 <canvas id="konfetti" hidden></canvas>
 <nav aria-label="Bereiche"><div>
-  <button data-a="nav" data-v="heute"><svg viewBox="0 0 28 28"><circle class="voll" cx="14" cy="14" r="10.5"/><ellipse cx="14" cy="14" rx="4.5" ry="10.5"/></svg>Heute</button>
+  <button data-a="nav" data-v="heute"><svg viewBox="0 0 28 28"><g transform="rotate(-35 14 14)"><path class="voll" d="M2.5 14Q14 1.5 25.5 14Q14 26.5 2.5 14Z"/><path d="M10 14h8M12.3 12v4M15.7 12v4" stroke-width="1.9"/></g></svg>Heute</button>
   <button data-a="nav" data-v="verlauf"><svg viewBox="0 0 28 28"><rect class="voll" x="3.5" y="14" width="5" height="10" rx="1.5"/><rect class="voll" x="11.5" y="8" width="5" height="16" rx="1.5"/><rect class="voll" x="19.5" y="4" width="5" height="20" rx="1.5"/></svg>Verlauf</button>
   <button data-a="nav" data-v="einst"><svg viewBox="0 0 28 28"><path d="M4 9h20M4 19h20"/><circle class="voll" cx="18" cy="9" r="3.6"/><circle class="voll" cx="10" cy="19" r="3.6"/></svg>Einstellungen</button>
 </div></nav>
 
 <script>
 'use strict';
-const VERSION=1,SPEICHER='piu.daten';
+const VERSION=2,SPEICHER='piu.daten';
 const FARBEN=['#F0443A','#2B5BFF','#0FA36B','#7B3FE4','#7A8B00','#0A93B8','#D97A00','#E0409F'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -188,11 +189,11 @@ const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Daten ---------- */
 // S.tage['2026-12-31']={z:{Übung:Tagesziel},h:{Stunde:{Übung:Anzahl}}}
-const START={v:1,ex:[{id:'a',n:'Liegestütze',s:10,f:0,aus:false},{id:'b',n:'Sit-ups',s:10,f:1,aus:false}],von:9,bis:18,tage:{},sicherung:null};
+const START={v:1,ex:[{id:'a',n:'Liegestütze',s:10,f:0,aus:false},{id:'b',n:'Sit-ups',s:10,f:1,aus:false}],von:9,bis:18,sport:'football',tage:{},sicherung:null};
 const ganz=(x,a,b,d)=>{x=Math.round(Number(x));return Number.isFinite(x)?Math.min(b,Math.max(a,x)):d};
 function pruefe(o){ // baut aus fremden Daten (Speicher, Sicherung) einen sauberen Stand oder wirft
   if(!o||o.v!==1||!Array.isArray(o.ex)||typeof o.tage!=='object'||!o.tage)throw Error('Format');
-  const s={v:1,ex:[],von:ganz(o.von,0,23,9),bis:0,tage:{},sicherung:typeof o.sicherung==='string'?o.sicherung.slice(0,10):null},ids=new Set;
+  const s={v:1,ex:[],von:ganz(o.von,0,23,9),bis:0,sport:o.sport==='fussball'?'fussball':'football',tage:{},sicherung:typeof o.sicherung==='string'?o.sicherung.slice(0,10):null},ids=new Set;
   s.bis=ganz(o.bis,s.von+1,24,Math.min(24,s.von+9));
   for(const e of o.ex){const id=String(e.id).replace(/\W/g,'').slice(0,20);if(!id||ids.has(id))continue;ids.add(id);
     s.ex.push({id,n:String(e.n||'Übung').slice(0,30),s:ganz(e.s,1,999,10),f:ganz(e.f,0,7,0),aus:!!e.aus})}
@@ -229,7 +230,7 @@ function setze(k,h,id,n){n=ganz(n,0,9999,0);const t=S.tage[k]??={z:zieleJetzt(),
 const wert=(k,h,id)=>S.tage[k]?.h[h]?.[id]||0;
 
 /* ---------- Zustand der Ansicht ---------- */
-let ansicht='heute',tagWahl=null,stdWahl=null,letzte=null,ballP=0,ballLauf=0,gesehen=heute()+new Date().getHours();
+let ansicht='heute',tagWahl=null,stdWahl=null,letzte=null,ballP=0,ballLauf=0,feldArt='',gesehen=heute()+new Date().getHours();
 let zeitraum='w',anker=heute(),nur=null,markiert=null;
 const tag=()=>tagWahl??heute();
 const std=()=>stdWahl??(tagWahl?S.von:new Date().getHours());
@@ -248,52 +249,76 @@ function zeigeStunden(){const k=tag(),hs=stundenVon(k),jetzt=new Date().getHours
 function baueUebungen(){$('#uebungen').innerHTML=aktiv().map(e=>`<div class="ueb" style="--c:${FARBEN[e.f]}" data-id="${e.id}">
   <div class="zeile1"><b>${esc(e.n)}</b><span class="menge"></span></div><div class="luft"><i></i></div>
   <div class="tasten"><div class="regler"><button data-a="eins" data-n="-1" aria-label="Eine ${esc(e.n)} weniger">−</button><input type="number" inputmode="numeric" min="0" max="9999" aria-label="${esc(e.n)} in dieser Stunde"><button data-a="eins" data-n="1" aria-label="Eine ${esc(e.n)} mehr">+</button></div>
-  <button class="pump" data-a="pump" aria-label="${e.s} ${esc(e.n)} eintragen">+${e.s}</button></div></div>`).join('')||
+  <button class="pump" data-a="pump" aria-label="${e.s} ${esc(e.n)} eintragen"><span>+${e.s}</span></button></div></div>`).join('')||
   '<p class="klein">Noch keine Übung angelegt.</p><button class="knopf" data-a="nav" data-v="einst">Übung anlegen</button>'}
 function zeigeHeute(){const k=tag(),n=summe(k),z=ziel(k);
-  $('#datum').textContent=tagWahl?lang(k,{day:'numeric',month:'short',year:'numeric'}):lang(k);$('#zahl').textContent=f(n);$('#zahl').classList.toggle('lang',n>999);
-  $('#ziel').textContent=n?(n>=z&&z?`Tagesziel ${f(z)} geschafft!`:`von ${f(z)} geschafft`):k===heute()?'Platt. Pump ihn auf!':'Nichts eingetragen';
-  const s=serie();$('#serie').textContent=!tagWahl&&s>1?s+' Tage in Folge':'';
+  const fb=S.sport==='football',jetzt=new Date().getHours(),soll=tagWahl?0:Math.min(z,Math.max(0,Math.min(jetzt+1,S.bis)-S.von)*aktiv().reduce((a,e)=>a+e.s,0)),serieN=serie();
+  $('#datum').textContent=tagWahl?lang(k,{day:'numeric',month:'short',year:'numeric'}):lang(k,{weekday:'short',day:'numeric',month:'long'});
+  $('#zahl').innerHTML=trikot(n);
+  $('#ziel').textContent=z&&n>=z?`${fb?'Touchdown':'Tor'}! ${f(z)} geschafft`:n||tagWahl?`von ${f(z)} geschafft`:`${fb?'Kickoff':'Anstoß'}: ${f(z)} sind das Ziel`;
+  $('#plan').textContent=!soll||n>=z?'':n>=soll?'Gelbe Linie überquert':`Noch ${f(soll-n)} bis zur gelben Linie`;
+  $('#soll').setAttribute('d',soll&&n<z?querlinie(soll/z):'');
+  $('#serie').textContent=!tagWahl&&serieN>1?serieN+' Tage in Folge':'';$('#serie').hidden=!!letzte||!!tagWahl;
   $('#zurueck').hidden=!tagWahl;
   zeigeStunden();
   for(const el of $$('.ueb')){const id=el.dataset.id,a=summe(k,id),b=ziel(k,id)||S.ex.find(e=>e.id===id).s*stdZahl(),i=el.querySelector('input');
     el.querySelector('.menge').textContent=`${f(a)} von ${f(b)}`;el.querySelector('.luft i').style.width=Math.min(100,a/b*100)+'%';
     if(document.activeElement!==i)i.value=wert(k,std(),id)}
-  ballZu(z?n/z:0)}
+  spielzug(z?n/z:0)}
 
-/* Der Ball: p=0 platt, p=1 prall */
-function ball(p){const q=Math.max(0,Math.min(p,1.12)),e=Math.pow(q,.72),cx=292,G=240,rx=70+18*e,ry=15+73*e,cy=G-ry;
-  const [a,b]=[aktiv()[0],aktiv()[1]??aktiv()[0]].map(x=>x?FARBEN[x.f]:'#2B5BFF');
-  const el=(r,c)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx*r}" ry="${ry}" fill="${c}"/>`;
-  const ay=cy-ry*.12,ar=Math.min(11,3+ry*.13),t='stroke="#2A1145" stroke-width="4.5" stroke-linecap="round" fill="none"';
-  let g=''; // Gesicht: schläft, wach, grinst, jubelt
-  if(q<.04)g=`<path d="M${cx-26} ${cy-2}q7 5 14 0M${cx+12} ${cy-2}q7 5 14 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>`;
-  else{const mund=q>=1?`<path d="M${cx-19} ${cy+ry*.16}h38a19 21 0 0 1-38 0z" fill="#2A1145"/><path d="M${cx-9} ${cy+ry*.16+17}a11 9 0 0 1 18 0q-9 5-18 0z" fill="#FF9DB0"/>`
-      :q>=.5?`<path d="M${cx-17} ${cy+ry*.2}q17 ${16*e} 34 0" ${t} style="stroke:#fff"/>`:`<path d="M${cx-9} ${cy+ry*.32}h18" ${t} style="stroke:#fff"/>`;
-    g=[-19,19].map(x=>`<circle cx="${cx+x}" cy="${ay}" r="${ar}" fill="#fff"/><circle cx="${cx+x-(q<.98?2.5:0)}" cy="${ay+(q<.98?1:-1)}" r="${ar*.5}" fill="#2A1145"/>`).join('')+mund}
-  $('#ball').innerHTML=`<ellipse cx="${cx}" cy="${G+3}" rx="${rx*.86}" ry="9" fill="#2A1145" opacity=".18"/>`+el(1,a)+el(.82,'#fff')+el(.58,b)+
-    (q>.3?`<path d="M${cx-rx*.8} ${cy-ry*.12}A${rx*.8} ${ry*.82} 0 0 1 ${cx-rx*.42} ${cy-ry*.7}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>`:'')+g;
-  $('#schlauch').setAttribute('d',`M190 234C212 226 206 258 ${cx-rx*.72} ${G-ry*.3}`)}
-function ballZu(ziel){cancelAnimationFrame(ballLauf);const von=ballP,t0=performance.now();
-  if(ruhig()||Math.abs(ziel-von)<.001||ansicht!=='heute'){ballP=ziel;return ball(ziel)}
-  const d=520,schritt=t=>{const x=Math.min(1,(t-t0)/d),feder=1-Math.pow(1-x,3)+Math.sin(x*Math.PI*2.2)*.22*(1-x);
-    ballP=von+(ziel-von)*feder;ball(Math.max(0,ballP)+Math.sin(x*Math.PI*3)*.025*(1-x));if(x<1)ballLauf=requestAnimationFrame(schritt);else{ballP=ziel;ball(ziel)}};
-  ballLauf=requestAnimationFrame(schritt)}
-function kolben(){const k=$('#kolben');k.classList.add('runter');setTimeout(()=>k.classList.remove('runter'),140)}
+/* Trikotnummer: eigene Ziffern, damit sie auf jedem Gerät gleich aussehen */
+const ZIFFER=['M12 0H32L44 12V64L32 76H12L0 64V12Z','M10 0H26V76M14 76H38','M0 14V12L12 0H32L44 12V28L2 66V76H40','M0 14V12L12 0H32L44 12V28L34 38L44 48V64L32 76H12L0 64V62M22 38H34','M34 76V0H28L0 48V57H42','M38 0H2V33H32L44 45V64L32 76H12L0 64V62','M44 13V12L32 0H12L0 12V64L12 76H32L44 64V50L34 40H0','M4 0H44V10L21 72','M12 0H32L44 12V28L34 38L44 48V64L32 76H12L0 64V48L10 38L0 28V12ZM10 38H34','M0 63V64L12 76H32L44 64V12L32 0H12L0 12V26L10 36H44'];
+function ziffern(t){let x=0,g='';for(const c of t){if(c==='.'){g+=`<path d="M${x-10} 76h.1"/>`;x+=18}else{g+=`<path d="${ZIFFER[c]}" transform="translate(${x})"/>`;x+=78}}return{g,b:x-34}}
+function trikot(n){const {g,b}=ziffern(f(n)),lage=(c,w)=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="square">${g}</g>`;
+  return `<span class="sr">${f(n)}</span><svg viewBox="-16 -16 ${b+32} 108" aria-hidden="true"><g transform="translate(6) skewX(-8)">${lage('#0B1440',30)}${lage('#fff',17)}</g></svg>`}
+
+/* Spielfeld von der Seitenlinie: u=0 eigene Torlinie, u=1 Ziel; v=0 vorn, v=1 hinten */
+const FX=(u,v)=>195+(u*292-167)*(1.12-.24*v),FY=v=>274-78*v,pt=(u,v)=>FX(u,v).toFixed(1)+' '+FY(v).toFixed(1);
+const querlinie=u=>`M${pt(u,0)}L${pt(u,1)}`,flaeche=(a,b,c,d)=>`M${pt(a,c)}L${pt(b,c)}L${pt(b,d)}L${pt(a,d)}Z`;
+function baueStadion(){if(feldArt===S.sport)return;feldArt=S.sport;const fb=feldArt==='football';let g='';
+  for(const [x,y] of [[284,80],[332,68]])g+=`<path d="M${x} ${y}V170" stroke="#0B1440" stroke-width="5"/><circle cx="${x}" cy="${y}" r="46" fill="url(#schein)"/><rect x="${x-21}" y="${y-12}" width="42" height="24" rx="4" fill="#0B1440"/>`+[-13,-4.5,4.5,13].map(a=>[-5,5].map(b=>`<circle cx="${x+a}" cy="${y+b}" r="3.3" fill="#fff"/>`).join('')).join('');
+  $('#licht').innerHTML=g;
+  const reihen=['','',''],bunt=[...FARBEN,'#fff','#FFD21F','#fff'];let z=7;
+  for(let y=0;y<4;y++)for(let x=0;x<50;x++){z=(z*73+41)%997;reihen[z%3]+=`<circle cx="${x*8+(y%2)*4}" cy="${164+y*8}" r="3" fill="${bunt[z%11]}"/>`}
+  $('#raenge').innerHTML=`<rect y="157" width="390" height="45" fill="#0B1440"/>${reihen.map((t,i)=>`<g class="j${i}">${t}</g>`).join('')}<rect y="191" width="390" height="8" fill="#fff"/>`;
+  g='<rect y="196" width="390" height="88" fill="#0D6335"/>';
+  for(let i=-1;i<12;i++)g+=`<path d="${flaeche(i/10,(i+1)/10,0,1)}" fill="${i%2?'#1C9A50':'#168345'}"/>`;
+  if(fb){g+=`<path d="${flaeche(-.12,0,0,1)}" fill="#2B5BFF"/><path d="${flaeche(1,1.2,0,1)}" fill="#F0443A"/><g stroke="#fff" stroke-width="1.8">`;
+    for(let i=0;i<=10;i++)g+=`<path d="${querlinie(i/10)}" ${i%10?'':'stroke-width="4"'}/>`;
+    for(const v of [.4,.64])g+=`<path d="M${pt(0,v)}L${pt(1,v)}" stroke-width="4" stroke-dasharray="1.4 4.4"/>`;
+    g+='</g>';
+    for(let i=1;i<10;i++){const q=ziffern(String(i<6?i*10:100-i*10)),n=Math.atan((i*29.2-167)*.24/78)*180/Math.PI;g+=`<g transform="translate(${pt(i/10,.2)}) skewX(${n.toFixed(1)}) scale(.155 .13) translate(${-q.b/2} -38)" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="square">${q.g}</g>`}
+    g+=`<path d="M${pt(-.12,0)}L${pt(1.2,0)}L${pt(1.2,1)}L${pt(-.12,1)}" fill="none" stroke="#fff" stroke-width="3"/>`;
+    $('#tor').innerHTML='<path d="M364 236V186Q364 179 363 178M350 171L377 185M350 173V96M377 187V104" fill="none" stroke="#FFD21F" stroke-width="5" stroke-linecap="round"/>'}
+  else{const box=(a,b,c,d)=>`<path d="${flaeche(a,b,c,d)}"/>`;
+    g+=`<g fill="none" stroke="#fff" stroke-width="2.4">${box(0,1,0,1)}<path d="${querlinie(.5)}"/><ellipse cx="${FX(.5,.5)}" cy="${FY(.5)}" rx="34" ry="17"/>${box(0,.15,.16,.84)}${box(.85,1,.16,.84)}${box(0,.06,.32,.68)}${box(.94,1,.32,.68)}</g><circle cx="${FX(.5,.5)}" cy="${FY(.5)}" r="2.6" fill="#fff"/>`;
+    $('#tor').innerHTML='<path d="M313 166L328 194L364 254L346 218Z" fill="#fff" opacity=".12"/><path d="M313 166L346 218V218L364 254H328V194Z" fill="url(#netz)"/><path d="M313 166L346 218L364 254L328 194" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M313 218V166L328 194V254" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'}
+  $('#feld').innerHTML=g;
+  $('#ball').innerHTML=fb?'<path d="M-21 0Q0-21 21 0Q0 21-21 0Z" fill="#9A4314"/><path d="M-21 0Q0-21 21 0Q0-11-21 0Z" fill="#C4622A"/><path d="M-13.5-6Q-10.500 0-13.500 6M13.500-6Q10.500 0 13.500 6" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M-7-1.500H7M-4.500-4.500V1.500M0-4.500V1.500M4.500-4.500V1.500" stroke="#fff" stroke-width="1.900" stroke-linecap="round"/>'
+    :'<circle r="13" fill="#fff"/><path d="M0-5L4.800-1.500L2.900 4H-2.900L-4.800-1.500ZM-4.500-12.200L4.500-12.200L0-9ZM10.200-8L13-1L9.300-3.300ZM10.500 7.700L4 12.400L6.200 7.900ZM-4 12.400L-10.500 7.700L-6.200 7.900ZM-13-1L-10.200-8L-9.300-3.300Z" fill="#0B1440"/><circle r="13" fill="none" stroke="#0B1440" stroke-width="1.600"/>'}
+const ballU=p=>p>=1?1.07:Math.max(0,p);
+function legeBall(u,hoch=0,dreh=0){const x=FX(u,.45);$('#ball').setAttribute('transform',`translate(${x.toFixed(1)} ${(FY(.45)-9-hoch).toFixed(1)}) rotate(${dreh.toFixed(1)})`);
+  const s=$('#schatten');s.setAttribute('cx',x.toFixed(1));s.setAttribute('rx',(17-Math.min(8,hoch*.09)).toFixed(1));$('#lage').setAttribute('d',u>0&&u<1?querlinie(u):'')}
+/* Spielzug: der Ball fliegt vom alten zum neuen Stand */
+function spielzug(p){cancelAnimationFrame(ballLauf);baueStadion();const a=ballP,b=ballU(p),fb=S.sport==='football',ruhe=fb?-10:0,t0=performance.now();ballP=b;
+  if(ruhig()||Math.abs(b-a)<.001||ansicht!=='heute')return legeBall(b,0,ruhe);
+  const weit=Math.abs(b-a)*292,H=32+Math.min(66,weit*.5),d=520+Math.min(420,weit*2.4),r=Math.sign(b-a);
+  const s=t=>{const x=Math.min(1,Math.max(0,(t-t0)/d)),hoch=H*4*x*(1-x);if(x>=1)return legeBall(b,0,ruhe);
+    legeBall(a+(b-a)*x,hoch,fb?r*(-42+84*x)*(1-x**5)+ruhe*x**5:r*540*(x-1));ballLauf=requestAnimationFrame(s)};
+  ballLauf=requestAnimationFrame(s)}
 
 function trage(id,delta,absolut){const k=tag(),h=std(),alt=wert(k,h,id),vorher=summe(k),neu=ganz(absolut??alt+delta,0,9999,alt);
   if(neu===alt)return zeigeHeute();
   setze(k,h,id,neu);
-  if(neu>alt)kolben();
   zeigeHeute();
   const e=S.ex.find(x=>x.id===id),z=ziel(k),jubel=k===heute()&&vorher<z&&summe(k)>=z;
-  if(jubel)konfetti();
-  if(delta===e.s){letzte={k,h,id,alt};$('#undo').hidden=false;clearTimeout(undoZeit);undoZeit=setTimeout(undoWeg,7000)}else undoWeg()}
-let undoZeit;function undoWeg(){letzte=null;$('#undo').hidden=true}
+  if(jubel){konfetti();const g=$('#szene');g.classList.add('welle');setTimeout(()=>g.classList.remove('welle'),3200)}
+  if(delta===e.s){letzte={k,h,id,alt};$('#undo').hidden=false;$('#serie').hidden=true;clearTimeout(undoZeit);undoZeit=setTimeout(undoWeg,7000)}else undoWeg()}
+let undoZeit;function undoWeg(){letzte=null;$('#undo').hidden=true;$('#serie').hidden=!!tagWahl}
 let toastZeit;
 function toast(text){const t=$('#toast');t.textContent=text;t.hidden=false;clearTimeout(toastZeit);toastZeit=setTimeout(()=>t.hidden=true,5000)}
 function konfetti(){if(ruhig())return;const c=$('#konfetti'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,t0=performance.now();c.hidden=false;
-  const r=Math.min(W,480),ox=(W-r)/2+r*.75,oy=r*.45,teile=Array.from({length:90},(_,i)=>{const a=Math.random()*Math.PI*2,v=150+Math.random()*420;return{vx:Math.cos(a)*v,vy:Math.sin(a)*v-260,c:FARBEN[i%8],g:6+Math.random()*7,d:Math.random()*8}});
+  const r=Math.min(W,480),ox=(W-r)/2+r*.87,oy=r*.55,teile=Array.from({length:90},(_,i)=>{const a=Math.random()*Math.PI*2,v=150+Math.random()*420;return{vx:Math.cos(a)*v,vy:Math.sin(a)*v-260,c:FARBEN[i%8],g:6+Math.random()*7,d:Math.random()*8}});
   const s=t=>{const u=(t-t0)/1000;x.clearRect(0,0,W,H);for(const p of teile){x.save();x.translate(ox+p.vx*u,oy+p.vy*u+520*u*u);x.rotate(p.d*(1+u));x.fillStyle=p.c;x.fillRect(-p.g/2,-p.g/3,p.g,p.g/1.5);x.restore()}
     if(u<2)requestAnimationFrame(s);else c.hidden=true};requestAnimationFrame(s)}
 
@@ -315,14 +340,14 @@ const kompakt=n=>n>=10000?(n/1000).toLocaleString('de-DE')+' T':f(n);
 function saeulen(b,o){ // b:[{x,name,teile:[{c,n}]}]
   const W=Math.min(480,document.documentElement.clientWidth)-40,H=o.h??196,L=44,oben=24,unten=22,ph=H-oben-unten;
   const ges=b.map(s=>s.teile.reduce((a,t)=>a+t.n,0)),max=achse(Math.max(...ges,o.ziel??0)),y=v=>oben+ph-v/max*ph,band=(W-L)/b.length,bw=Math.min(24,band*.68);let g='';
-  for(const v of [0,max/2,max])g+=`<path d="M${L} ${y(v)}H${W}" stroke="#E7E1EF"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${kompakt(v)}</text>`;
+  for(const v of [0,max/2,max])g+=`<path d="M${L} ${y(v)}H${W}" stroke="#E1E6F5"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${kompakt(v)}</text>`;
   b.forEach((s,i)=>{const mx=L+band*(i+.5),x=mx-bw/2,an=o.an===i,teile=s.teile.filter(t=>t.n);let u=0,balken='';
     teile.forEach((t,j)=>{const y0=y(u)-(j?1:0);u+=t.n;const oben_=j===teile.length-1,y1=y(u)+(oben_?0:1),h=Math.max(1,y0-y1),r=oben_?Math.min(4,h,bw/2):0;
       balken+=`<path d="M${x} ${y0}v${-(h-r)}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z" fill="${t.c}"/>`});
     const breit=Math.max(18,String(f(ges[i])).length*9)/2,lx=Math.min(W-breit,Math.max(L+breit,mx));
-    g+=`<g ${o.tippen?`role="button" tabindex="0" data-a="saeule" data-i="${i}" aria-pressed="${an}"`:'role="img"'} aria-label="${esc(s.name)}: ${f(ges[i])}"><rect class="treffer" x="${mx-band/2+.5}" y="${oben-20}" width="${band-1}" height="${ph+20+unten}" rx="${Math.min(8,band/3)}" fill="${an&&o.tippen?'#F4F0FA':'transparent'}"/>${balken}<text x="${mx}" y="${H-6}" text-anchor="middle">${s.x}</text></g>`;
+    g+=`<g ${o.tippen?`role="button" tabindex="0" data-a="saeule" data-i="${i}" aria-pressed="${an}"`:'role="img"'} aria-label="${esc(s.name)}: ${f(ges[i])}"><rect class="treffer" x="${mx-band/2+.5}" y="${oben-20}" width="${band-1}" height="${ph+20+unten}" rx="${Math.min(8,band/3)}" fill="${an&&o.tippen?'#F0F3FC':'transparent'}"/>${balken}<text x="${mx}" y="${H-6}" text-anchor="middle">${s.x}</text></g>`;
     if(an&&ges[i])g+=`<text class="wert" x="${lx}" y="${y(ges[i])-7}" text-anchor="middle">${f(ges[i])}</text>`});
-  if(o.ziel)g+=`<path d="M${L} ${y(o.ziel)}H${W}" stroke="#6A5A80" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  if(o.ziel)g+=`<path d="M${L} ${y(o.ziel)}H${W}" stroke="#525C86" stroke-width="1.5" stroke-dasharray="6 4"/>`;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" height="${H}" ${o.tippen?'role="group"':'role="img"'} aria-label="${esc(o.titel)}">${g}</svg>`}
 function zeigeVerlauf(){
   $('#wahl').innerHTML=[['w','Woche'],['m','Monat'],['j','Jahr'],['a','Gesamt']].map(([z,t])=>`<button data-a="zeit" data-z="${z}" aria-pressed="${z===zeitraum}">${t}</button>`).join('');
@@ -341,7 +366,7 @@ function zeigeVerlauf(){
     html+=saeulen(b,{an:markiert,tippen:true,ziel:zielL,titel:'Wiederholungen, '+r.titel});
     if(zielL)html+=`<p class="klein" style="margin-top:4px">Gestrichelte Linie: Tagesziel ${f(zielL)}</p>`;
     const hs=istTag&&S.tage[m.k]?stundenVon(m.k):[];
-    html+=`<div class="detail"><div class="zeile1"><h2>${m.name}</h2><b style="font-size:21px">${f(ges[markiert])}</b></div>
+    html+=`<div class="detail"><div class="zeile1"><h2>${m.name}</h2><b style="font:italic 800 25px/1.15 var(--sport)">${f(ges[markiert])}</b></div>
       ${ges[markiert]?`<dl class="liste">${m.teile.filter(t=>t.n).map(t=>`<div><span class="punkt" style="--c:${t.c}"></span><dt>${esc(t.n0)}</dt><dd>${f(t.n)}</dd></div>`).join('')}</dl>`:`<p class="klein">${zukunft?'Dieser Tag kommt noch.':'Kein Training eingetragen.'}</p>`}
       ${hs.length?`<div class="stunden" style="${spalten(hs.length)}">${hs.map(x=>`<span class="std" role="img" aria-label="${x} Uhr, ${summeStd(S.tage[m.k].h[x])} Wiederholungen">${rohr(m.k,x)}${x}</span>`).join('')}</div>`:''}
       ${zukunft?'':istTag?`<button class="knopf" data-a="bearbeiten" data-k="${m.k}">Tag bearbeiten</button>`:m.t.length?`<button class="knopf" data-a="oeffnen" data-k="${m.k}">${m.k.length===7?'Monat':'Jahr'} öffnen</button>`:''}</div>`;
@@ -349,7 +374,7 @@ function zeigeVerlauf(){
       const erreicht=tage.filter(k=>{const z=ziel(k,nur);return z&&summe(k,nur)>=z}).length;
       html+=`<dl class="liste werte">${[['Zusammen',f(total)],['Trainingstage',f(tage.length)],['Schnitt pro Trainingstag',f(total/tage.length)],['Tagesziel erreicht',erreicht+(erreicht===1?' Tag':' Tage')],['Bester Tag',f(summe(best,nur))+' am '+lang(best,{day:'numeric',month:'numeric',year:'2-digit'})]].map(([a,c])=>`<div><dt>${a}</dt><dd>${c}</dd></div>`).join('')}</dl>`;
       const proStd={};for(const k of tage)for(const [x,w] of Object.entries(S.tage[k].h))proStd[x]=(proStd[x]||0)+summeStd(w,nur);
-      const xs=Object.keys(proStd).filter(x=>proStd[x]).map(Number),a=Math.min(S.von,...xs),z=Math.max(S.bis-1,...xs),st=[];for(let x=a;x<=z;x++)st.push({x:z-a>12&&(x-a)%2?'':String(x),name:x+' Uhr',teile:[{c:'#2A1145',n:(proStd[x]||0)}]});
+      const xs=Object.keys(proStd).filter(x=>proStd[x]).map(Number),a=Math.min(S.von,...xs),z=Math.max(S.bis-1,...xs),st=[];for(let x=a;x<=z;x++)st.push({x:z-a>12&&(x-a)%2?'':String(x),name:x+' Uhr',teile:[{c:'#0B1440',n:(proStd[x]||0)}]});
       const stark=st.reduce((p,s,i)=>s.teile[0].n>st[p].teile[0].n?i:p,0);
       html+=`<h2 style="margin-top:30px">Deine stärkste Stunde: ${a+stark} Uhr</h2><p class="klein" style="margin-top:2px">Wiederholungen nach Uhrzeit, ${r.titel.replace('Alle','alle')}</p>${saeulen(st,{an:stark,h:160,titel:'Wiederholungen nach Uhrzeit'})}
       <details><summary>Werte als Tabelle</summary><table><tr><th>Zeitraum</th><th>Wiederholungen</th></tr>${b.map((s,i)=>ges[i]?`<tr><td>${s.name}<br><span class="klein">${s.teile.filter(t=>t.n).map(t=>f(t.n)+' '+esc(t.n0)).join(', ')}</span></td><td>${f(ges[i])}</td></tr>`:'').join('')}</table></details>`}}
@@ -364,6 +389,7 @@ function zeigeEinst(){const uhr=(a,b,w)=>{let o='';for(let h=a;h<=b;h++)o+=`<opt
   ${aus.length?`<p class="klein" style="margin-top:18px">Ausgeblendet, Werte bleiben im Verlauf:</p>${aus.map(e=>`<div class="zeile1" style="align-items:center"><span>${esc(e.n)}</span><button data-a="ein" data-id="${e.id}" style="min-height:44px;font-weight:700">Wieder anzeigen</button></div>`).join('')}`:''}</section>
   <section class="block"><h2>Trainingszeit</h2><div class="zeiten"><label><span>Von</span><select class="eingabe" data-f="von">${uhr(0,23,S.von)}</select></label><label><span>Bis</span><select class="eingabe" data-f="bis">${uhr(S.von+1,24,S.bis)}</select></label></div>
   <p class="klein" id="tagesziel">${zielText()}</p></section>
+  <section class="block"><h2>Spielfeld</h2><div class="wahl" style="background:var(--feld);margin-top:10px">${[['football','Football'],['fussball','Fußball']].map(([k,t])=>`<button data-a="sport" data-k="${k}" aria-pressed="${S.sport===k}">${t}</button>`).join('')}</div></section>
   <section class="block"><h2>Sicherung</h2><p class="klein">${n?`${f(n)} ${n===1?'Trainingstag ist':'Trainingstage sind'} nur auf diesem Gerät gespeichert.`:'Deine Daten liegen nur auf diesem Gerät.'} Löschst du die App, sind sie weg. ${S.sicherung?'Letzte Sicherung: '+lang(S.sicherung,{day:'numeric',month:'long',year:'numeric'})+'.':'Noch keine Sicherung angelegt.'}</p>
   <button class="knopf" data-a="export">Sicherung speichern</button><button class="knopf zwei" data-a="import">Sicherung laden</button><input type="file" id="datei" accept=".json,application/json" hidden></section>
   <p class="block klein">Pump It Up, Version ${VERSION}</p>`}
@@ -390,6 +416,7 @@ const AKTION={
   pump(b){const id=b.closest('.ueb').dataset.id;trage(id,S.ex.find(e=>e.id===id).s)},
   eins(b){trage(b.closest('.ueb').dataset.id,+b.dataset.n)},
   undo(){if(letzte)setze(letzte.k,letzte.h,letzte.id,letzte.alt);undoWeg();zeige()},
+  sport(b){S.sport=b.dataset.k;sichern();zeigeEinst()},
   hinweisweg(){$('#hinweis').hidden=true},
   zeit(b){zeitraum=b.dataset.z;markiert=null;zeigeVerlauf()},
   blatt(b){blaettere(+b.dataset.r)},
@@ -433,7 +460,7 @@ const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
 $('#hinweis').hidden=!ios||navigator.standalone===true;
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
-baueUebungen();ball(0);zeige();
+baueUebungen();zeige();
 </script>
 </body>
 </html>
