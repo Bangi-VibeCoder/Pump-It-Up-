@@ -46,7 +46,15 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 .welle .j1{animation-delay:.14s}.welle .j2{animation-delay:.28s}
 @keyframes huepf{to{transform:translateY(-7px)}}
 .oben{position:absolute;right:14px;top:8px;display:flex;gap:8px}
-.serie{font-size:min(17px,4.36vw);font-weight:700;margin:2px 6px 0 0}
+.kopfzeile{display:flex;gap:14px}
+.serie{font-weight:700}
+.oben .buero{display:flex;align-items:center;gap:7px;padding:0 13px;background:rgba(11,20,64,.35);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.oben .buero svg{display:none}
+.oben .buero[aria-pressed=true]{background:var(--gelb);color:#0B1440;box-shadow:none}
+.oben .buero[aria-pressed=true] svg{display:block}
+#szene .glanz{transition:opacity .4s}
+#szene.frei .glanz{opacity:0}
+#undo{flex:none;align-self:center;min-height:44px;margin:-10px 0;padding:0 16px;border-radius:12px;background:var(--feld);font-weight:700;font-size:15px}
 .oben button{background:#fff;color:#0B1440;border-radius:12px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px}
 .kopf{padding:14px 20px 16px}
 .kopf h1{font:italic 800 40px/1.05 var(--sport)}
@@ -135,11 +143,8 @@ td+td,th+th{text-align:right;padding-left:12px}
 .eingabe{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--feld);padding:0 12px;font-weight:600;font-size:17px}
 .satz .eingabe[type=number]{text-align:center;-moz-appearance:textfield;appearance:textfield}
 .weg{height:44px}
-.wtag{display:grid;grid-template-columns:30px 1fr 1fr 72px;gap:8px;align-items:center;margin-top:8px}
-.wtag .klein{grid-column:2/4;margin:0 0 0 8px}
+.wtag{display:grid;grid-template-columns:30px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
 .wtag select{padding:0 8px}
-.wtag button{min-height:48px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--linie);color:var(--leise);font-weight:700}
-.wtag button[aria-pressed=true]{background:var(--voll);color:var(--auf);box-shadow:none}
 section.block+section.block{padding-top:34px}
 
 /* Navigation und Meldung */
@@ -169,11 +174,11 @@ nav [aria-current] .voll{fill:var(--gelb)}
       <path id="soll" stroke="#FFD21F" stroke-width="5"/><path id="lage" stroke="#0B1440" stroke-width="4"/>
       <g id="tor"></g><ellipse id="schatten" cy="245" rx="17" ry="5" fill="#06260F" opacity=".4"/><g id="ball"></g>
     </svg>
-    <div class="stand"><h1 class="datum" id="datum"></h1><div class="zahl" id="zahl"></div><p class="plan" id="plan"></p></div>
-    <div class="oben"><p class="serie" id="serie"></p><button id="undo" data-a="undo" hidden>Rückgängig</button><button id="zurueck" data-a="heute" hidden>Zu heute</button></div>
+    <div class="stand"><div class="kopfzeile"><h1 class="datum" id="datum"></h1><p class="serie" id="serie"></p></div><div class="zahl" id="zahl"></div><p class="plan" id="plan"></p></div>
+    <div class="oben"><button id="zurueck" data-a="heute" hidden>Zu heute</button><button id="buero" class="buero" data-a="buero" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l4 4 7-9"/></svg>Bürotag</button></div>
   </div></div>
   <div class="hinweis" id="hinweis" hidden><p>Leg die App zuerst auf den Home-Bildschirm: in Safari auf Teilen tippen, dann „Zum Home-Bildschirm“. Einträge aus Safari wandern nicht mit.</p><button data-a="hinweisweg">OK</button></div>
-  <section class="block"><div class="zeile1"><h2 id="stdtitel"></h2><span class="menge" id="stdmenge"></span></div><div class="stunden" id="stunden"></div></section>
+  <section class="block"><div class="zeile1"><h2 id="stdtitel"></h2><span class="menge" id="stdmenge"></span><button id="undo" data-a="undo" hidden>Rückgängig</button></div><div class="stunden" id="stunden"></div></section>
   <section class="block" id="uebungen" style="padding-top:4px"></section>
 </main>
 
@@ -198,7 +203,7 @@ nav [aria-current] .voll{fill:var(--gelb)}
 
 <script>
 'use strict';
-const VERSION=5,SPEICHER='piu.daten';
+const VERSION=6,SPEICHER='piu.daten';
 const FARBEN=['#F0443A','#2B5BFF','#0FA36B','#7B3FE4','#7A8B00','#0A93B8','#D97A00','#E0409F'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -206,17 +211,27 @@ const f=n=>Math.round(n).toLocaleString('de-DE');
 const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Daten ---------- */
+const zwei=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+zwei(d.getMonth()+1)+'-'+zwei(d.getDate());
+const datum=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+const plus=(d,n)=>{d=new Date(d);d.setDate(d.getDate()+n);return d};
+const heute=()=>key(new Date());
 // Übung: u Einheit ('w' Wiederholungen, 's' Sekunden), s Menge pro Satz, o Sätze am Tag (0 jede Stunde, -1 ohne Ziel), f Farbe
 // S.tage['2026-12-31']={z:{Übung:Tagesziel},h:{Stunde:{Übung:Anzahl}}}
-const START={v:1,ex:[{id:'a',n:'Liegestütze',u:'w',s:10,o:0,f:0,aus:false},{id:'b',n:'Sit-ups',u:'w',s:10,o:0,f:1,aus:false}],plaene:[{ab:'2000-01-01',tage:Array.from({length:7},()=>({von:9,bis:18,frei:false}))}],sport:'football',tage:{},sicherung:null};
+const START={v:1,ex:[{id:'a',n:'Liegestütze',u:'w',s:10,o:0,f:0,aus:false},{id:'b',n:'Sit-ups',u:'w',s:10,o:0,f:1,aus:false}],plaene:[{ab:'2000-01-01',tage:Array.from({length:7},()=>({von:9,bis:18}))}],buero:[],sport:'football',tage:{},sicherung:null};
 const ganz=(x,a,b,d)=>{x=Math.round(Number(x));return Number.isFinite(x)?Math.min(b,Math.max(a,x)):d};
 // Wochenplan mit Verlauf: jeder Eintrag gilt ab seinem Datum, tage[0]=Montag. Ältere Stände hatten eine Zeit für alle Tage.
-function pruefePlaene(o){const tag=t=>{const von=ganz(t?.von,0,23,9);return{von,bis:ganz(t?.bis,von+1,24,Math.min(24,von+9)),frei:!!t?.frei}};
+function pruefePlaene(o){const tag=t=>{const von=ganz(t?.von,0,23,9);return{von,bis:ganz(t?.bis,von+1,24,Math.min(24,von+9))}};
   const l=(Array.isArray(o.plaene)?o.plaene:[]).filter(p=>/^\d{4}-\d\d-\d\d$/.test(p?.ab)&&Array.isArray(p.tage)&&p.tage.length===7).map(p=>({ab:p.ab,tage:p.tage.map(tag)})).sort((a,b)=>a.ab<b.ab?-1:1);
   return l.length?l:[{ab:'2000-01-01',tage:Array.from({length:7},()=>tag(o))}]}
+// Bürotage: Liste einzelner Tage. Version 5 hatte sie im Wochenplan, die werden bis heute übernommen.
+function pruefeBuero(o){if(Array.isArray(o.buero))return[...new Set(o.buero.filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)))].sort();
+  const aus=[],l=(Array.isArray(o.plaene)?o.plaene:[]).filter(p=>Array.isArray(p?.tage)),h=heute();
+  if(l.some(p=>p.tage.some(t=>t?.frei)))for(let d=datum(Object.keys(o.tage).sort()[0]??h);key(d)<=h;d=plus(d,1)){const k=key(d);if(l.findLast(p=>p.ab<=k)?.tage[(d.getDay()+6)%7]?.frei)aus.push(k)}
+  return aus}
 function pruefe(o){ // baut aus fremden Daten (Speicher, Sicherung) einen sauberen Stand oder wirft
   if(!o||o.v!==1||!Array.isArray(o.ex)||typeof o.tage!=='object'||!o.tage)throw Error('Format');
-  const s={v:1,ex:[],plaene:pruefePlaene(o),sport:o.sport==='fussball'?'fussball':'football',tage:{},sicherung:typeof o.sicherung==='string'?o.sicherung.slice(0,10):null},ids=new Set;
+  const s={v:1,ex:[],plaene:pruefePlaene(o),buero:pruefeBuero(o),sport:o.sport==='fussball'?'fussball':'football',tage:{},sicherung:typeof o.sicherung==='string'?o.sicherung.slice(0,10):null},ids=new Set;
 
   for(const e of o.ex){const id=String(e.id).replace(/\W/g,'').slice(0,20);if(!id||ids.has(id))continue;ids.add(id);
     s.ex.push({id,n:String(e.n||'Übung').slice(0,30),u:e.u==='s'?'s':'w',s:ganz(e.s,1,999,10),o:ganz(e.o??0,-1,24,0),f:ganz(e.f,0,7,0),aus:!!e.aus})}
@@ -232,15 +247,10 @@ function sichern(){try{localStorage.setItem(SPEICHER,JSON.stringify(S));return t
   catch{toast('Speichern hat nicht geklappt. Lege unter Einstellungen eine Sicherung an.');return false}}
 let S=laden();
 
-const zwei=n=>String(n).padStart(2,'0');
-const key=d=>d.getFullYear()+'-'+zwei(d.getMonth()+1)+'-'+zwei(d.getDate());
-const datum=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
-const plus=(d,n)=>{d=new Date(d);d.setDate(d.getDate()+n);return d};
 const lang=(k,o={weekday:'long',day:'numeric',month:'long'})=>datum(k).toLocaleDateString('de-DE',o);
-const heute=()=>key(new Date());
 const aktiv=()=>S.ex.filter(e=>!e.aus);
 const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],wochentag=k=>(datum(k).getDay()+6)%7;
-const zeiten=k=>(S.plaene.findLast(p=>p.ab<=k)??S.plaene[0]).tage[wochentag(k)],buero=k=>zeiten(k).frei;
+const zeiten=k=>(S.plaene.findLast(p=>p.ab<=k)??S.plaene[0]).tage[wochentag(k)],buero=k=>S.buero.includes(k);
 const stdZahl=k=>zeiten(k).bis-zeiten(k).von;
 function planAb(k){let l=S.plaene.at(-1);if(l.ab<k){l={ab:k,tage:structuredClone(l.tage)};S.plaene.push(l)}return l.tage}
 // Auswahl: nichts = alles, '*w' = alle Wiederholungen, '*s' = alle Zeiten, sonst eine Übung
@@ -293,16 +303,17 @@ function baueUebungen(){$('#uebungen').innerHTML=aktiv().map(e=>`<div class="ueb
   '<p class="klein">Noch keine Übung angelegt.</p><button class="knopf" data-a="nav" data-v="einst">Übung anlegen</button>'}
 function zeigeHeute(){const k=tag(),st=stand(k),da=S.ex.filter(e=>!e.aus||summe(k,e.id)),mitW=da.some(e=>e.u==='w'),mitS=da.some(e=>e.u==='s');
   const fb=S.sport==='football',jetzt=new Date().getHours(),n0=stdZahl(k),h0=Math.min(n0,Math.max(0,jetzt+1-zeiten(k).von)),soll=tagWahl||!st.alle?0:aktiv().reduce((a,e)=>a+(e.o<0?0:e.o?Math.floor(e.o*h0/n0+1e-9):h0),0),fehlt=Math.ceil(soll-st.ist-1e-9),serieN=serie();
-  $('#datum').textContent=tagWahl?lang(k,{day:'numeric',month:'short',year:'numeric'}):lang(k,{weekday:'short',day:'numeric',month:'long'});
+  $('#datum').textContent=tagWahl?lang(k,{day:'numeric',month:'short',year:'numeric'}):lang(k,{weekday:'short',day:'numeric',month:'short'});
+  $('#buero').setAttribute('aria-pressed',buero(k));$('#szene').classList.toggle('frei',buero(k));
   const sp=[];
   if(mitW||!mitS){const z=ziel(k,'*w');sp.push([f(summe(k,'*w')),z?`von ${f(z)}${mitS?' Wdh.':' geschafft'}`:'Wiederholungen'])}
   if(mitS){const t=summe(k,'*s'),z=ziel(k,'*s');sp.push([uhrzeit(t),z?'von '+dauer(z):(t<3600?'Minuten':'Stunden')+' gehalten'])}
-  const hoch=Math.min(72,(sp.length>1?236:300)/sp.reduce((a,x)=>a+ziffern(x[0]).b+32,0)*108);
+  const hoch=Math.min(72,(sp.length>1?236:245)/sp.reduce((a,x)=>a+ziffern(x[0]).b+32,0)*108);
   $('#zahl').style.setProperty('--h',(hoch/3.9).toFixed(2)+'vw');$('#zahl').style.setProperty('--m',(hoch*480/390).toFixed(1)+'px');
   $('#zahl').innerHTML=sp.map(([n,t])=>`<div>${trikot(n)}<p>${t}</p></div>`).join('');
   $('#plan').textContent=buero(k)&&!st.alle?(tagWahl?'Bürotag':serieN?'Bürotag: Deine Serie bleibt':'Bürotag: heute kein Ziel'):st.fertig?(fb?'Touchdown!':'Tor!')+' Tagesziel geschafft':!soll?(tagWahl||!st.alle?'':fb?'Bereit zum Kickoff':'Bereit zum Anstoß'):fehlt>0?`Noch ${fehlt} ${fehlt===1?'Satz':'Sätze'} bis zur gelben Linie`:'Gelbe Linie überquert';
   $('#soll').setAttribute('d',soll&&!st.fertig?querlinie(soll/st.alle):'');
-  $('#serie').textContent=!tagWahl&&serieN>1?serieN+' Tage in Folge':'';$('#serie').hidden=!!letzte||!!tagWahl;
+  $('#serie').textContent=!tagWahl&&serieN>1?serieN+' Tage in Folge':'';$('#serie').hidden=!!tagWahl;$('#stdmenge').hidden=!!letzte;
   $('#zurueck').hidden=!tagWahl;
   zeigeStunden();
   for(const el of $$('.ueb')){const id=el.dataset.id,a=summe(k,id),b=ziel(k,id),u=uVon(id),i=el.querySelector('input'),l=el.querySelector('.luft');
@@ -320,7 +331,7 @@ function trikot(t){const {g,b}=ziffern(t),lage=(c,w)=>`<g fill="none" stroke="${
 const FX=(u,v)=>195+(u*292-167)*(1.12-.24*v),FY=v=>274-78*v,pt=(u,v)=>FX(u,v).toFixed(1)+' '+FY(v).toFixed(1);
 const querlinie=u=>`M${pt(u,0)}L${pt(u,1)}`,flaeche=(a,b,c,d)=>`M${pt(a,c)}L${pt(b,c)}L${pt(b,d)}L${pt(a,d)}Z`;
 function baueStadion(){if(feldArt===S.sport)return;feldArt=S.sport;const fb=feldArt==='football';let g='';
-  for(const [x,y] of [[298,80],[342,68]])g+=`<path d="M${x} ${y}V170" stroke="#0B1440" stroke-width="5"/><circle cx="${x}" cy="${y}" r="46" fill="url(#schein)"/><rect x="${x-21}" y="${y-12}" width="42" height="24" rx="4" fill="#0B1440"/>`+[-13,-4.5,4.5,13].map(a=>[-5,5].map(b=>`<circle cx="${x+a}" cy="${y+b}" r="3.3" fill="#fff"/>`).join('')).join('');
+  for(const [x,y] of [[298,80],[342,68]])g+=`<path d="M${x} ${y}V170" stroke="#0B1440" stroke-width="5"/><circle class="glanz" cx="${x}" cy="${y}" r="46" fill="url(#schein)"/><rect x="${x-21}" y="${y-12}" width="42" height="24" rx="4" fill="#0B1440"/>`+[-13,-4.5,4.5,13].map(a=>[-5,5].map(b=>`<circle cx="${x+a}" cy="${y+b}" r="3.3" fill="#fff"/>`).join('')).join('');
   $('#licht').innerHTML=g;
   const reihen=['','',''],bunt=[...FARBEN,'#fff','#FFD21F','#fff'];let z=7;
   for(let y=0;y<4;y++)for(let x=0;x<50;x++){z=(z*73+41)%997;reihen[z%3]+=`<circle cx="${x*8+(y%2)*4}" cy="${164+y*8}" r="3" fill="${bunt[z%11]}"/>`}
@@ -357,8 +368,8 @@ function trage(id,delta,absolut){const k=tag(),h=std(),alt=wert(k,h,id),vorher=e
   zeigeHeute();
   const e=S.ex.find(x=>x.id===id),jubel=k===heute()&&!vorher&&erreicht(k);
   if(jubel){konfetti();const g=$('#szene');g.classList.add('welle');setTimeout(()=>g.classList.remove('welle'),3200)}
-  if(delta===e.s){letzte={k,h,id,alt};$('#undo').hidden=false;$('#serie').hidden=true;clearTimeout(undoZeit);undoZeit=setTimeout(undoWeg,7000)}else undoWeg()}
-let undoZeit;function undoWeg(){letzte=null;$('#undo').hidden=true;$('#serie').hidden=!!tagWahl}
+  if(delta===e.s){letzte={k,h,id,alt};$('#undo').hidden=false;$('#stdmenge').hidden=true;clearTimeout(undoZeit);undoZeit=setTimeout(undoWeg,7000)}else undoWeg()}
+let undoZeit;function undoWeg(){letzte=null;$('#undo').hidden=true;$('#stdmenge').hidden=false}
 let toastZeit;
 function toast(text){const t=$('#toast');t.textContent=text;t.hidden=false;clearTimeout(toastZeit);toastZeit=setTimeout(()=>t.hidden=true,5000)}
 function konfetti(){if(ruhig())return;const c=$('#konfetti'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,t0=performance.now();c.hidden=false;
@@ -374,7 +385,7 @@ function trendDaten(wahl){const erster=Object.keys(S.tage).filter(k=>summe(k,wah
   for(let d=datum(erster);key(d)<h;d=plus(d,1)){const k=key(d);woche.push({n:summe(k,wahl),t:buero(k)?0:1});if(woche.length>7)woche.shift();
     const t=woche.reduce((a,x)=>a+x.t,0),v=t?woche.reduce((a,x)=>a+x.n,0)/t:aus.at(-1)?.v;if(v!==undefined)aus.push({k,v})}
   return aus}
-const mitBuero=()=>S.plaene.some(p=>p.tage.some(t=>t.frei));
+const mitBuero=()=>S.buero.length>0;
 const trendPfad=pk=>'M'+pk.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join('L');
 const trendLinie=pk=>`<path class="linie" d="${trendPfad(pk)}" style="stroke:var(--grund);stroke-width:7"/><path class="linie" d="${trendPfad(pk)}" style="stroke:var(--tinte);stroke-width:2.6"/><circle cx="${pk.at(-1)[0]}" cy="${pk.at(-1)[1]}" r="4.5" style="fill:var(--tinte);stroke:var(--grund);stroke-width:2;pointer-events:none"/>`;
 const montag=d=>plus(d,-((d.getDay()+6)%7));
@@ -450,7 +461,7 @@ function zeigeVerlauf(){
       const treffer=tage.filter(k=>erreicht(k,nur)).length;
       html+=`<dl class="liste werte">${[['Zusammen',menge(total,u)],['Trainingstage',f(tage.length)],['Schnitt pro Trainingstag',menge(total/tage.length,u)],['Tagesziel erreicht',treffer+(treffer===1?' Tag':' Tage')],['Bester Tag',menge(summe(best,nur),u)+' am '+lang(best,{day:'numeric',month:'numeric',year:'2-digit'})]].map(([a,c])=>`<div><dt>${a}</dt><dd>${c}</dd></div>`).join('')}</dl>`;
       const proStd={};for(const k of tage)for(const [x,w] of Object.entries(S.tage[k].h))proStd[x]=(proStd[x]||0)+summeStd(w,nur);
-      const xs=Object.keys(proStd).filter(x=>proStd[x]).map(Number),offen=S.plaene.at(-1).tage.filter(t=>!t.frei),a=Math.min(...offen.map(t=>t.von),...xs),z=Math.max(...offen.map(t=>t.bis-1),...xs),st=[];for(let x=a;x<=z;x++)st.push({x:z-a>12&&(x-a)%2?'':String(x),name:x+' Uhr',teile:[{c:'var(--tinte)',n:(proStd[x]||0)}]});
+      const xs=Object.keys(proStd).filter(x=>proStd[x]).map(Number),offen=S.plaene.at(-1).tage,a=Math.min(...offen.map(t=>t.von),...xs),z=Math.max(...offen.map(t=>t.bis-1),...xs),st=[];for(let x=a;x<=z;x++)st.push({x:z-a>12&&(x-a)%2?'':String(x),name:x+' Uhr',teile:[{c:'var(--tinte)',n:(proStd[x]||0)}]});
       const stark=st.reduce((p,s,i)=>s.teile[0].n>st[p].teile[0].n?i:p,0);
       html+=`<h2 style="margin-top:30px">Deine stärkste Stunde: ${a+stark} Uhr</h2><p class="klein" style="margin-top:2px">${einheit} nach Uhrzeit, ${r.titel.replace('Alle','alle')}</p>${saeulen(st,{an:stark,h:160,u,titel:einheit+' nach Uhrzeit'})}
       <details><summary>Werte als Tabelle</summary><table><tr><th>Zeitraum</th><th>${einheit}</th>${mitLinie?'<th>7-Tage-Schnitt</th>':''}</tr>${b.map((s,i)=>ges[i]?`<tr><td>${s.name}<br><span class="klein">${s.teile.filter(t=>t.n).map(t=>menge(t.n,u)+' '+esc(t.n0)).join(', ')}</span></td><td>${menge(ges[i],u)}</td>${mitLinie?`<td>${linie[i]===undefined?'':menge(linie[i],u)}</td>`:''}</tr>`:'').join('')}</table></details>`}}
@@ -465,10 +476,10 @@ function zeigeEinst(){const uhr=(a,b,w)=>{let o='';for(let h=a;h<=b;h++)o+=`<opt
   ${ex.some(e=>belegt(e.id))?'<p class="klein">Wdh. oder Sek. lässt sich nur ändern, solange für die Übung noch nichts eingetragen ist.</p>':''}
   ${ex.length<8?'<div class="paar"><button class="knopf zwei" data-a="neu" data-u="w">+ Wiederholungen</button><button class="knopf zwei" data-a="neu" data-u="s">+ Zeitübung</button></div>':'<p class="klein">Acht Übungen sind das Maximum.</p>'}
   ${aus.length?`<p class="klein" style="margin-top:18px">Ausgeblendet, Werte bleiben im Verlauf:</p>${aus.map(e=>`<div class="zeile1" style="align-items:center"><span>${esc(e.n)}</span><button data-a="ein" data-id="${e.id}" style="min-height:44px;font-weight:700">Wieder anzeigen</button></div>`).join('')}`:''}</section>
-  <section class="block"><h2>Wochenplan</h2>${S.plaene.at(-1).tage.map((t,i)=>`<div class="wtag" data-i="${i}"><b>${TAGE[i].slice(0,2)}</b>${t.frei?'<span class="klein">kein Ziel</span>':`<select class="eingabe" data-f="von" aria-label="${TAGE[i]} von">${uhr(0,23,t.von)}</select><select class="eingabe" data-f="bis" aria-label="${TAGE[i]} bis">${uhr(t.von+1,24,t.bis)}</select>`}<button data-a="buero" aria-pressed="${t.frei}" aria-label="${TAGE[i]} ist Bürotag">Büro</button></div>`).join('')}
+  <section class="block"><h2>Wochenplan</h2>${S.plaene.at(-1).tage.map((t,i)=>`<div class="wtag" data-i="${i}"><b>${TAGE[i].slice(0,2)}</b><select class="eingabe" data-f="von" aria-label="${TAGE[i]} von">${uhr(0,23,t.von)}</select><select class="eingabe" data-f="bis" aria-label="${TAGE[i]} bis">${uhr(t.von+1,24,t.bis)}</select></div>`).join('')}
   <button class="knopf zwei" data-a="alle">Zeiten von Montag für alle übernehmen</button>
   <p class="klein" id="tagesziel" style="color:var(--tinte)">${zielText()}</p>
-  <p class="klein">Bürotage haben kein Ziel und zählen nicht gegen Schnitt und Serie. Änderungen gelten ab heute, frühere Tage bleiben unverändert.</p></section>
+  <p class="klein">Der Plan wiederholt sich jede Woche. Änderungen gelten ab heute, frühere Tage bleiben unverändert. Einen Bürotag schaltest du auf der Seite „Heute“ oben rechts ein.</p></section>
   <section class="block"><h2>Spielfeld</h2><div class="wahl" style="background:var(--feld);margin-top:10px">${[['football','Football'],['fussball','Fußball']].map(([k,t])=>`<button data-a="sport" data-k="${k}" aria-pressed="${S.sport===k}">${t}</button>`).join('')}</div></section>
   <section class="block"><h2>Sicherung</h2><p class="klein">${n?`${f(n)} ${n===1?'Trainingstag ist':'Trainingstage sind'} nur auf diesem Gerät gespeichert.`:'Deine Daten liegen nur auf diesem Gerät.'} Löschst du die App, sind sie weg. ${S.sicherung?'Letzte Sicherung: '+lang(S.sicherung,{day:'numeric',month:'long',year:'numeric'})+'.':'Noch keine Sicherung angelegt.'}</p>
   <button class="knopf" data-a="export">Sicherung speichern</button><button class="knopf zwei" data-a="import">Sicherung laden</button><input type="file" id="datei" accept=".json,application/json" hidden></section>
@@ -497,7 +508,8 @@ const AKTION={
   pump(b){const id=b.closest('.ueb').dataset.id;trage(id,S.ex.find(e=>e.id===id).s)},
   eins(b){const id=b.closest('.ueb').dataset.id;trage(id,b.dataset.n*(uVon(id)==='s'?15:1))},
   undo(){if(letzte)setze(letzte.k,letzte.h,letzte.id,letzte.alt);undoWeg();zeige()},
-  buero(b){const x=planAb(heute())[+b.closest('.wtag').dataset.i];x.frei=!x.frei;geaendert();zeigeEinst()},
+  // gilt nur für den angezeigten Tag, auch rückwirkend
+  buero(){const k=tag();S.buero=buero(k)?S.buero.filter(x=>x!==k):[...S.buero,k].sort();if(S.tage[k])S.tage[k].z=zieleNach(k);sichern();zeigeHeute()},
   alle(){const l=planAb(heute()),m=l[0];for(const x of l){x.von=m.von;x.bis=m.bis}geaendert();zeigeEinst();toast(`Alle Tage: ${m.von} bis ${m.bis} Uhr.`)},
   sport(b){S.sport=b.dataset.k;sichern();zeigeEinst()},
   hinweisweg(){$('#hinweis').hidden=true},
