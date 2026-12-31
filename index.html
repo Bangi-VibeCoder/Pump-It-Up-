@@ -46,7 +46,13 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 .karte{display:block;width:100%;border-radius:18px;margin-top:18px}
 .fuss{display:block;width:100%;margin-top:34px;margin-bottom:-14px;--palme:var(--feld);--palme2:var(--feld);--stadt:var(--feld);--stadt2:var(--feld);--fenster:var(--grund)}
 /* Stadion: Kopfbereich mit Spielfeld */
-.halle{background:var(--himmel);color:#fff;padding-top:env(safe-area-inset-top)}
+/* iOS ab 26 zeichnet den oberen Rand installierter Web-Apps weich, außer dort liegt ein fester, deckender, über 10px hoher Streifen in voller Breite.
+   Er muss vor allem anderen liegen und darf nicht per pointer-events ausgenommen sein. Statusleisten-Stil dafür: default. */
+#kante{display:none;position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 12px);background-color:var(--himmel);z-index:6}
+.installiert #kante{display:block}
+.installiert{--rand:16px}
+section{scroll-margin-top:calc(env(safe-area-inset-top) + 20px)}
+.halle{background:var(--himmel);color:#fff;padding-top:calc(env(safe-area-inset-top) + var(--rand,0px))}
 .szene{position:relative;aspect-ratio:390/284;overflow:hidden}
 .szene>svg{position:absolute;inset:0;width:100%;height:100%}
 .stand{position:absolute;left:20px;top:10px;pointer-events:none;font-size:min(17px,4.36vw);font-weight:600}
@@ -74,7 +80,7 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 .hinweis button{flex:none;min-width:44px;min-height:44px;margin:-8px -12px -8px 0;font-weight:700}
 
 /* Stundenleiste */
-.block{padding:14px 20px 0}
+.block{padding:12px 20px 0}
 .zeile1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 h2{font:italic 800 25px/1.15 var(--sport)}
 .menge{color:var(--leise);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -88,12 +94,12 @@ h2{font:italic 800 25px/1.15 var(--sport)}
 .std:disabled .rohr{background:none;box-shadow:inset 0 0 0 2px var(--linie)}
 
 /* Übungen */
-.ueb{padding:14px 0 15px;border-bottom:2px solid var(--linie)}
+.ueb{padding:11px 0 12px;border-bottom:2px solid var(--linie)}
 .ueb:last-child{border-bottom:0}
 .ueb b{font:italic 800 23px/1.2 var(--sport);overflow-wrap:anywhere}
-.luft{height:8px;border-radius:4px;background:color-mix(in srgb,var(--c) 20%,var(--grund));margin:7px 0 12px;overflow:hidden}
+.luft{height:8px;border-radius:4px;background:color-mix(in srgb,var(--c) 20%,var(--grund));margin:6px 0 10px;overflow:hidden}
 .luft i{display:block;height:100%;border-radius:4px;background:var(--c);transition:width .35s}
-.luft[hidden]+.tasten{margin-top:12px}
+.luft[hidden]+.tasten{margin-top:10px}
 .tasten{display:flex;gap:14px;align-items:stretch}
 .regler,.pump{transform:skewX(-8deg)}
 .regler>*,.pump span{transform:skewX(8deg)}
@@ -234,6 +240,8 @@ nav [aria-current] .voll{fill:var(--gelb)}
 </style>
 </head>
 <body>
+<script>if(navigator.standalone===true||matchMedia('(display-mode:standalone)').matches)document.documentElement.classList.add('installiert')</script>
+<div id="kante" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="abend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h1)"/><stop offset=".4" style="stop-color:var(--h2)"/><stop offset=".66" style="stop-color:var(--h3)"/><stop offset=".85" style="stop-color:var(--h4)"/><stop offset="1" style="stop-color:var(--h5)"/></linearGradient>
   <radialGradient id="glut"><stop offset="0" stop-color="#FFD98A" stop-opacity=".95"/><stop offset=".4" stop-color="#FF9E5A" stop-opacity=".5"/><stop offset="1" stop-color="#FF7A6B" stop-opacity="0"/></radialGradient>
@@ -291,7 +299,7 @@ nav [aria-current] .voll{fill:var(--gelb)}
 
 <script>
 'use strict';
-const VERSION=11,SPEICHER='piu.daten';
+const VERSION=12,SPEICHER='piu.daten';
 const FARBEN=['#0F4CC9','#FFD100','#fff','#2E6BE0','#FFD100','#7FA6F5','#fff','#E0A000']; // Konfetti
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
