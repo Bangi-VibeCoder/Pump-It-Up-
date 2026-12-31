@@ -105,6 +105,10 @@ input::-webkit-inner-spin-button{-webkit-appearance:none}
 .chart .wert{fill:var(--tinte);font-weight:800;font-size:14px;paint-order:stroke;stroke:var(--grund);stroke-width:4px;stroke-linejoin:round}
 .chart [role=button]{cursor:pointer;outline:none}
 .chart [role=button]:focus-visible .treffer{stroke:var(--tinte);stroke-width:2}
+.chart .linie{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.legende{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px;color:var(--leise);font-size:15px}
+.legende span{display:flex;align-items:center;gap:8px}
+.legende svg{flex:none;width:24px;height:8px}
 .detail{background:var(--feld);border-radius:18px;padding:16px 16px 18px;margin-top:14px}
 .detail .rohr{background:var(--grund);height:40px}
 .liste{margin-top:8px}
@@ -191,7 +195,7 @@ nav [aria-current] .voll{fill:var(--gelb)}
 
 <script>
 'use strict';
-const VERSION=3,SPEICHER='piu.daten';
+const VERSION=4,SPEICHER='piu.daten';
 const FARBEN=['#F0443A','#2B5BFF','#0FA36B','#7B3FE4','#7A8B00','#0A93B8','#D97A00','#E0409F'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -351,6 +355,13 @@ function konfetti(){if(ruhig())return;const c=$('#konfetti'),x=c.getContext('2d'
     if(u<2)requestAnimationFrame(s);else c.hidden=true};requestAnimationFrame(s)}
 
 /* ---------- Verlauf ---------- */
+/* Gleitender 7-Tage-Schnitt pro Kalendertag, Ruhetage zählen als 0. Läuft vom ersten Eintrag der Auswahl bis gestern:
+   Der laufende Tag ist noch unvollständig. In den ersten sechs Tagen zählen die Tage seit dem Start. */
+function trendDaten(wahl){const alle=Object.keys(S.tage).filter(k=>summe(k,wahl)>0).sort(),aus=[],fenster=[],h=heute();if(!alle.length)return aus;
+  let su=0;for(let d=datum(alle[0]);key(d)<h;d=plus(d,1)){const k=key(d),n=summe(k,wahl);fenster.push(n);su+=n;if(fenster.length>7)su-=fenster.shift();aus.push({k,v:su/fenster.length})}
+  return aus}
+const trendPfad=pk=>'M'+pk.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join('L');
+const trendLinie=pk=>`<path class="linie" d="${trendPfad(pk)}" style="stroke:var(--grund);stroke-width:7"/><path class="linie" d="${trendPfad(pk)}" style="stroke:var(--tinte);stroke-width:2.6"/><circle cx="${pk.at(-1)[0]}" cy="${pk.at(-1)[1]}" r="4.5" style="fill:var(--tinte);stroke:var(--grund);stroke-width:2;pointer-events:none"/>`;
 const montag=d=>plus(d,-((d.getDay()+6)%7));
 function bereich(){const d=datum(anker),h=heute(),y=d.getFullYear(),m=d.getMonth();let b=[],titel,ganzJetzt;
   if(zeitraum==='w'){const a=montag(d);for(let i=0;i<7;i++){const k=key(plus(a,i));b.push({k,x:datum(k).toLocaleDateString('de-DE',{weekday:'short'}).slice(0,2),t:[k]})}
@@ -361,23 +372,35 @@ function bereich(){const d=datum(anker),h=heute(),y=d.getFullYear(),m=d.getMonth
   if(zeitraum==='a'){const y1=+h.slice(0,4),y0=Math.min(+(alle[0]??h).slice(0,4),y1);for(let i=y0;i<=y1;i++)b.push({k:String(i),x:String(i),t:alle.filter(k=>k.startsWith(i+'-'))});titel='Alle Jahre'}
   const aktuell=b.some(x=>h.startsWith(x.k)),erste=alle[0]??h;
   return{b,titel,aktuell,zurueck:zeitraum!=='a'&&b[0].k>erste.slice(0,b[0].k.length),vor:zeitraum!=='a'&&!aktuell}}
-function blaettere(r){const d=datum(anker);if(zeitraum==='w')d.setDate(d.getDate()+7*r);if(zeitraum==='m')d.setMonth(d.getMonth()+r,1);if(zeitraum==='j')d.setFullYear(d.getFullYear()+r,0,1);anker=key(d);markiert=null;zeigeVerlauf()}
+function blaettere(r){const d=datum(anker);if(zeitraum==='w')d.setDate(d.getDate()+7*r);if(zeitraum==='m')d.setMonth(d.getMonth()+r,1);if(zeitraum==='j')d.setFullYear(d.getFullYear()+r,0,1);anker=key(d);markiert=trendTag=null;zeigeVerlauf()}
 function name(b){const l=b.k.length;return l===10?lang(b.k,{weekday:'short',day:'numeric',month:'long'}):l===7?datum(b.k+'-01').toLocaleDateString('de-DE',{month:'long',year:'numeric'}):b.k}
 function achse(max){if(max<=4)return 4;const p=10**Math.floor(Math.log10(max/2)),s=[1,2,2.5,5,10].map(x=>x*p).find(s=>s*2>=max&&Number.isInteger(s))??Math.ceil(max/2);return s*2}
 const achseZeit=m=>m>7200?achse(m/3600)*3600:m>120?achse(m/60)*60:120;
 const kompakt=n=>n>=10000?(n/1000).toLocaleString('de-DE')+' T':f(n);
 function saeulen(b,o){ // b:[{x,name,teile:[{c,n}]}]
   const W=Math.min(480,document.documentElement.clientWidth)-40,H=o.h??196,zeit=o.u==='s',L=zeit?54:44,oben=24,unten=22,ph=H-oben-unten;
-  const ges=b.map(s=>s.teile.reduce((a,t)=>a+t.n,0)),hoechst=Math.max(...ges,o.ziel??0),max=zeit?achseZeit(hoechst):achse(hoechst),tick=v=>!zeit?kompakt(v):!v?'0':max>7200?(v/3600).toLocaleString('de-DE')+' h':v/60+' min',kurz=n=>!zeit?f(n):n<3600?uhrzeit(n):dauer(n),y=v=>oben+ph-v/max*ph,band=(W-L)/b.length,bw=Math.min(24,band*.68);let g='';
+  const ges=b.map(s=>s.teile.reduce((a,t)=>a+t.n,0)),hoechst=Math.max(...ges,o.ziel??0,...(o.linie??[]).filter(v=>v!==undefined)),max=zeit?achseZeit(hoechst):achse(hoechst),tick=v=>!zeit?kompakt(v):!v?'0':max>7200?(v/3600).toLocaleString('de-DE')+' h':v/60+' min',kurz=n=>!zeit?f(n):n<3600?uhrzeit(n):dauer(n),y=v=>oben+ph-v/max*ph,band=(W-L)/b.length,bw=Math.min(24,band*.68),punkte=[];let g='',marke='';
   for(const v of [0,max/2,max])g+=`<path d="M${L} ${y(v)}H${W}" style="stroke:var(--linie)"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${tick(v)}</text>`;
-  b.forEach((s,i)=>{const mx=L+band*(i+.5),x=mx-bw/2,an=o.an===i,teile=s.teile.filter(t=>t.n);let u=0,balken='';
+  b.forEach((s,i)=>{const mx=L+band*(i+.5),x=mx-bw/2,an=o.an===i,teile=s.teile.filter(t=>t.n);let u=0,balken='';if(o.linie?.[i]!==undefined)punkte.push([mx,y(o.linie[i])]);
     teile.forEach((t,j)=>{const y0=y(u)-(j?1:0);u+=t.n;const oben_=j===teile.length-1,y1=y(u)+(oben_?0:1),h=Math.max(1,y0-y1),r=oben_?Math.min(4,h,bw/2):0;
       balken+=`<path d="M${x} ${y0}v${-(h-r)}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z" style="fill:${t.c}"/>`});
     const breit=Math.max(18,kurz(ges[i]).length*9)/2,lx=Math.min(W-breit,Math.max(L+breit,mx));
-    g+=`<g ${o.tippen?`role="button" tabindex="0" data-a="saeule" data-i="${i}" aria-pressed="${an}"`:'role="img"'} aria-label="${esc(s.name)}: ${menge(ges[i],o.u)}"><rect class="treffer" x="${mx-band/2+.5}" y="${oben-20}" width="${band-1}" height="${ph+20+unten}" rx="${Math.min(8,band/3)}" style="fill:${an&&o.tippen?'var(--feld)':'transparent'}"/>${balken}<text x="${mx}" y="${H-6}" text-anchor="middle">${s.x}</text></g>`;
-    if(an&&ges[i])g+=`<text class="wert" x="${lx}" y="${y(ges[i])-7}" text-anchor="middle">${kurz(ges[i])}</text>`});
+    g+=`<g ${o.tippen?`role="button" tabindex="0" data-a="saeule" data-i="${i}" aria-pressed="${an}"`:'role="img"'} aria-label="${esc(s.name)}: ${menge(ges[i],o.u)}${o.linie?.[i]!==undefined?', 7-Tage-Schnitt '+menge(o.linie[i],o.u):''}"><rect class="treffer" x="${mx-band/2+.5}" y="${oben-20}" width="${band-1}" height="${ph+20+unten}" rx="${Math.min(8,band/3)}" style="fill:${an&&o.tippen?'var(--feld)':'transparent'}"/>${balken}<text x="${mx}" y="${H-6}" text-anchor="middle">${s.x}</text></g>`;
+    if(an&&ges[i])marke=`<text class="wert" x="${lx}" y="${b.length>12?oben-8:y(ges[i])-7}" text-anchor="middle">${kurz(ges[i])}</text>`});
   if(o.ziel)g+=`<path d="M${L} ${y(o.ziel)}H${W}" style="stroke:var(--leise)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  if(punkte.length)g+=trendLinie(punkte);g+=marke;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" height="${H}" ${o.tippen?'role="group"':'role="img"'} aria-label="${esc(o.titel)}">${g}</svg>`}
+let trendTag=null;
+function trendDiagramm(t,von,bis,u,titel){ // t:[{k,v}] lückenlos, Achse von..bis (Datum)
+  const zeit=u==='s',W=Math.min(480,document.documentElement.clientWidth)-40,H=190,L=zeit?54:44,oben=26,unten=22,ph=H-oben-unten,tagNr=k=>Math.round((datum(k)-datum(von))/864e5),n=Math.max(1,tagNr(bis));
+  const hoechst=Math.max(...t.map(p=>p.v)),max=zeit?achseZeit(hoechst):achse(hoechst),tick=v=>!zeit?kompakt(v):!v?'0':max>7200?(v/3600).toLocaleString('de-DE')+' h':v/60+' min',X=k=>L+4+tagNr(k)/n*(W-L-10),Y=v=>oben+ph-v/max*ph;
+  const pk=t.map(p=>[X(p.k),Y(p.v)]),i=Math.max(0,trendTag?t.findIndex(p=>p.k===trendTag):t.length-1),[mx,my]=pk[i],text=menge(t[i].v,u),halb=text.length*4.6,lx=Math.min(W-halb,Math.max(L+halb,mx));let g='';
+  for(const v of [0,max/2,max])g+=`<path d="M${L} ${Y(v)}H${W}" style="stroke:var(--linie)"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end">${tick(v)}</text>`;
+  const y0=+von.slice(0,4),y1=+bis.slice(0,4);
+  if(y0===y1){for(let m=+von.slice(5,7);m<=+bis.slice(5,7);m++)g+=`<text x="${(X(y0+'-'+zwei(m)+'-01')+X(key(new Date(y0,m,0,12))))/2}" y="${H-5}" text-anchor="middle">${new Date(y0,m-1,1).toLocaleDateString('de-DE',{month:'short'}).slice(0,3)}</text>`}
+  else for(let y=y0;y<=y1;y++)g+=`<text x="${(X(y===y0?von:y+'-01-01')+X(y===y1?bis:y+'-12-31'))/2}" y="${H-5}" text-anchor="middle">${y}</text>`;
+  g+=`<path d="${trendPfad(pk)}V${Y(0)}H${pk[0][0]}Z" style="fill:var(--tinte);opacity:.09"/><path class="linie" d="${trendPfad(pk)}" style="stroke:var(--tinte);stroke-width:2.4"/><path d="M${mx} 19V${Y(0)}" style="stroke:var(--leise)"/><circle cx="${mx}" cy="${my}" r="5" style="fill:var(--tinte);stroke:var(--grund);stroke-width:2"/><text class="wert" x="${lx}" y="14" text-anchor="middle">${text}</text>`;
+  return `<svg class="chart" id="trend" viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="${esc(titel)}">${g}<rect data-a="trend" x="${L}" y="0" width="${W-L}" height="${H}" fill="transparent" role="slider" tabindex="0" aria-label="Tag wählen" aria-valuemin="0" aria-valuemax="${t.length-1}" aria-valuenow="${i}" aria-valuetext="${lang(t[i].k)}: ${text}" data-von="${von}" data-tage="${n}" data-l="4" data-b="${W-L-10}"/></svg><p class="klein" style="margin-top:4px">${lang(t[i].k,{weekday:'short',day:'numeric',month:'long',year:'numeric'})}: ${text} pro Tag. Tippe auf die Linie, um einen anderen Tag zu sehen.</p>`}
 function zeigeVerlauf(){
   $('#wahl').innerHTML=[['w','Woche'],['m','Monat'],['j','Jahr'],['a','Gesamt']].map(([z,t])=>`<button data-a="zeit" data-z="${z}" aria-pressed="${z===zeitraum}">${t}</button>`).join('');
   const r=bereich(),h=heute(),mitDaten=new Set(Object.values(S.tage).flatMap(t=>Object.values(t.h).flatMap(Object.keys)));
@@ -389,17 +412,25 @@ function zeigeVerlauf(){
   if(markiert===null||markiert>=b.length){markiert=b.findIndex(s=>h.startsWith(s.k));if(markiert<0||!ges[markiert]){const l=ges.findLastIndex(x=>x>0);if(l>=0)markiert=l;else if(markiert<0)markiert=0}}
   const tage=b.flatMap(s=>s.t).filter(k=>summe(k,nur)>0),best=tage.reduce((a,k)=>summe(k,nur)>summe(a,nur)?k:a,tage[0]);
   const zielL=r.aktuell&&(zeitraum==='w'||zeitraum==='m')?ziel(h,nur):0,m=b[markiert],istTag=m.k.length===10,zukunft=istTag&&m.k>h;
+  const trend=trendDaten(nur),proTag=new Map(trend.map(p=>[p.k,p.v])),linie=istTag?b.map(x=>proTag.get(x.k)):null,mitLinie=!!linie?.some(v=>v!==undefined);
   let html=`<div class="blaettern"><button data-a="blatt" data-r="-1" aria-label="Zurück" ${r.zurueck?'':'disabled'}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${r.titel}</h2><button data-a="blatt" data-r="1" aria-label="Weiter" ${r.vor?'':'disabled'}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="filter">${(gemischt?[['*w','Wiederholungen'],['*s','Zeit']]:[['','Alle']]).map(([id,t])=>`<button data-a="nur" data-id="${id}" aria-pressed="${(nur??'')===id}">${t}</button>`).join('')}${uebungen.map(e=>`<button data-a="nur" data-id="${e.id}" aria-pressed="${nur===e.id}"><span class="punkt" style="--c:var(--f${e.f})"></span>${esc(e.n)}</button>`).join('')}</div>`;
   if(!mitDaten.size)html+='<p class="klein" style="margin-top:20px">Hier erscheint dein Verlauf, sobald du den ersten Satz einträgst.</p><button class="knopf" data-a="nav" data-v="heute">Ersten Satz eintragen</button>';
   else{
-    html+=saeulen(b,{an:markiert,tippen:true,ziel:zielL,u,titel:einheit+', '+r.titel});
-    if(zielL)html+=`<p class="klein" style="margin-top:4px">Gestrichelte Linie: Tagesziel ${menge(zielL,u)}</p>`;
+    html+=saeulen(b,{an:markiert,tippen:true,ziel:zielL,u,linie,titel:einheit+', '+r.titel});
+    if(zielL||mitLinie)html+=`<div class="legende">${mitLinie?'<span><svg viewBox="0 0 24 8"><path d="M1 4H23" style="stroke:var(--tinte);stroke-width:2.6;stroke-linecap:round"/></svg>7-Tage-Schnitt</span>':''}${zielL?`<span><svg viewBox="0 0 24 8"><path d="M0 4H24" style="stroke:var(--leise);stroke-width:1.5" stroke-dasharray="6 3"/></svg>Tagesziel ${menge(zielL,u)}</span>`:''}</div>`;
+    const ende=trend.filter(p=>p.k.slice(0,b.at(-1).k.length)<=b.at(-1).k),letzter=ende.at(-1),davor=ende.length>=14?ende.at(-8):null;
+    if(istTag&&r.aktuell&&trend.length<2)html+='<p class="klein">Die Trendlinie mit dem 7-Tage-Schnitt erscheint nach zwei abgeschlossenen Tagen.</p>';
+    else if(istTag&&letzter){const diff=davor?letzter.v-davor.v:0,gleich=!davor||menge(Math.abs(diff),u)===menge(0,u);html+=`<p style="margin-top:8px">Trend: <b>${menge(letzter.v,u)}</b> pro Tag${!davor?'':gleich?', wie eine Woche davor':`, ${menge(Math.abs(diff),u)} ${diff>0?'mehr':'weniger'} als eine Woche davor`}.</p>`}
     const liste=uebungen.filter(e=>!nur||nur[0]==='*'||e.id===nur).map(e=>({e,n:m.t.reduce((a,k)=>a+summe(k,e.id),0)})).filter(x=>x.n),hs=istTag&&S.tage[m.k]?stundenVon(m.k):[];
     html+=`<div class="detail"><div class="zeile1"><h2>${m.name}</h2><b style="font:italic 800 25px/1.15 var(--sport);white-space:nowrap">${ges[markiert]||!liste.length?menge(ges[markiert],u):''}</b></div>
       ${liste.length?`<dl class="liste">${liste.map(({e,n})=>`<div><span class="punkt" style="--c:var(--f${e.f})"></span><dt>${esc(e.n)}</dt><dd>${menge(n,e.u)}</dd></div>`).join('')}</dl>`:`<p class="klein">${zukunft?'Dieser Tag kommt noch.':'Kein Training eingetragen.'}</p>`}
+      ${istTag&&proTag.has(m.k)?`<p class="klein">7-Tage-Schnitt an diesem Tag: ${menge(proTag.get(m.k),u)}</p>`:''}
       ${hs.length?`<div class="stunden" style="${spalten(hs.length)}">${hs.map(x=>`<span class="std" role="img" aria-label="${esc(stdText(m.k,x))}">${rohr(m.k,x)}${x}</span>`).join('')}</div>`:''}
       ${zukunft?'':istTag?`<button class="knopf" data-a="bearbeiten" data-k="${m.k}">Tag bearbeiten</button>`:m.t.length?`<button class="knopf" data-a="oeffnen" data-k="${m.k}">${m.k.length===7?'Monat':'Jahr'} öffnen</button>`:''}</div>`;
+    if(!istTag){const im=trend.filter(p=>b.some(x=>p.k.startsWith(x.k)));if(im.length>1){const ein=zeitraum==='j'?[m.k.slice(0,4)+'-01-01',m.k.slice(0,4)+'-12-31']:[im[0].k,im.at(-1).k];
+      if(trendTag&&!im.some(p=>p.k===trendTag))trendTag=null;
+      html+=`<h2 style="margin-top:26px">Trend</h2><p class="klein" style="margin-top:2px">${einheit} pro Tag im 7-Tage-Schnitt, ${r.titel.replace('Alle','alle')}</p>${trendDiagramm(im,...ein,u,'Trend: '+einheit+' pro Tag im 7-Tage-Schnitt')}`}}
     if(tage.length){
       const treffer=tage.filter(k=>erreicht(k,nur)).length;
       html+=`<dl class="liste werte">${[['Zusammen',menge(total,u)],['Trainingstage',f(tage.length)],['Schnitt pro Trainingstag',menge(total/tage.length,u)],['Tagesziel erreicht',treffer+(treffer===1?' Tag':' Tage')],['Bester Tag',menge(summe(best,nur),u)+' am '+lang(best,{day:'numeric',month:'numeric',year:'2-digit'})]].map(([a,c])=>`<div><dt>${a}</dt><dd>${c}</dd></div>`).join('')}</dl>`;
@@ -407,7 +438,7 @@ function zeigeVerlauf(){
       const xs=Object.keys(proStd).filter(x=>proStd[x]).map(Number),a=Math.min(S.von,...xs),z=Math.max(S.bis-1,...xs),st=[];for(let x=a;x<=z;x++)st.push({x:z-a>12&&(x-a)%2?'':String(x),name:x+' Uhr',teile:[{c:'var(--tinte)',n:(proStd[x]||0)}]});
       const stark=st.reduce((p,s,i)=>s.teile[0].n>st[p].teile[0].n?i:p,0);
       html+=`<h2 style="margin-top:30px">Deine stärkste Stunde: ${a+stark} Uhr</h2><p class="klein" style="margin-top:2px">${einheit} nach Uhrzeit, ${r.titel.replace('Alle','alle')}</p>${saeulen(st,{an:stark,h:160,u,titel:einheit+' nach Uhrzeit'})}
-      <details><summary>Werte als Tabelle</summary><table><tr><th>Zeitraum</th><th>${einheit}</th></tr>${b.map((s,i)=>ges[i]?`<tr><td>${s.name}<br><span class="klein">${s.teile.filter(t=>t.n).map(t=>menge(t.n,u)+' '+esc(t.n0)).join(', ')}</span></td><td>${menge(ges[i],u)}</td></tr>`:'').join('')}</table></details>`}}
+      <details><summary>Werte als Tabelle</summary><table><tr><th>Zeitraum</th><th>${einheit}</th>${mitLinie?'<th>7-Tage-Schnitt</th>':''}</tr>${b.map((s,i)=>ges[i]?`<tr><td>${s.name}<br><span class="klein">${s.teile.filter(t=>t.n).map(t=>menge(t.n,u)+' '+esc(t.n0)).join(', ')}</span></td><td>${menge(ges[i],u)}</td>${mitLinie?`<td>${linie[i]===undefined?'':menge(linie[i],u)}</td>`:''}</tr>`:'').join('')}</table></details>`}}
   const sc=$('.filter')?.scrollLeft||0;$('#verlauf').innerHTML=html;$('.filter').scrollLeft=sc}
 
 /* ---------- Einstellungen ---------- */
@@ -438,11 +469,12 @@ async function importiere(file){let neu;try{neu=pruefe(JSON.parse(await file.tex
   S=neu;if(sichern())toast('Sicherung geladen.');markiert=null;nur=null;baueUebungen();zeige()}
 
 /* ---------- Steuerung ---------- */
+function waehleTrend(k){const t=trendDaten(nur);if(!t.length)return;const y=zeitraum==='j'?anker.slice(0,4):'',im=t.filter(p=>p.k.startsWith(y));trendTag=k<im[0].k?im[0].k:k>im.at(-1).k?im.at(-1).k:k;zeigeVerlauf()}
 function zeige(){for(const v of ['heute','verlauf','einst'])$('#v-'+v).hidden=v!==ansicht;
   $$('nav button').forEach(b=>b.dataset.v===ansicht?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   ({heute:zeigeHeute,verlauf:zeigeVerlauf,einst:zeigeEinst})[ansicht]()}
 const AKTION={
-  nav(b){ansicht=b.dataset.v;tagWahl=stdWahl=null;if(ansicht==='verlauf'){anker=heute();markiert=null}zeige();scrollTo(0,0)},
+  nav(b){ansicht=b.dataset.v;tagWahl=stdWahl=null;if(ansicht==='verlauf'){anker=heute();markiert=trendTag=null}zeige();scrollTo(0,0)},
   heute(){tagWahl=stdWahl=null;zeige()},
   std(b){const h=+b.dataset.h;stdWahl=!tagWahl&&h===new Date().getHours()?null:h;zeigeHeute()},
   pump(b){const id=b.closest('.ueb').dataset.id;trage(id,S.ex.find(e=>e.id===id).s)},
@@ -450,11 +482,12 @@ const AKTION={
   undo(){if(letzte)setze(letzte.k,letzte.h,letzte.id,letzte.alt);undoWeg();zeige()},
   sport(b){S.sport=b.dataset.k;sichern();zeigeEinst()},
   hinweisweg(){$('#hinweis').hidden=true},
-  zeit(b){zeitraum=b.dataset.z;markiert=null;zeigeVerlauf()},
+  zeit(b){zeitraum=b.dataset.z;markiert=trendTag=null;zeigeVerlauf()},
   blatt(b){blaettere(+b.dataset.r)},
+  trend(b,e){const q=b.getBoundingClientRect(),d=b.dataset,anteil=((e.clientX-q.left)/q.width*b.width.baseVal.value-d.l)/d.b;waehleTrend(key(plus(datum(d.von),Math.round(anteil*d.tage))))},
   nur(b){nur=b.dataset.id||null;zeigeVerlauf()},
   saeule(b){markiert=+b.dataset.i;zeigeVerlauf()},
-  oeffnen(b){const k=b.dataset.k;zeitraum=k.length===7?'m':'j';anker=k.length===7?k+'-01':k+'-01-01';markiert=null;zeigeVerlauf()},
+  oeffnen(b){const k=b.dataset.k;zeitraum=k.length===7?'m':'j';anker=k.length===7?k+'-01':k+'-01-01';markiert=trendTag=null;zeigeVerlauf()},
   bearbeiten(b){const k=b.dataset.k;ansicht='heute';tagWahl=k===heute()?null:k;stdWahl=null;zeige();scrollTo(0,0)},
   neu(b){const zeit=b.dataset.u==='s',frei=['Plank','Hocke halten'].find(n=>!S.ex.some(e=>e.n===n)),belegt=new Set(aktiv().map(e=>e.f)),alle=new Set(S.ex.map(e=>e.f)),farbe=FARBEN.findIndex((_,i)=>!alle.has(i));
     S.ex.push({id:'x'+Date.now().toString(36),n:zeit?frei??'Neue Zeitübung':'Neue Übung',u:zeit?'s':'w',s:zeit?60:10,o:zeit?1:0,f:farbe>=0?farbe:Math.max(0,FARBEN.findIndex((_,i)=>!belegt.has(i))),aus:false});geaendert();zeigeEinst();
@@ -464,8 +497,9 @@ const AKTION={
     if(hat)e.aus=true;else S.ex=S.ex.filter(x=>x!==e);geaendert();zeigeEinst()},
   ein(b){if(aktiv().length>=8)return toast('Acht Übungen sind das Maximum. Blende zuerst eine andere aus.');S.ex.find(e=>e.id===b.dataset.id).aus=false;geaendert();zeigeEinst()},
   export:exportiere,import(){$('#datei').click()}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)AKTION[b.dataset.a](b)});
-document.addEventListener('keydown',e=>{if(e.target.matches('svg [data-a]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=e.target.dataset.i;AKTION.saeule(e.target);$(`.chart [data-i="${i}"]`)?.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)AKTION[b.dataset.a](b,e)});
+document.addEventListener('keydown',e=>{if(e.target.matches('[data-a=trend]')&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();const im=trendDaten(nur);waehleTrend(key(plus(datum(trendTag??im.at(-1).k),e.key==='ArrowLeft'?-1:1)));$('[data-a=trend]').focus();return}
+  if(e.target.matches('svg [data-a=saeule]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=e.target.dataset.i;AKTION.saeule(e.target);$(`.chart [data-i="${i}"]`)?.focus()}
   if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
 document.addEventListener('focusin',e=>{if(e.target.matches('.regler input'))e.target.select()});
 document.addEventListener('focusout',e=>{if(e.target.matches('.regler input'))zeigeHeute()});
